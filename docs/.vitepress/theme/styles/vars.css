@@ -8,6 +8,7 @@
 	--kb-text: #1f2329;
 	--kb-text-2: #51565d;
 	--kb-text-3: #6b7078;
+	--kb-strong: #e0447c;
 	--kb-accent: #3370ff;
 	--kb-accent-hover: #245bdb;
 	--kb-accent-soft: rgba(51, 112, 255, 0.09);
@@ -53,6 +54,7 @@ html.dark {
 	--kb-text: #e8e9eb;
 	--kb-text-2: #b7bbc1;
 	--kb-text-3: #7f858d;
+	--kb-strong: #ff8fb3;
 	--kb-accent: #5c8dff;
 	--kb-accent-hover: #7aa2ff;
 	--kb-accent-soft: rgba(92, 141, 255, 0.14);

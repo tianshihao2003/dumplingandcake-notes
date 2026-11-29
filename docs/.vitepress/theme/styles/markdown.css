@@ -65,8 +65,28 @@
 	text-underline-offset: 3px;
 }
 
-.kb-doc-body strong {
+.kb-doc-body strong,
+.kb-doc-body b {
+	color: var(--kb-strong);
 	font-weight: 600;
+}
+
+.kb-doc-body h3,
+.kb-doc-body h4,
+.kb-doc-body h5,
+.kb-doc-body h6 {
+	color: var(--kb-accent);
+}
+
+.kb-doc-body h3 strong,
+.kb-doc-body h4 strong,
+.kb-doc-body h5 strong,
+.kb-doc-body h6 strong,
+.kb-doc-body h3 b,
+.kb-doc-body h4 b,
+.kb-doc-body h5 b,
+.kb-doc-body h6 b {
+	color: inherit;
 }
 
 .kb-doc-body ul,
