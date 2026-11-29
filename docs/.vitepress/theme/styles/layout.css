@@ -484,13 +484,6 @@ html.dark .kb-tree-row.active {
 	gap: 5px;
 }
 
-.kb-doc-avatar {
-	width: 20px;
-	height: 20px;
-	border-radius: 50%;
-	object-fit: cover;
-}
-
 .kb-doc-meta-tags {
 	display: inline-flex;
 	flex-wrap: wrap;
@@ -557,15 +550,6 @@ html.dark .kb-tree-row.active {
 	font-size: 20px;
 	font-weight: 700;
 	font-variant-numeric: tabular-nums;
-}
-
-.kb-home-avatar {
-	display: block;
-	width: 36px;
-	height: 36px;
-	margin-bottom: 18px;
-	border-radius: 50%;
-	object-fit: cover;
 }
 
 .kb-home-welcome {

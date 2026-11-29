@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { useData, withBase } from "vitepress";
+import { useData } from "vitepress";
 import { notes } from "../data/notes";
 import type { TreeNode } from "../types";
 import HomeNode from "./HomeNode.vue";
@@ -54,8 +54,6 @@ function sortTree(node: TreeNode) {
 				<span><strong>{{ visible.length }}</strong> 文档</span>
 				<span><strong>{{ totalWords.toLocaleString("zh-CN") }}</strong> 字</span>
 			</div>
-
-			<img class="kb-home-avatar" :src="withBase('/logo.webp')" alt="" width="36" height="36" />
 
 			<div class="kb-home-welcome">
 				<h2>{{ theme.welcomeTitle || "👋 欢迎来到知识库" }}</h2>

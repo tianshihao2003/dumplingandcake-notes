@@ -23,7 +23,6 @@ const tags = computed(() => {
 <template>
 	<div class="kb-doc-meta">
 		<span class="kb-doc-meta-item">
-			<img class="kb-doc-avatar" :src="'/logo.webp'" alt="" width="20" height="20" />
 			{{ theme.author || "团子和蛋糕" }}
 		</span>
 		<span v-if="date" class="kb-doc-meta-item">
