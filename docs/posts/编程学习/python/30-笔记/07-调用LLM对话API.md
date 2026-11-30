@@ -1,6 +1,6 @@
 ---
 title: "07-调用LLM对话API"
-date: 2026-11-25
+date: 2026-11-30
 cover: false
 ---
 [opencodeAPI文档](https://opencode.ai/docs/console/api/inference/)
@@ -87,7 +87,6 @@ print(response.choices[0].message.content)
 ```
 
 `api_key`建议写进环境变量中
-*（图片缺失：file-20261121194250824.png）*
 
 ### opencode代码编写测试
 

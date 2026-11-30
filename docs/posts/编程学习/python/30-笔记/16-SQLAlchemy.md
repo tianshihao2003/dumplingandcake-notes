@@ -1,9 +1,8 @@
 ---
-title: "Day12"
-date: 2026-11-28
+title: "16-SQLAlchemy"
+date: 2026-11-30
 cover: false
 ---
-# SQLAlchemy
 ## 介绍
 **SQLAlchemy** 是Python中的数据库工具库，也是一个ORM框架，开发者可以用操作对象的方式来处理数据库的增删改查。
 
@@ -69,7 +68,7 @@ session = Session(engine)
 
 ## create_engine
 
-![](assets/Day12/file-20261127200310102.webp)
+![](./assets/16-SQLAlchemy/file-20261127200310102.webp)
 
 ## with上下文管理器创建会话（session）
 
@@ -121,7 +120,7 @@ engine = create_engine("mysql+pymysql://root:1234@localhost:3306/db02", echo=Tru
 条件写 Python 表达式：==  !=  >  .like()  .in_()
 ```
 
-![670](assets/Day12/file-20261127202318386.webp)
+![670](./assets/16-SQLAlchemy/file-20261127202318386.webp)
 
 - all()打印所有
 - one()打印第一条
@@ -131,7 +130,7 @@ engine = create_engine("mysql+pymysql://root:1234@localhost:3306/db02", echo=Tru
 
 ### 条件查询
 
-![660](assets/Day12/file-20261127203451117.webp)
+![660](./assets/16-SQLAlchemy/file-20261127203451117.webp)
 
 ### scalars()
 ```py
@@ -181,7 +180,7 @@ s1 = select(AiMessage).limit(4).offset(2) _#limit_ _2__,__4_
 - where()
 - values()
 - 两种方式
-![634](assets/Day12/file-20261128085344009.webp)
+![634](./assets/16-SQLAlchemy/file-20261128085344009.webp)
 
 
 ## 删除
@@ -190,7 +189,7 @@ s1 = select(AiMessage).limit(4).offset(2) _#limit_ _2__,__4_
 - in_([])删除多条数据时
 - commit()
 
-![](assets/Day12/file-20261128085649446.webp)
+![](./assets/16-SQLAlchemy/file-20261128085649446.webp)
 ## 代码优化
 
 1. 创建引擎engine=<mark style="background:#d3f8b6">create_async_engine</mark>("mysql+<mark style="background:#d3f8b6">aiomysql</mark>://root:1234@localhost:3306/ai_partner_db", echo=True)

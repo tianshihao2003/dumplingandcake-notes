@@ -1,10 +1,8 @@
 ---
-title: "Day13"
-date: 2026-11-28
+title: "16-Depends依赖注入"
+date: 2026-11-30
 cover: false
 ---
-
-# Depends依赖注入
 
 一句话介绍：Depends 是 FastAPI 的依赖注入机制，用于在<mark style="background:#d3f8b6">路由处理函数执行前自动获取所需的资源或执行初始化逻辑</mark>，实现"声明式依赖"。
 
@@ -109,67 +107,3 @@ ai_response= response.choices[0].message.content
 
 ```
 
-# FastAPI路由
-
-## APIRouter
-
-介绍：APIRouter 是 FastAPI 官方推荐的“路由组织器”，用于将<mark style="background:#d3f8b6">不同功能的接口拆分到独立文件</mark>中，最后像拼图一样<mark style="background:#d3f8b6">整合到主应用</mark>，既保持了代码整洁，又保留了 FastAPI 的全部强大功能。
-
-### 两步走
-
-1. 创建 APIRouter 路由对象 （路由对象的用法，与FastAPI基本都是一样的）。
-   router = APIRouter(prefix="/前缀", tags=["tag"])
-2. 在主应用中包含自定义的 APIRouter 路由。
-   app.include_router(router_name)
-
-### 实现
-```py
-router = APIRouter(prefix="/api", tags=["伴侣预设信息"]) 
-
-@router.get("/presets",summary="伴侣预设信息预览")
-async def load_presets(session: AsyncSession = Depends(get_session))->ApiResponse:
-	return []
-	
-# 主应用
-# 导包、添加
-app.include_router(router)
-```
-- @app.get("/api/presets")-->@router.get("/api/presets")
-- APIRouter()的括号中可提取路由函数中的内容，比如：
-	- tags=[""]
-	- /api/presets
-- 可以把 APIRouter 可以看做成一个 "迷你版的 FastAPI 类"
-
-# FastAPI生命周期
-
-## 思考：关于数据库连接池初始化的时机?
-
-1. 直接定义时，导入模块就直接被执行创建。可能存在资源的浪费
-2. 解决：在项目 **"真正启动"** 和 **"真正关闭"** 的时候进行创建和销毁
-
-## 介绍
-
-在FastAPI中，**生命周期**（Lifespan）指的是应用程序**从启动到关闭的整个过程**。
-在这个过程中，我们可以在两个关键时机执行自定义的代码：
-1. 启动时（Startup）：在应用程序开始接收请求之前执行
-2. 关闭时（Shutdown）：在应用程序停止接收请求之后执行
-
-## 入门程序
-
-- `lifespan`参数
-- `@asynccontextmanager`装饰器，将普通函数转换为**异步上下文管理器**
-```Python
-@asynccontextmanager
-async def start_and_stop(app: FastAPI):
-    print("项目启动 ~ , 准备环境, 加载资源 ~")
-    yield
-    print("项目结束 ~ , 清理环境, 释放资源 ~")
-
-#1．创建FastAPI实例
-app=FastAPI(title="AI智能伴侣", description="AI智能伴侣演示的案例", version="V1.0", lifespan=start_and_stop)
-```
-
-## 讲义案例优化思路
-
-1. 将案例中的创建引擎和会话工厂的代码放进一个函数中，然后主函数使用@asynccontextmanager装饰器定义一个函数配合yield操作函数进行引擎的开启和关闭。
-2. 在FastAPI实例中要添加lifespan参数，比如入门程序的`lifespan=start_and_stop`
