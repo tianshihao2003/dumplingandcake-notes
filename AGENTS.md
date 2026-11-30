@@ -66,6 +66,14 @@ pnpm images      # 只跑图片压缩/上传
 - PowerShell 控制台会把中文路径显示成乱码，判断文件名用 read/glob 工具，不要信终端里的乱码输出。
 - 页面/笔记数量随内容变化，`DEPLOY.md` 里的 269/289 是当时快照，别当固定断言。
 
+## 定时发布
+
+- Windows 任务计划「笔记站每日自动发布」每天 **21:00** 运行 `scripts/publish-notes.ps1`。
+- 流程：`pnpm sync` → 有笔记变化则 `pnpm build` → 只暂存 `docs/posts`、`notes.json`、`.imagebed-cache.json` → commit → `git push origin main`。
+- 日志在 `%LOCALAPPDATA%\notes-publish\publish-YYYY-MM-DD.log`。
+- 5173 端口有 dev server 时任务会直接失败，避免 build 和 dev 抢 `.temp`。
+- 手动演练：`powershell -NoProfile -ExecutionPolicy Bypass -File scripts\publish-notes.ps1 -DryRun`。
+
 ## Git / 部署
 
 - 分支 `main`，push 后 Vercel 自动构建。
