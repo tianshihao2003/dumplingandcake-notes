@@ -1,5 +1,5 @@
 ---
-title: "Docker操作"
+title: "02-Docker操作"
 date: 2026-12-01
 cover: false
 ---
@@ -57,8 +57,56 @@ docker run -d \  # 创建并运行一个容器，`-d`则是让容器以后台进
 | docker save                                            | 保存镜像到本地压缩文件         | [docker save](https://docs.docker.com/engine/reference/commandline/save/)       |
 | docker load                                            | 加载本地压缩文件到镜像         | [docker load](https://docs.docker.com/engine/reference/commandline/load/)       |
 | docker inspect                                         | 查看容器详细信息            | [docker inspect](https://docs.docker.com/engine/reference/commandline/inspect/) |
+### 注意事项 
+
+- 删除容器之前需要先关闭容器
+- 启动容器的时候启动失败可能是端口被占用
+
 ### 演示
 
+```shell
+# 第1步，去DockerHub查看nginx镜像仓库及相关信息 
 
+# 第2步，查看镜像
+docker images
+
+# 第3步，拉取Nginx镜像 (本地已经有了，不要拉取了)
+docker pull nginx:alpine
+
+# 第4步，创建Nginx容器
+docker run -d --name nginx -p 80:80 nginx:alpine
+
+# 第5步，查看运行中容器
+docker ps
+
+# 也可以加格式化方式访问，格式会更加清爽
+docker ps --format "table &#123;&#123;.ID}}\t&#123;&#123;.Image}}\t&#123;&#123;.Ports}}\t&#123;&#123;.Status}}\t&#123;&#123;.Names}}"
+
+# 第6步，停止容器
+docker stop nginx
+
+# 第7步，查看所有容器
+docker ps -a
+
+# 第8步，再次启动nginx容器
+docker start nginx
+
+# 第9步，再次查看容器
+docker ps
+
+# 第10步，查看容器详细信息，容器的一些配置信息
+docker inspect nginx
+
+# 第11步，进入容器,查看容器内目录
+docker exec -it nginx sh
+
+ctrl d 退出容器
+
+# 第12步，删除容器
+docker rm nginx
+
+# 发现无法删除，因为容器运行中，强制删除容器
+docker rm -f nginx
+```
 
 

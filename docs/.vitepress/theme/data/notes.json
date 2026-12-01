@@ -1,20 +1,5 @@
 [
 	{
-		"url": "/posts/AI/Claude Code Skills 介绍.html",
-		"title": "Claude Code Skills 介绍：我正在使用的 18 个实用技能",
-		"date": "2026-07-15",
-		"tags": [
-			"claudecode",
-			"skills",
-			"AI工具"
-		],
-		"description": "介绍我在 Claude Code 中安装和使用的 18 个 Skills，涵盖创意构思、代码审查、前端设计、Vercel 部署优化、系统化调试、并行开发等工作流，来自 Anthropic、Vercel 和 Superpowers 三个来源。",
-		"hidden": false,
-		"dir": "AI",
-		"filename": "Claude Code Skills 介绍",
-		"words": 5480
-	},
-	{
 		"url": "/posts/AI/claude code命令.html",
 		"title": "Claude Code 常用命令",
 		"date": "2026-06-09",
@@ -27,23 +12,6 @@
 		"dir": "AI",
 		"filename": "claude code命令",
 		"words": 992
-	},
-	{
-		"url": "/posts/AI/DeepSeek加图片识别.html",
-		"title": "DeepSeek 没有图片识别功能？自己给它加一个",
-		"date": "2026-08-10",
-		"tags": [
-			"DeepSeek",
-			"OpenCode",
-			"ClaudeCode",
-			"视觉识别",
-			"教程"
-		],
-		"description": "DeepSeek 是纯文本模型看不了图，用 OpenCode Go 订阅里支持视觉的 qwen3.6-plus 模型，写一个脚本 + 配一个 Skill，让 AI 编码工具自动获得图片识别能力。",
-		"hidden": false,
-		"dir": "AI",
-		"filename": "DeepSeek加图片识别",
-		"words": 1221
 	},
 	{
 		"url": "/posts/AI/opencode-go接入cc-switch配置教程.html",
@@ -88,7 +56,7 @@
 		"hidden": false,
 		"dir": "其他学习/英语",
 		"filename": "48个音标",
-		"words": 477
+		"words": 450
 	},
 	{
 		"url": "/posts/其他学习/英语/日常编程英语单词积累.html",
@@ -294,26 +262,48 @@
 		"words": 1407
 	},
 	{
-		"url": "/posts/编程学习/Docker/Docker安装.html",
-		"title": "Docker安装",
+		"url": "/posts/编程学习/Docker/01-Docker安装.html",
+		"title": "01-Docker安装",
 		"date": "2026-12-01",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "编程学习/Docker",
-		"filename": "Docker安装",
+		"filename": "01-Docker安装",
 		"words": 184
 	},
 	{
-		"url": "/posts/编程学习/Docker/Docker操作.html",
-		"title": "Docker操作",
+		"url": "/posts/编程学习/Docker/02-Docker操作.html",
+		"title": "02-Docker操作",
 		"date": "2026-12-01",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "编程学习/Docker",
-		"filename": "Docker操作",
-		"words": 1944
+		"filename": "02-Docker操作",
+		"words": 1985
+	},
+	{
+		"url": "/posts/编程学习/Docker/03-数据卷.html",
+		"title": "03-数据卷",
+		"date": "2026-12-01",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/Docker",
+		"filename": "03-数据卷",
+		"words": 1049
+	},
+	{
+		"url": "/posts/编程学习/Docker/04-自定义镜像.html",
+		"title": "04-自定义镜像",
+		"date": "2026-12-01",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/Docker",
+		"filename": "04-自定义镜像",
+		"words": 1810
 	},
 	{
 		"url": "/posts/编程学习/langchain4j/50-归档/学习文档.html",
@@ -395,13 +385,13 @@
 	{
 		"url": "/posts/编程学习/linux/60-面试题/每日中午分享课题.html",
 		"title": "每日中午分享课题",
-		"date": "2026-11-30",
+		"date": "2026-12-01",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "编程学习/linux/60-面试题",
 		"filename": "每日中午分享课题",
-		"words": 1549
+		"words": 3066
 	},
 	{
 		"url": "/posts/编程学习/note-organizer 使用说明.html",
@@ -1052,13 +1042,13 @@
 	{
 		"url": "/posts/编程学习/python/60-面试题/每日中午分享课题.html",
 		"title": "技术分享题目",
-		"date": "2026-11-28",
+		"date": "2026-12-01",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "编程学习/python/60-面试题",
 		"filename": "每日中午分享课题",
-		"words": 14280
+		"words": 14316
 	},
 	{
 		"url": "/posts/编程学习/python/70-练习题/05-面向对象.html",
@@ -1096,7 +1086,7 @@
 	{
 		"url": "/posts/编程学习/python/70-练习题/作业题/01-数据存储与运算.html",
 		"title": "01-数据存储与运算",
-		"date": "2026-11-28",
+		"date": "2026-12-01",
 		"tags": [],
 		"description": "",
 		"hidden": false,
@@ -1107,7 +1097,7 @@
 	{
 		"url": "/posts/编程学习/python/70-练习题/作业题/02-流程控制语句.html",
 		"title": "02-流程控制语句",
-		"date": "2026-11-28",
+		"date": "2026-12-01",
 		"tags": [],
 		"description": "",
 		"hidden": false,
@@ -1129,7 +1119,7 @@
 	{
 		"url": "/posts/编程学习/python/70-练习题/作业题/04-数据容器.html",
 		"title": "04-数据容器",
-		"date": "2026-11-28",
+		"date": "2026-12-01",
 		"tags": [],
 		"description": "",
 		"hidden": false,
@@ -1151,7 +1141,7 @@
 	{
 		"url": "/posts/编程学习/python/70-练习题/作业题/06-面向对象.html",
 		"title": "06-面向对象",
-		"date": "2026-11-24",
+		"date": "2026-12-01",
 		"tags": [],
 		"description": "",
 		"hidden": false,
@@ -1162,7 +1152,7 @@
 	{
 		"url": "/posts/编程学习/python/70-练习题/作业题/07-面向对象.html",
 		"title": "07-面向对象",
-		"date": "2026-11-28",
+		"date": "2026-12-01",
 		"tags": [],
 		"description": "",
 		"hidden": false,
@@ -1173,7 +1163,7 @@
 	{
 		"url": "/posts/编程学习/python/70-练习题/作业题/08-AI应用实战.html",
 		"title": "08-AI应用实战",
-		"date": "2026-11-24",
+		"date": "2026-12-01",
 		"tags": [],
 		"description": "",
 		"hidden": false,
@@ -1206,7 +1196,7 @@
 	{
 		"url": "/posts/编程学习/python/70-练习题/作业题/11-AI应用实战.html",
 		"title": "11-AI应用实战",
-		"date": "2026-11-27",
+		"date": "2026-12-01",
 		"tags": [],
 		"description": "",
 		"hidden": false,
