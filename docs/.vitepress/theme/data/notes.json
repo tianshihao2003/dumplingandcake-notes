@@ -294,6 +294,28 @@
 		"words": 1407
 	},
 	{
+		"url": "/posts/编程学习/Docker/Docker安装.html",
+		"title": "Docker安装",
+		"date": "2026-12-01",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/Docker",
+		"filename": "Docker安装",
+		"words": 184
+	},
+	{
+		"url": "/posts/编程学习/Docker/Docker操作.html",
+		"title": "Docker操作",
+		"date": "2026-12-01",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/Docker",
+		"filename": "Docker操作",
+		"words": 1944
+	},
+	{
 		"url": "/posts/编程学习/langchain4j/50-归档/学习文档.html",
 		"title": "学习文档",
 		"date": "2026-11-13",
@@ -917,19 +939,19 @@
 		"words": 1398
 	},
 	{
-		"url": "/posts/编程学习/python/30-笔记/知识导图/08-AI智能伴侣功能实现.html",
-		"title": "08-AI智能伴侣功能实现",
-		"date": "2026-11-25",
+		"url": "/posts/编程学习/python/30-笔记/知识导图/08-使用nginx进行前后端交互.html",
+		"title": "08-使用nginx进行前后端交互",
+		"date": "2026-12-01",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "编程学习/python/30-笔记/知识导图",
-		"filename": "08-AI智能伴侣功能实现",
-		"words": 1312
+		"filename": "08-使用nginx进行前后端交互",
+		"words": 1316
 	},
 	{
-		"url": "/posts/编程学习/python/30-笔记/知识导图/09-AI应用实战功能实现.html",
-		"title": "09-AI应用实战功能实现",
+		"url": "/posts/编程学习/python/30-笔记/知识导图/09-工程化和RESTful规范及日志和mysql.html",
+		"title": "09-工程化和RESTful规范及日志和mysql",
 		"date": "2026-11-24",
 		"tags": [
 			"大纲笔记"
@@ -937,8 +959,8 @@
 		"description": "",
 		"hidden": false,
 		"dir": "编程学习/python/30-笔记/知识导图",
-		"filename": "09-AI应用实战功能实现",
-		"words": 1156
+		"filename": "09-工程化和RESTful规范及日志和mysql",
+		"words": 1129
 	},
 	{
 		"url": "/posts/编程学习/python/30-笔记/知识导图/MySQL数据库的操作.html",

@@ -3,10 +3,9 @@ tags:
   - 大纲笔记
 date: 2026-11-24
 cover: false
-title: "09-AI应用实战功能实现"
+title: "09-工程化和RESTful规范及日志和mysql"
 ---
-- AI 应用实战功能实现
-	- [ ] 审视：对照笔记逐节核对，确认讲义丢失的两张表（约束、SQL 分类）没有漏点
+- 工程化和RESTful规范及日志和mysql
 	- 会话管理
 		- 会话列表
 			- `GET /api/sessions`
