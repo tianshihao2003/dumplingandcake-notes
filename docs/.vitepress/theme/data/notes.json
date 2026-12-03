@@ -1,6 +1,6 @@
 [
 	{
-		"url": "/posts/AI/claude code命令.html",
+		"url": "/posts/AI/AI编程智能体/claudecode/claude code命令.html",
 		"title": "Claude Code 常用命令",
 		"date": "2026-06-09",
 		"tags": [
@@ -9,29 +9,45 @@
 		],
 		"description": "Claude Code 常用命令速查：恢复会话、压缩上下文、切换模型、调整努力程度、权限模式……按用途分组整理成表格，随用随查。",
 		"hidden": false,
-		"dir": "AI",
+		"dir": "AI/AI编程智能体/claudecode",
 		"filename": "claude code命令",
-		"words": 992
+		"words": 1146
 	},
 	{
-		"url": "/posts/AI/opencode-go接入cc-switch配置教程.html",
-		"title": "OpenCode Go 接入 CC Switch：Claude Code 原生 API 格式配置教程",
-		"date": "2026-08-08",
-		"tags": [
-			"OpenCode",
-			"Claude Code",
-			"CC Switch",
-			"AI 编程",
-			"教程"
-		],
-		"description": "想用 Claude Code 又不想碰官方 API 的定价？OpenCode Go 订阅自带 Anthropic 原生格式端点，配合 CC Switch 桌面端，填一个 Base URL 加 API Key 就能把 Claude Code 切到 Go 的模型上，Qwen3.8 Max、MiniMax M3 随便切。",
+		"url": "/posts/AI/skill/自定义skill/学习闭环教练.html",
+		"title": "学习闭环教练",
+		"date": "2026-12-02",
+		"tags": [],
+		"description": "",
 		"hidden": false,
-		"dir": "AI",
-		"filename": "opencode-go接入cc-switch配置教程",
-		"words": 2107
+		"dir": "AI/skill/自定义skill",
+		"filename": "学习闭环教练",
+		"words": 1515
 	},
 	{
-		"url": "/posts/AI/用AI批量生成高密度拼贴风博客封面.html",
+		"url": "/posts/AI/skill/自定义skill/题库整理.html",
+		"title": "题库整理",
+		"date": "2026-12-01",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "AI/skill/自定义skill",
+		"filename": "题库整理",
+		"words": 773
+	},
+	{
+		"url": "/posts/AI/提示词/学习/2026年12月2日.html",
+		"title": "2026年12月2日",
+		"date": "2026-12-02",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "AI/提示词/学习",
+		"filename": "2026年12月2日",
+		"words": 326
+	},
+	{
+		"url": "/posts/AI/提示词/用AI批量生成高密度拼贴风博客封面.html",
 		"title": "用 AI 批量生成高密度拼贴风博客封面：一套可完整复现的提示词工作流",
 		"date": "2026-09-23",
 		"tags": [
@@ -41,7 +57,7 @@
 		],
 		"description": "《Python 学习笔记》封面工程的完整方法论（v3，截至第 68 篇 +《羊毛分享》2 篇）：设计规范、提示词模板、表情池、变量速查表、工具链、后处理脚本和全部踩过的坑。把这篇文章原样交给任何 AI 智能体，配上素材，就能生成同样的效果。",
 		"hidden": false,
-		"dir": "AI",
+		"dir": "AI/提示词",
 		"filename": "用AI批量生成高密度拼贴风博客封面",
 		"words": 10238
 	},
@@ -262,48 +278,106 @@
 		"words": 1407
 	},
 	{
-		"url": "/posts/编程学习/Docker/01-Docker安装.html",
+		"url": "/posts/编程学习/Docker/30-笔记/01-Docker安装.html",
 		"title": "01-Docker安装",
 		"date": "2026-12-01",
 		"tags": [],
 		"description": "",
 		"hidden": false,
-		"dir": "编程学习/Docker",
+		"dir": "编程学习/Docker/30-笔记",
 		"filename": "01-Docker安装",
 		"words": 184
 	},
 	{
-		"url": "/posts/编程学习/Docker/02-Docker操作.html",
+		"url": "/posts/编程学习/Docker/30-笔记/02-Docker操作.html",
 		"title": "02-Docker操作",
 		"date": "2026-12-01",
 		"tags": [],
 		"description": "",
 		"hidden": false,
-		"dir": "编程学习/Docker",
+		"dir": "编程学习/Docker/30-笔记",
 		"filename": "02-Docker操作",
 		"words": 1985
 	},
 	{
-		"url": "/posts/编程学习/Docker/03-数据卷.html",
+		"url": "/posts/编程学习/Docker/30-笔记/03-数据卷.html",
 		"title": "03-数据卷",
 		"date": "2026-12-01",
 		"tags": [],
 		"description": "",
 		"hidden": false,
-		"dir": "编程学习/Docker",
+		"dir": "编程学习/Docker/30-笔记",
 		"filename": "03-数据卷",
 		"words": 1049
 	},
 	{
-		"url": "/posts/编程学习/Docker/04-自定义镜像.html",
+		"url": "/posts/编程学习/Docker/30-笔记/04-自定义镜像.html",
 		"title": "04-自定义镜像",
-		"date": "2026-12-01",
+		"date": "2026-12-02",
 		"tags": [],
 		"description": "",
 		"hidden": false,
-		"dir": "编程学习/Docker",
+		"dir": "编程学习/Docker/30-笔记",
 		"filename": "04-自定义镜像",
-		"words": 1810
+		"words": 1814
+	},
+	{
+		"url": "/posts/编程学习/Docker/70-练习题/01-Docker基础综合-练习题.html",
+		"title": "01-Docker基础综合-练习题",
+		"date": "2026-12-02",
+		"tags": [
+			"练习题",
+			"Docker",
+			"容器"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/Docker/70-练习题",
+		"filename": "01-Docker基础综合-练习题",
+		"words": 11507
+	},
+	{
+		"url": "/posts/编程学习/Docker/70-练习题/参考答案/01-Docker基础综合-参考答案.html",
+		"title": "01-Docker基础综合-参考答案",
+		"date": "2026-12-02",
+		"tags": [
+			"参考答案",
+			"Docker",
+			"容器"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/Docker/70-练习题/参考答案",
+		"filename": "01-Docker基础综合-参考答案",
+		"words": 5017
+	},
+	{
+		"url": "/posts/编程学习/Docker/70-练习题/待整理卡点.html",
+		"title": "待整理卡点",
+		"date": "2026-12-02",
+		"tags": [
+			"待整理卡点",
+			"Docker"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/Docker/70-练习题",
+		"filename": "待整理卡点",
+		"words": 3619
+	},
+	{
+		"url": "/posts/编程学习/Docker/70-练习题/错题本/错题总览.html",
+		"title": "错题总览",
+		"date": "2026-12-02",
+		"tags": [
+			"错题总览",
+			"Docker"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/Docker/70-练习题/错题本",
+		"filename": "错题总览",
+		"words": 1444
 	},
 	{
 		"url": "/posts/编程学习/langchain4j/50-归档/学习文档.html",
@@ -392,6 +466,34 @@
 		"dir": "编程学习/linux/60-面试题",
 		"filename": "每日中午分享课题",
 		"words": 3066
+	},
+	{
+		"url": "/posts/编程学习/linux/70-练习题/01-Linux常用命令-练习题.html",
+		"title": "01-Linux常用命令-练习题",
+		"date": "2026-12-02",
+		"tags": [
+			"练习题",
+			"Linux"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/linux/70-练习题",
+		"filename": "01-Linux常用命令-练习题",
+		"words": 4598
+	},
+	{
+		"url": "/posts/编程学习/linux/70-练习题/参考答案/01-Linux常用命令-参考答案.html",
+		"title": "01-Linux常用命令-参考答案",
+		"date": "2026-12-02",
+		"tags": [
+			"参考答案",
+			"Linux"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/linux/70-练习题/参考答案",
+		"filename": "01-Linux常用命令-参考答案",
+		"words": 4943
 	},
 	{
 		"url": "/posts/编程学习/note-organizer 使用说明.html",
@@ -708,24 +810,24 @@
 	{
 		"url": "/posts/编程学习/python/30-笔记/14-MySQL数据库命令.html",
 		"title": "14-MySQL数据库命令",
-		"date": "2026-11-30",
+		"date": "2026-12-02",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "编程学习/python/30-笔记",
 		"filename": "14-MySQL数据库命令",
-		"words": 6
+		"words": 2838
 	},
 	{
 		"url": "/posts/编程学习/python/30-笔记/15-事务.html",
 		"title": "15-事务",
-		"date": "2026-11-30",
+		"date": "2026-12-02",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "编程学习/python/30-笔记",
 		"filename": "15-事务",
-		"words": 5
+		"words": 450
 	},
 	{
 		"url": "/posts/编程学习/python/30-笔记/16-Depends依赖注入.html",
@@ -770,6 +872,17 @@
 		"dir": "编程学习/python/30-笔记",
 		"filename": "18-FastAPI生命周期",
 		"words": 452
+	},
+	{
+		"url": "/posts/编程学习/python/30-笔记/19-MySQL中的数据类型.html",
+		"title": "19-MySQL中的数据类型",
+		"date": "2026-12-02",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/python/30-笔记",
+		"filename": "19-MySQL中的数据类型",
+		"words": 373
 	},
 	{
 		"url": "/posts/编程学习/python/30-笔记/概念卡/case匹配多个值.html",
@@ -1214,17 +1327,6 @@
 		"dir": "编程学习/python/70-练习题/作业题",
 		"filename": "12-AI应用实战",
 		"words": 1617
-	},
-	{
-		"url": "/posts/编程学习/python/70-练习题/出题方法.html",
-		"title": "出题方法",
-		"date": "2026-11-19",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/python/70-练习题",
-		"filename": "出题方法",
-		"words": 26
 	},
 	{
 		"url": "/posts/编程学习/黑马学习路线.html",
