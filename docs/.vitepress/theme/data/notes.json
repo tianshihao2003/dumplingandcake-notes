@@ -47,6 +47,17 @@
 		"words": 326
 	},
 	{
+		"url": "/posts/AI/提示词/生图/明仔的大肥鱼提示词.html",
+		"title": "明仔的大肥鱼提示词",
+		"date": "2026-12-03",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "AI/提示词/生图",
+		"filename": "明仔的大肥鱼提示词",
+		"words": 0
+	},
+	{
 		"url": "/posts/AI/提示词/用AI批量生成高密度拼贴风博客封面.html",
 		"title": "用 AI 批量生成高密度拼贴风博客封面：一套可完整复现的提示词工作流",
 		"date": "2026-09-23",
@@ -167,6 +178,17 @@
 		"words": 33
 	},
 	{
+		"url": "/posts/常用命令/排版好的可直接复制的命令.html",
+		"title": "排版好的可直接复制的命令",
+		"date": "2026-12-03",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "常用命令",
+		"filename": "排版好的可直接复制的命令",
+		"words": 0
+	},
+	{
 		"url": "/posts/开发工具/AI/DeepSeekHarness/安装的插件.html",
 		"title": "安装的插件",
 		"date": "2026-11-16",
@@ -250,6 +272,17 @@
 		"dir": "开发工具/VSCode",
 		"filename": "问题与技巧",
 		"words": 874
+	},
+	{
+		"url": "/posts/编程学习/2026年12月3日.html",
+		"title": "2026年12月3日",
+		"date": "2026-12-03",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习",
+		"filename": "2026年12月3日",
+		"words": 843
 	},
 	{
 		"url": "/posts/编程学习/Boss直聘技术总结.html",
