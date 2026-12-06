@@ -1,6 +1,6 @@
 ---
 title: "16-Depends依赖注入"
-date: 2026-11-30
+date: 2026-12-06
 cover: false
 ---
 
@@ -76,7 +76,7 @@ async def load_presets(session: AsyncSession = Depends(manage_session)):
 
 ### routers路由包
 
-# opencode配置代码（可复用）
+# opencode调用配置代码（可复用）
 
 ```py
 #创建一个openai客户端,指定模型的apikey及模型服务商地址  

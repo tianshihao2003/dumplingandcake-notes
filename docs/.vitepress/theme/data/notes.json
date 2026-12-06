@@ -14,6 +14,17 @@
 		"words": 1146
 	},
 	{
+		"url": "/posts/AI/skill/自定义skill/chrome-bookmarks-nav.html",
+		"title": "chrome-bookmarks-nav",
+		"date": "2026-12-06",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "AI/skill/自定义skill",
+		"filename": "chrome-bookmarks-nav",
+		"words": 1477
+	},
+	{
 		"url": "/posts/AI/skill/自定义skill/卡点本.html",
 		"title": "卡点本",
 		"date": "2026-12-04",
@@ -99,13 +110,13 @@
 	{
 		"url": "/posts/其他学习/英语/manggo生词本.html",
 		"title": "manggo生词本",
-		"date": "2026-12-04",
+		"date": "2026-12-06",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "其他学习/英语",
 		"filename": "manggo生词本",
-		"words": 121
+		"words": 340
 	},
 	{
 		"url": "/posts/其他学习/英语/英语学习方法.html",
@@ -499,17 +510,6 @@
 		"words": 35
 	},
 	{
-		"url": "/posts/编程学习/linux/60-面试题/每日中午分享课题.html",
-		"title": "每日中午分享课题",
-		"date": "2026-12-01",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/linux/60-面试题",
-		"filename": "每日中午分享课题",
-		"words": 3066
-	},
-	{
 		"url": "/posts/编程学习/linux/70-练习题/01-Linux常用命令-练习题.html",
 		"title": "01-Linux常用命令-练习题",
 		"date": "2026-12-02",
@@ -874,13 +874,13 @@
 	{
 		"url": "/posts/编程学习/python/30-笔记/16-Depends依赖注入.html",
 		"title": "16-Depends依赖注入",
-		"date": "2026-11-30",
+		"date": "2026-12-06",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "编程学习/python/30-笔记",
 		"filename": "16-Depends依赖注入",
-		"words": 1083
+		"words": 1085
 	},
 	{
 		"url": "/posts/编程学习/python/30-笔记/16-SQLAlchemy.html",
@@ -1395,6 +1395,17 @@
 		"words": 9
 	},
 	{
+		"url": "/posts/诗词收藏/夜雨寄北.html",
+		"title": "夜雨寄北",
+		"date": "2026-12-06",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "诗词收藏",
+		"filename": "夜雨寄北",
+		"words": 207
+	},
+	{
 		"url": "/posts/项目学习/AstrBot/AstrBot.html",
 		"title": "AstrBot",
 		"date": "2026-10-31",
@@ -1514,6 +1525,28 @@
 		"dir": "项目学习/安心保/30-笔记",
 		"filename": "02-项目架构图",
 		"words": 959
+	},
+	{
+		"url": "/posts/项目学习/安心保/30-笔记/03-LangChain.html",
+		"title": "03-LangChain",
+		"date": "2026-12-06",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "项目学习/安心保/30-笔记",
+		"filename": "03-LangChain",
+		"words": 1001
+	},
+	{
+		"url": "/posts/项目学习/安心保/每日中午分享课题/每日中午分享课题.html",
+		"title": "每日中午分享课题",
+		"date": "2026-12-06",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "项目学习/安心保/每日中午分享课题",
+		"filename": "每日中午分享课题",
+		"words": 4841
 	},
 	{
 		"url": "/posts/编程学习/python/30-笔记/知识导图/01-基础知识-手绘图.html",
