@@ -14,6 +14,17 @@
 		"words": 1146
 	},
 	{
+		"url": "/posts/AI/skill/自定义skill/卡点本.html",
+		"title": "卡点本",
+		"date": "2026-12-04",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "AI/skill/自定义skill",
+		"filename": "卡点本",
+		"words": 459
+	},
+	{
 		"url": "/posts/AI/skill/自定义skill/学习闭环教练.html",
 		"title": "学习闭环教练",
 		"date": "2026-12-02",
@@ -86,17 +97,15 @@
 		"words": 450
 	},
 	{
-		"url": "/posts/其他学习/英语/日常编程英语单词积累.html",
-		"title": "48个音标",
-		"date": "2026-08-15",
-		"tags": [
-			"单词"
-		],
-		"description": "日常编程英语单词积累",
+		"url": "/posts/其他学习/英语/manggo生词本.html",
+		"title": "manggo生词本",
+		"date": "2026-12-04",
+		"tags": [],
+		"description": "",
 		"hidden": false,
 		"dir": "其他学习/英语",
-		"filename": "日常编程英语单词积累",
-		"words": 4334
+		"filename": "manggo生词本",
+		"words": 121
 	},
 	{
 		"url": "/posts/其他学习/英语/英语学习方法.html",
@@ -112,13 +121,13 @@
 	{
 		"url": "/posts/其他学习/英语/软件英语记录.html",
 		"title": "软件英语记录",
-		"date": "2026-11-11",
+		"date": "2026-12-04",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "其他学习/英语",
 		"filename": "软件英语记录",
-		"words": 642
+		"words": 680
 	},
 	{
 		"url": "/posts/如何整理笔记.html",
@@ -152,6 +161,17 @@
 		"dir": "学习文档",
 		"filename": "vibcoding基础班",
 		"words": 71
+	},
+	{
+		"url": "/posts/学习路线/git和GitHub.html",
+		"title": "git和GitHub",
+		"date": "2026-12-04",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "学习路线",
+		"filename": "git和GitHub",
+		"words": 88
 	},
 	{
 		"url": "/posts/对于复习的看法.html",
@@ -189,28 +209,6 @@
 		"words": 0
 	},
 	{
-		"url": "/posts/开发工具/AI/DeepSeekHarness/安装的插件.html",
-		"title": "安装的插件",
-		"date": "2026-11-16",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "开发工具/AI/DeepSeekHarness",
-		"filename": "安装的插件",
-		"words": 0
-	},
-	{
-		"url": "/posts/开发工具/Git/GitHubDesktop/汉化方法.html",
-		"title": "汉化方法",
-		"date": "2026-11-17",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "开发工具/Git/GitHubDesktop",
-		"filename": "汉化方法",
-		"words": 68
-	},
-	{
 		"url": "/posts/开发工具/Git/Git的命令学习记录.html",
 		"title": "Git的命令学习记录",
 		"date": "2026-08-15",
@@ -222,6 +220,28 @@
 		"dir": "开发工具/Git",
 		"filename": "Git的命令学习记录",
 		"words": 40
+	},
+	{
+		"url": "/posts/开发工具/Git/未命名.html",
+		"title": "未命名",
+		"date": "2026-12-04",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "开发工具/Git",
+		"filename": "未命名",
+		"words": 0
+	},
+	{
+		"url": "/posts/开发工具/GitHub/GitHubDesktop/汉化方法.html",
+		"title": "汉化方法",
+		"date": "2026-11-17",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "开发工具/GitHub/GitHubDesktop",
+		"filename": "汉化方法",
+		"words": 68
 	},
 	{
 		"url": "/posts/开发工具/PyCharm/PyCharm快捷键.html",
@@ -272,17 +292,6 @@
 		"dir": "开发工具/VSCode",
 		"filename": "问题与技巧",
 		"words": 874
-	},
-	{
-		"url": "/posts/编程学习/2026年12月3日.html",
-		"title": "2026年12月3日",
-		"date": "2026-12-03",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习",
-		"filename": "2026年12月3日",
-		"words": 843
 	},
 	{
 		"url": "/posts/编程学习/Boss直聘技术总结.html",
@@ -1461,6 +1470,50 @@
 		"dir": "项目学习/RuoYi AI",
 		"filename": "项目文档",
 		"words": 0
+	},
+	{
+		"url": "/posts/项目学习/安心保/10-卡点本/01-Docker发布端口从外部连不上.html",
+		"title": "01-Docker发布端口从外部连不上",
+		"date": "2026-12-04",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "项目学习/安心保/10-卡点本",
+		"filename": "01-Docker发布端口从外部连不上",
+		"words": 138
+	},
+	{
+		"url": "/posts/项目学习/安心保/10-卡点本/02-查询接口返回405（GET写成POST）.html",
+		"title": "02-查询接口返回405（GET写成POST）",
+		"date": "2026-12-04",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "项目学习/安心保/10-卡点本",
+		"filename": "02-查询接口返回405（GET写成POST）",
+		"words": 150
+	},
+	{
+		"url": "/posts/项目学习/安心保/30-笔记/01-整体项目的认识.html",
+		"title": "01-整体项目的认识",
+		"date": "2026-12-04",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "项目学习/安心保/30-笔记",
+		"filename": "01-整体项目的认识",
+		"words": 963
+	},
+	{
+		"url": "/posts/项目学习/安心保/30-笔记/02-项目架构图.html",
+		"title": "02-项目架构图",
+		"date": "2026-12-04",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "项目学习/安心保/30-笔记",
+		"filename": "02-项目架构图",
+		"words": 959
 	},
 	{
 		"url": "/posts/编程学习/python/30-笔记/知识导图/01-基础知识-手绘图.html",
