@@ -68,17 +68,6 @@
 		"words": 33
 	},
 	{
-		"url": "/posts/常用命令/排版好的可直接复制的命令.html",
-		"title": "排版好的可直接复制的命令",
-		"date": "2026-12-03",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "常用命令",
-		"filename": "排版好的可直接复制的命令",
-		"words": 0
-	},
-	{
 		"url": "/posts/开发工具/Git/Git的命令学习记录.html",
 		"title": "Git的命令学习记录",
 		"date": "2026-08-15",
@@ -90,17 +79,6 @@
 		"dir": "开发工具/Git",
 		"filename": "Git的命令学习记录",
 		"words": 40
-	},
-	{
-		"url": "/posts/开发工具/Git/未命名.html",
-		"title": "未命名",
-		"date": "2026-12-04",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "开发工具/Git",
-		"filename": "未命名",
-		"words": 0
 	},
 	{
 		"url": "/posts/开发工具/GitHub/GitHubDesktop/汉化方法.html",
@@ -615,7 +593,7 @@
 		"hidden": false,
 		"dir": "编程学习/python/30-笔记",
 		"filename": "05-面向对象",
-		"words": 3767
+		"words": 3780
 	},
 	{
 		"url": "/posts/编程学习/python/30-笔记/06-网络协议.html",
@@ -896,7 +874,7 @@
 		"hidden": false,
 		"dir": "编程学习/python/30-笔记/知识导图",
 		"filename": "03-数据容器",
-		"words": 915
+		"words": 928
 	},
 	{
 		"url": "/posts/编程学习/python/30-笔记/知识导图/04-函数.html",
@@ -1183,7 +1161,7 @@
 		"hidden": false,
 		"dir": "编程学习/python/70-练习题/作业题",
 		"filename": "09-AI智能伴侣功能实现",
-		"words": 3146
+		"words": 3165
 	},
 	{
 		"url": "/posts/编程学习/python/70-练习题/作业题/10-AI应用实战.html",
@@ -1440,7 +1418,7 @@
 		"hidden": false,
 		"dir": "项目学习/安心保/30-笔记",
 		"filename": "05-RAG",
-		"words": 1466
+		"words": 1433
 	},
 	{
 		"url": "/posts/项目学习/安心保/30-笔记/思维导图/RAG.html",
@@ -1451,7 +1429,7 @@
 		"hidden": false,
 		"dir": "项目学习/安心保/30-笔记/思维导图",
 		"filename": "RAG",
-		"words": 2142
+		"words": 0
 	},
 	{
 		"url": "/posts/项目学习/安心保/项目架构思维图.html",

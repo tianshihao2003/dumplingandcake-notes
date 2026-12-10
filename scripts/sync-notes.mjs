@@ -725,6 +725,159 @@ function makeImageResolver(noteRel) {
 	return { byName, fixPath };
 }
 
+// ---- gogoga Mind Map：mindmap: true 的笔记 / ![[脑图笔记]] → ```mindmap ----
+// 站点里由 theme/mindmap 渲染；这里只负责把 Obsidian 的两种写法落成同一种代码块。
+
+/** frontmatter 里 mindmap: true（或 Enhancing Mindmap 的 mindmap-plugin）就是脑图笔记 */
+function isMindMapText(text) {
+	const meta = readMeta(text);
+	return meta.mindmap === true || meta.mindmap === "true" || meta["mindmap-plugin"] != null;
+}
+
+function stripFrontmatterText(text) {
+	const lines = text.replace(/\r\n?/g, "\n").split("\n");
+	const fm = splitFrontmatter(lines);
+	return (fm ? lines.slice(fm.end + 1) : lines).join("\n").replace(/^\n+|\n+$/g, "");
+}
+
+/** 只带走和排版有关的键，别的 frontmatter 留在外层 */
+const MAP_OPTION_KEYS = [
+	"mindmap-theme",
+	"mindmap-structure",
+	"mindmap-background",
+	"mindmap-edge",
+	"mindmap-edge-dash",
+	"mindmap-edge-corner",
+	"mindmap-height",
+];
+
+function mapOptions(meta) {
+	const out = {};
+	for (const key of MAP_OPTION_KEYS) {
+		if (meta[key] !== undefined && meta[key] !== "") out[key] = String(meta[key]);
+	}
+	return out;
+}
+
+function makeMapBlock(body, options, fallbackTitle) {
+	const opts = { ...options };
+	if (fallbackTitle) opts["mindmap-title"] = fallbackTitle;
+	const head = ["---", ...Object.entries(opts).map(([k, v]) => `${k}: ${yamlStr(v)}`), "---"].join("\n");
+	const content = `${head}\n${body}`.trim();
+	const longest = Math.max(0, ...(content.match(/`{3,}/g) ?? []).map((m) => m.length));
+	const fence = "`".repeat(Math.max(3, longest + 1));
+	return `${fence}mindmap\n${content}\n${fence}`;
+}
+
+/** 脑图里的图片也换成宿主页面能访问的地址；渲染器再按 ![alt](url) 显示 */
+function rewriteMapImages(text, resolver) {
+	let out = transformOutsideCode(text, (line) =>
+		line.replace(OBSIDIAN_WIKI_IMG, (whole, target, pipe) => {
+			const url = resolver.byName(target.trim());
+			if (!url) return whole;
+			const alt = pipe && !/^\d+(?:x\d+)?$/.test(pipe.trim()) ? pipe.trim() : "";
+			return `![${alt}](${url})`;
+		}),
+	);
+	out = transformOutsideCode(out, (line) =>
+		line.replace(MD_IMG, (whole, alt, url) => {
+			const fixed = resolver.fixPath(url);
+			return fixed ? `![${alt}](${fixed})` : whole;
+		}),
+	);
+	return out;
+}
+
+/** 全库索引：Obsidian 里的 [[笔记]] 可能写全路径、也可能只写文件名 */
+function buildMapIndex(files) {
+	const notes = new Map();
+	const keys = new Map();
+	const add = (key, rel) => {
+		const k = key.replace(/\\/g, "/").replace(/\.md$/i, "").toLowerCase();
+		if (k && !keys.has(k)) keys.set(k, rel);
+	};
+	for (const f of files) {
+		if (!f.rel.endsWith(".md") || !f.full) continue;
+		const rel = f.rel.split(path.sep).join("/");
+		const text = readFileSync(f.full, "utf8");
+		const meta = readMeta(text);
+		if (!isMindMapText(text)) continue;
+		notes.set(rel, { text, meta, rel });
+		add(rel, rel);
+		add(rel.replace(/\.md$/i, ""), rel);
+		add(path.posix.basename(rel, ".md"), rel);
+		add(`${path.basename(SRC)}/${rel.replace(/\.md$/i, "")}`, rel);
+	}
+	const resolve = (target) => {
+		const clean = target.trim().split("#")[0].replace(/\\/g, "/");
+		if (!clean) return null;
+		for (const key of [clean, clean.replace(/^\.?\//, ""), path.posix.normalize(clean)]) {
+			const hit = keys.get(key.replace(/\.md$/i, "").toLowerCase());
+			if (hit) return notes.get(hit) ?? null;
+		}
+		return null;
+	};
+	return { resolve };
+}
+
+/** 普通笔记里独占一行的 ![[脑图笔记]] → ```mindmap 代码块；行内嵌入保持原样 */
+function expandMindMapEmbeds(text, resolver, index) {
+	const lines = text.replace(/\r\n?/g, "\n").split("\n");
+	const out = [];
+	let inFence = false;
+	let fenceChar = "";
+	let count = 0;
+	let miss = 0;
+	for (const line of lines) {
+		const mark = fenceMarker(line);
+		if (mark) {
+			if (!inFence) {
+				inFence = true;
+				fenceChar = mark;
+			} else if (mark === fenceChar) inFence = false;
+			out.push(line);
+			continue;
+		}
+		if (inFence) {
+			out.push(line);
+			continue;
+		}
+		const m = /^\s*!\[\[([^\]]+)\]\]\s*$/.exec(line);
+		if (!m) {
+			out.push(line);
+			continue;
+		}
+		const bar = m[1].indexOf("|");
+		const target = (bar === -1 ? m[1] : m[1].slice(0, bar)).trim();
+		const pipe = bar === -1 ? "" : m[1].slice(bar + 1).trim();
+		const note = index.resolve(target);
+		if (!note) {
+			if (!STAT_IMG_EXT.test(target) && !/\.(?:pdf|xmind|canvas|base|excalidraw|md)$/i.test(target)) miss++;
+			out.push(line);
+			continue;
+		}
+		const options = mapOptions(note.meta);
+		if (/^\d+(?:\.\d+)?%$/.test(pipe)) options["mindmap-zoom"] = pipe;
+		options["mindmap-href"] = `/posts/${note.rel.replace(/\.md$/i, ".html")}`;
+		out.push(makeMapBlock(rewriteMapImages(stripFrontmatterText(note.text), resolver), options, path.posix.basename(note.rel, ".md")));
+		count++;
+	}
+	return { text: out.join("\n"), count, miss };
+}
+
+/** mindmap: true 的笔记页：正文整块变成脑图 */
+function wrapMindMapPage(text, rel, title, resolver) {
+	const lines = text.replace(/\r\n?/g, "\n").split("\n");
+	const fm = splitFrontmatter(lines);
+	const head = fm ? lines.slice(0, fm.end + 1).join("\n") : "";
+	const body = stripFrontmatterText(text);
+	const meta = readMeta(text);
+	const options = mapOptions(meta);
+	const block = makeMapBlock(rewriteMapImages(body, resolver), options, title || path.basename(rel, ".md"));
+	return head ? `${head}\n\n${block}\n` : `${block}\n`;
+}
+
+
 // ---- Excalidraw 手绘图 → 按原坐标导出 SVG ----
 //
 // .excalidraw.md = 明文文字 + base64(LZString) 压缩的画布数据，只有装了插件才能还原成图。
@@ -1341,6 +1494,9 @@ const files = [
 	...keptFiles0,
 	...generated.map((g) => ({ rel: g.rel, full: null, text: g.text, assets: g.assets })),
 ];
+// 脑图索引要在主循环之前建好：![[脑图笔记]] 需要目标笔记的正文和 frontmatter
+const mapIndex = buildMapIndex(files);
+
 // 同步后真正会落盘的文件（相对 DEST）。正文里指向其它路径的图片一律视为失配，
 // 因为 VitePress 打包时会尝试解析这些资源，找不到就直接构建失败。
 const outputRel = new Set([
@@ -1367,6 +1523,9 @@ const stat = {
 	date: 0,
 	cover: 0,
 	hidden: 0,
+	mapPage: 0,
+	mapEmbed: 0,
+	mapMiss: 0,
 };
 
 // rel -> 标题
@@ -1403,6 +1562,19 @@ for (const { full, rel, text: generatedText, assets: genAssets } of files) {
 	const normalized = raw.replace(/\r\n/g, "\n");
 	titles.set(rel, extractTitle(normalized, rel));
 	const imgResolver = makeImageResolver(rel);
+	// mindmap: true 的笔记整页变脑图；普通笔记里的 ![[脑图笔记]] 就地换成 mindmap 代码块
+	const mapPage = isMindMapText(normalized);
+	let prepared = normalized;
+	let mapEmbed = 0;
+	let mapMiss = 0;
+	if (mapPage) {
+		prepared = wrapMindMapPage(normalized, rel, titles.get(rel), imgResolver);
+	} else {
+		const expanded = expandMindMapEmbeds(normalized, imgResolver, mapIndex);
+		prepared = expanded.text;
+		mapEmbed = expanded.count;
+		mapMiss = expanded.miss;
+	}
 	const {
 		text: sanitizedText,
 		zeroWidth,
@@ -1417,7 +1589,7 @@ for (const { full, rel, text: generatedText, assets: genAssets } of files) {
 		dateAdded,
 		coverAdded,
 		hiddenAdded,
-	} = sanitize(normalized, {
+	} = sanitize(prepared, {
 		hideFromHome: HIDDEN_FROM_HOME.some((prefix) =>
 			rel.split(path.sep)[0].startsWith(prefix),
 		),
@@ -1479,6 +1651,9 @@ for (const { full, rel, text: generatedText, assets: genAssets } of files) {
 	if (dateAdded) stat.date++;
 	if (coverAdded) stat.cover++;
 	if (hiddenAdded) stat.hidden++;
+	if (mapPage) stat.mapPage++;
+	if (mapEmbed > 0) stat.mapEmbed += mapEmbed;
+	if (mapMiss > 0) stat.mapMiss += mapMiss;
 
 	if (!DRY_RUN) {
 		const changed = await writeIfChanged(destFile, text);
@@ -1550,6 +1725,7 @@ console.log(`  转义尖括号    : ${stat.escaped} 篇`);
 console.log(`  改图片尺寸    : ${stat.img} 篇`);
 console.log(`  脱敏本机路径  : ${stat.redacted} 篇`);
 console.log(`  折叠callout转换: ${stat.callout} 篇`);
+console.log(`  脑图页/嵌入   : ${stat.mapPage} 页 / ${stat.mapEmbed} 处${stat.mapMiss > 0 ? `（${stat.mapMiss} 处文件失配，原样保留）` : ""}`);
 if (generated.length > 0 || drawingFailed > 0) {
 	console.log(`  手绘图导 SVG  : ${generated.length} 张${drawingFailed > 0 ? `（${drawingFailed} 张失败）` : ""}`);
 	if (generated.length > 0) {

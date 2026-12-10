@@ -32,6 +32,7 @@ pnpm images      # 只跑图片压缩/上传
 - `docs/posts` 里不再生成分类落地页 `index.md`，目录树负责分组；首页是知识库文档列表，默认只展开第一个顶层目录。
 - 主题配置在 `config.mts` 的 `themeConfig`：`siteTitle`、`tagline`、`author`、`github`、`comment.serverURL`。
 - mermaid 依赖 `config.mts` 里的 `withMermaid()`，版本钉在 `^10`，别升 12。
+- 脑图在 `docs/.vitepress/theme/mindmap`：`index.ts` 把 ` ```mindmap ` 代码块画成可缩放/折叠的图，`core/` 是 gogoga-mindmap v1.23.0 的解析/排版源码（MIT，`LICENSE` 已带），只在重新 vendoring 时动，别手改。暂不支持编辑写回、`.xmind`、`![[脑图#标题]]` 子路径、备注/概要/标注框。
 - 首页只显示 `hidden !== true` 且有 `date` 的笔记；回收站/已弃用目录不会出现在首页，但目录树里仍可访问。
 - 搜索用 Pagefind：`pnpm build` 会生成 `dist/pagefind`，`pnpm dev` 下搜索退化为标题/标签过滤。
 
@@ -42,6 +43,7 @@ pnpm images      # 只跑图片压缩/上传
 - Obsidian 图片语法 → 标准 markdown；`[!TIP]-` 折叠 callout → `::: details`；白名单内的 HTML 标签保留，其余转义；删零宽字符；脱敏 `C:\Users\<用户名>`。
 - 大附件闸门：pdf/doc/zip 等扩展名和 >8MB 的资源直接跳过，报告里会列出来。
 - `*.excalidraw.md` 不直接同步，生成 `X-手绘图.md` + 内嵌字体/图片的 SVG；要看原件加 `--keep-excalidraw`。
+- `mindmap: true` 的笔记整页转成 ` ```mindmap ` 代码块，普通笔记里独占一行的 `![[脑图笔记]]` 也转成同样的块；由 `theme/mindmap` 复用 gogoga-mindmap 的解析/排版渲染（源码在 `theme/mindmap/core`，MIT）。
 - 手写字体 `scripts/fonts/*.woff2` 不入库，缺失时只退回系统字体。重跑：`python scripts/fonts-tools/prepare-fonts.py`。
 
 ## 图片流水线
@@ -52,6 +54,7 @@ pnpm images      # 只跑图片压缩/上传
 - 配置了 `.env.local` 的 `IMAGEBED_URL` / `IMAGEBED_USER` / `IMAGEBED_PASS` 时上传 CloudFlare-ImgBed，正文换成图床 URL 并删本地原图。
 - 没配置或上传失败时保留本地 WebP，不会阻断构建。
 - 上传按 SHA-256 缓存到 `scripts/.imagebed-cache.json`，重复 sync 不会重复上传。
+- 只上传**正文里引用到的**图片：库里 `assets/` 下没被任何笔记引用的旧附件会原样复制进 `docs/posts` 并被提交（不是 bug，它们既不会上传也不会被删）。要清就在库里清，下次同步的「清理残留」会自动从站点删掉。
 
 ## 不要提交
 
@@ -77,5 +80,6 @@ pnpm images      # 只跑图片压缩/上传
 ## Git / 部署
 
 - 分支 `main`，push 后 Vercel 自动构建。
+- 换行由 `.gitattributes` 统一成 LF（`.bat` / `.cmd` 例外 CRLF）；别删它、也别再依赖 `core.autocrlf`，否则每次同步都会冒出 LF→CRLF 警告和假 diff。
 - remote 走自建反代 `gh.0824.uk`：用 `git push`，不要让 `gh` 代推（会 TLS 失败或不认 host）。
 - 发布前本地 `pnpm build` 必须通过。

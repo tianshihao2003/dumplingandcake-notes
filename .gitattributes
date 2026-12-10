@@ -1,0 +1,6 @@
+# Repo normalizes to LF (sync writes LF); keeps core.autocrlf from turning the worktree CRLF.
+* text=auto eol=lf
+
+# Batch files must stay CRLF, LF breaks goto/labels.
+*.bat text eol=crlf
+*.cmd text eol=crlf

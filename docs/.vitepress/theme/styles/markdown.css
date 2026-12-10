@@ -362,3 +362,9 @@ html.dark .kb-doc-body mark {
 .kb-doc-body .kb-copy:focus-visible {
 	opacity: 1;
 }
+
+/* 脑图代码块在客户端替换前先藏起来，避免闪一下源码 */
+.kb-doc-body .language-mindmap,
+.kb-doc-body .language-gogoga-mindmap {
+	display: none;
+}

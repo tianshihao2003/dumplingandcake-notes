@@ -7,6 +7,11 @@ date: 2026-12-09
 title: "RAG"
 ---
 
+```mindmap
+---
+mindmap-theme: "forest"
+mindmap-title: "RAG"
+---
 # RAG
 
 ## 工具
@@ -193,3 +198,4 @@ title: "RAG"
 - 向量化
 	- 待整理
 - 存入向量库
+```
