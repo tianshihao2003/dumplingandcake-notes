@@ -1,6 +1,6 @@
 ---
 title: "manggo生词本"
-date: 2026-12-09
+date: 2026-12-10
 cover: false
 ---
 
@@ -26,4 +26,5 @@ cover: false
 | similarity | /ˌsɪməˈlærəti/ | 相似性 |  | 2026-12-09 |
 | vector | /ˈvektər/ | 向量 |  | 2026-12-09 |
 | vector_store |  | 向量存储 |  | 2026-12-09 |
+| dense | /dens/ | 密集的 |  | 2026-12-10 |
 

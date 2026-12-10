@@ -1,11 +1,10 @@
 ---
 title: "05-RAG"
-date: 2026-12-09
+date: 2026-12-10
 cover: false
 ---
 # 思维导图
-![[RAG]]
-
+![[学习笔记/项目学习/安心保/30-笔记/思维导图/RAG]]
 # 笔记
 
 ## LangChain提供了丰富的**文档加载器**（**Document Loaders**）

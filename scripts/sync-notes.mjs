@@ -1173,6 +1173,8 @@ async function buildDrawingPage(text, rel, allRelSet, exportedSvgText = null, da
 					drawingFonts++;
 				}
 			}
+			// 画布元素全删了（空画布）或解析失败：别出一张指向不存在 SVG 的页
+			if (!svgText) return null;
 			imgSrc = `./assets/${encodeMdUrl(base)}.svg`;
 			}
 		}
