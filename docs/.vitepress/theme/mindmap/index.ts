@@ -270,6 +270,8 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 	let userAdjusted = false;
 	let lastWidth = 0;
 	let drag: { x: number; y: number; tx: number; ty: number } | null = null;
+	const pointers = new Map<number, { x: number; y: number }>();
+	let pinch: { dist: number; cx: number; cy: number } | null = null;
 
 	const apply = () => {
 		world.style.transform = `translate(${view.tx}px, ${view.ty}px) scale(${view.k})`;
@@ -312,8 +314,10 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 		svg.replaceChildren();
 		world.querySelectorAll(".gmm-node").forEach((el) => el.remove());
 		svg.setAttribute("viewBox", `${bounds.x} ${bounds.y} ${bounds.w} ${bounds.h}`);
-		svg.style.width = `${Math.ceil(bounds.w)}px`;
-		svg.style.height = `${Math.ceil(bounds.h)}px`;
+		svg.style.left = `${bounds.x}px`;
+		svg.style.top = `${bounds.y}px`;
+		svg.style.width = `${bounds.w}px`;
+		svg.style.height = `${bounds.h}px`;
 
 		const line = (d: string, color: string, width: number, dashed = false, extra = "") => {
 			const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -464,6 +468,7 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 				);
 				toggle.textContent = node.folded ? "+" : "−";
 				toggle.title = node.folded ? "展开" : "折叠";
+				toggle.addEventListener("pointerdown", (ev) => ev.stopPropagation());
 				toggle.addEventListener("click", (ev) => {
 					ev.stopPropagation();
 					const saved = { ...view };
@@ -489,21 +494,65 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 	};
 
 	body.addEventListener("pointerdown", (ev) => {
-		if (ev.button !== 0) return;
-		drag = { x: ev.clientX, y: ev.clientY, tx: view.tx, ty: view.ty };
-		body.classList.add("is-dragging");
+		if (ev.pointerType === "mouse" && ev.button !== 0) return;
 		body.setPointerCapture(ev.pointerId);
+		pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+		if (pointers.size === 1) {
+			drag = { x: ev.clientX, y: ev.clientY, tx: view.tx, ty: view.ty };
+			body.classList.add("is-dragging");
+			pinch = null;
+		} else if (pointers.size === 2) {
+			drag = null;
+			body.classList.remove("is-dragging");
+			const [a, b] = [...pointers.values()];
+			pinch = { dist: Math.hypot(b.x - a.x, b.y - a.y), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 };
+		}
 	});
 	body.addEventListener("pointermove", (ev) => {
+		if (!pointers.has(ev.pointerId)) return;
+		pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+
+		// 双指：中点跟着走（平移），两指距离变化换算成缩放
+		if (pointers.size >= 2) {
+			const [a, b] = [...pointers.values()];
+			const dist = Math.hypot(b.x - a.x, b.y - a.y);
+			const cx = (a.x + b.x) / 2;
+			const cy = (a.y + b.y) / 2;
+			if (pinch && pinch.dist > 0) {
+				const rect = body.getBoundingClientRect();
+				const localX = cx - rect.left;
+				const localY = cy - rect.top;
+				view.tx += cx - pinch.cx;
+				view.ty += cy - pinch.cy;
+				const k = Math.max(0.1, Math.min(4, view.k * (dist / pinch.dist)));
+				const ratio = k / view.k;
+				view.tx = localX - (localX - view.tx) * ratio;
+				view.ty = localY - (localY - view.ty) * ratio;
+				view.k = k;
+				userAdjusted = true;
+				apply();
+			}
+			pinch = { dist, cx, cy };
+			return;
+		}
+
 		if (!drag) return;
 		userAdjusted = true;
 		view.tx = drag.tx + ev.clientX - drag.x;
 		view.ty = drag.ty + ev.clientY - drag.y;
 		apply();
 	});
-	const stopDrag = () => {
-		drag = null;
-		body.classList.remove("is-dragging");
+	const stopDrag = (ev: PointerEvent) => {
+		pointers.delete(ev.pointerId);
+		if (pointers.size < 2) pinch = null;
+		if (pointers.size === 0) {
+			drag = null;
+			body.classList.remove("is-dragging");
+		} else if (pointers.size === 1) {
+			const p = [...pointers.values()][0];
+			drag = { x: p.x, y: p.y, tx: view.tx, ty: view.ty };
+			body.classList.add("is-dragging");
+		}
 	};
 	body.addEventListener("pointerup", stopDrag);
 	body.addEventListener("pointercancel", stopDrag);
@@ -518,6 +567,69 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 		{ passive: false },
 	);
 
+	// 全屏：优先用浏览器 Fullscreen API；iOS 不支持时退回 fixed 铺满
+	const ownDoc = container.ownerDocument;
+	let fallbackOverflow = "";
+	let fsBtn: HTMLButtonElement | null = null;
+	const isFallbackFullscreen = () => container.classList.contains("is-fullscreen");
+	const syncFsButton = () => {
+		if (!fsBtn) return;
+		const on = ownDoc.fullscreenElement === container || isFallbackFullscreen();
+		fsBtn.textContent = on ? "退出" : "全屏";
+		fsBtn.title = on ? "退出全屏" : "全屏显示";
+	};
+	const enterFallback = () => {
+		fallbackOverflow = ownDoc.body.style.overflow;
+		container.classList.add("is-fullscreen");
+		ownDoc.body.style.overflow = "hidden";
+		syncFsButton();
+		requestAnimationFrame(() => {
+			userAdjusted = false;
+			fit();
+		});
+	};
+	const exitFallback = () => {
+		container.classList.remove("is-fullscreen");
+		ownDoc.body.style.overflow = fallbackOverflow;
+		syncFsButton();
+		requestAnimationFrame(() => {
+			userAdjusted = false;
+			fit();
+		});
+	};
+	const onFullscreenChange = () => {
+		syncFsButton();
+		requestAnimationFrame(() => {
+			userAdjusted = false;
+			fit();
+		});
+	};
+	const onFallbackKey = (ev: KeyboardEvent) => {
+		if (ev.key === "Escape" && isFallbackFullscreen()) exitFallback();
+	};
+	const toggleFullscreen = async () => {
+		if (ownDoc.fullscreenElement === container) {
+			await ownDoc.exitFullscreen().catch(() => {});
+			return;
+		}
+		if (isFallbackFullscreen()) {
+			exitFallback();
+			return;
+		}
+		if (ownDoc.fullscreenElement) await ownDoc.exitFullscreen().catch(() => {});
+		if (container.requestFullscreen) {
+			try {
+				await container.requestFullscreen();
+				return;
+			} catch {
+				// 某些手机浏览器（尤其 iOS）不允许元素全屏
+			}
+		}
+		enterFallback();
+	};
+	ownDoc.addEventListener("fullscreenchange", onFullscreenChange);
+	ownDoc.addEventListener("keydown", onFallbackKey);
+
 	const tools = mk("div", "gmm-tools");
 	const addTool = (text: string, title: string, cls: string, fn: () => void) => {
 		const b = document.createElement("button");
@@ -527,6 +639,7 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 		b.className = cls;
 		b.addEventListener("click", fn);
 		tools.append(b);
+		return b;
 	};
 	addTool("−", "缩小", "gmm-zoom", () => zoomAt(body.clientWidth / 2, body.clientHeight / 2, 1 / 1.2));
 	addTool("+", "放大", "gmm-zoom", () => zoomAt(body.clientWidth / 2, body.clientHeight / 2, 1.2));
@@ -538,6 +651,8 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 		userAdjusted = false;
 		fit();
 	});
+	fsBtn = addTool("全屏", "全屏显示", "gmm-fit", () => void toggleFullscreen());
+	tools.addEventListener("pointerdown", (ev) => ev.stopPropagation());
 	body.append(tools);
 
 	draw();
@@ -551,5 +666,14 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 	});
 	ro.observe(body);
 
-	return () => ro.disconnect();
+	return () => {
+		ro.disconnect();
+		ownDoc.removeEventListener("fullscreenchange", onFullscreenChange);
+		ownDoc.removeEventListener("keydown", onFallbackKey);
+		if (isFallbackFullscreen()) {
+			container.classList.remove("is-fullscreen");
+			ownDoc.body.style.overflow = fallbackOverflow;
+		}
+		if (ownDoc.fullscreenElement === container) void ownDoc.exitFullscreen().catch(() => {});
+	};
 }

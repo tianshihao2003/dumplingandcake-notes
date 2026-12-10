@@ -74,6 +74,18 @@
 	height: 420px;
 }
 
+.gmm:fullscreen,
+.gmm.is-fullscreen {
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+	width: 100vw;
+	height: 100vh !important;
+	max-height: none;
+	border: 0;
+	border-radius: 0;
+}
+
 .gmm[data-theme="rainbow"] {
 	--mm-root-bg: transparent;
 	--mm-root-fg: #1f1f1f;
