@@ -1,146 +1,5 @@
 [
 	{
-		"url": "/posts/AI/AI编程智能体/claudecode/claude code命令.html",
-		"title": "Claude Code 常用命令",
-		"date": "2026-06-09",
-		"tags": [
-			"claudecode",
-			"AI 编程"
-		],
-		"description": "Claude Code 常用命令速查：恢复会话、压缩上下文、切换模型、调整努力程度、权限模式……按用途分组整理成表格，随用随查。",
-		"hidden": false,
-		"dir": "AI/AI编程智能体/claudecode",
-		"filename": "claude code命令",
-		"words": 1146
-	},
-	{
-		"url": "/posts/AI/skill/自定义skill/chrome-bookmarks-nav.html",
-		"title": "chrome-bookmarks-nav",
-		"date": "2026-12-06",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "AI/skill/自定义skill",
-		"filename": "chrome-bookmarks-nav",
-		"words": 1477
-	},
-	{
-		"url": "/posts/AI/skill/自定义skill/卡点本.html",
-		"title": "卡点本",
-		"date": "2026-12-04",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "AI/skill/自定义skill",
-		"filename": "卡点本",
-		"words": 459
-	},
-	{
-		"url": "/posts/AI/skill/自定义skill/学习闭环教练.html",
-		"title": "学习闭环教练",
-		"date": "2026-12-02",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "AI/skill/自定义skill",
-		"filename": "学习闭环教练",
-		"words": 1515
-	},
-	{
-		"url": "/posts/AI/skill/自定义skill/题库整理.html",
-		"title": "题库整理",
-		"date": "2026-12-01",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "AI/skill/自定义skill",
-		"filename": "题库整理",
-		"words": 773
-	},
-	{
-		"url": "/posts/AI/提示词/学习/2026年12月2日.html",
-		"title": "2026年12月2日",
-		"date": "2026-12-02",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "AI/提示词/学习",
-		"filename": "2026年12月2日",
-		"words": 326
-	},
-	{
-		"url": "/posts/AI/提示词/生图/明仔的大肥鱼提示词.html",
-		"title": "明仔的大肥鱼提示词",
-		"date": "2026-12-03",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "AI/提示词/生图",
-		"filename": "明仔的大肥鱼提示词",
-		"words": 0
-	},
-	{
-		"url": "/posts/AI/提示词/用AI批量生成高密度拼贴风博客封面.html",
-		"title": "用 AI 批量生成高密度拼贴风博客封面：一套可完整复现的提示词工作流",
-		"date": "2026-09-23",
-		"tags": [
-			"AI绘图",
-			"博客",
-			"提示词工程"
-		],
-		"description": "《Python 学习笔记》封面工程的完整方法论（v3，截至第 68 篇 +《羊毛分享》2 篇）：设计规范、提示词模板、表情池、变量速查表、工具链、后处理脚本和全部踩过的坑。把这篇文章原样交给任何 AI 智能体，配上素材，就能生成同样的效果。",
-		"hidden": false,
-		"dir": "AI/提示词",
-		"filename": "用AI批量生成高密度拼贴风博客封面",
-		"words": 10238
-	},
-	{
-		"url": "/posts/其他学习/英语/48个音标.html",
-		"title": "48个音标",
-		"date": "2026-03-01",
-		"tags": [
-			"音标"
-		],
-		"description": "哎，学英语音标是不是总卡在“知道但念不准”的阶段？别硬啃PDF了，我直接给你整了个超清爽的48个音标小课堂——视频里每个音都带口型特写+对比纠音，连/j/和/w/这种易混音都帮你拎清楚了～边看边跟读，10分钟就能找回开口的信心！",
-		"hidden": false,
-		"dir": "其他学习/英语",
-		"filename": "48个音标",
-		"words": 450
-	},
-	{
-		"url": "/posts/其他学习/英语/manggo生词本.html",
-		"title": "manggo生词本",
-		"date": "2026-12-06",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "其他学习/英语",
-		"filename": "manggo生词本",
-		"words": 340
-	},
-	{
-		"url": "/posts/其他学习/英语/英语学习方法.html",
-		"title": "英语学习方法",
-		"date": "2026-11-18",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "其他学习/英语",
-		"filename": "英语学习方法",
-		"words": 19
-	},
-	{
-		"url": "/posts/其他学习/英语/软件英语记录.html",
-		"title": "软件英语记录",
-		"date": "2026-12-04",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "其他学习/英语",
-		"filename": "软件英语记录",
-		"words": 680
-	},
-	{
 		"url": "/posts/如何整理笔记.html",
 		"title": "如何整理笔记",
 		"date": "2026-11-25",
@@ -1195,17 +1054,6 @@
 		"words": 110
 	},
 	{
-		"url": "/posts/编程学习/python/60-面试题/每日中午分享课题.html",
-		"title": "技术分享题目",
-		"date": "2026-12-01",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/python/60-面试题",
-		"filename": "每日中午分享课题",
-		"words": 14316
-	},
-	{
 		"url": "/posts/编程学习/python/70-练习题/05-面向对象.html",
 		"title": "05-面向对象",
 		"date": "2026-11-19",
@@ -1384,6 +1232,52 @@
 		"words": 15120
 	},
 	{
+		"url": "/posts/英语/48个音标.html",
+		"title": "48个音标",
+		"date": "2026-03-01",
+		"tags": [
+			"音标"
+		],
+		"description": "哎，学英语音标是不是总卡在“知道但念不准”的阶段？别硬啃PDF了，我直接给你整了个超清爽的48个音标小课堂——视频里每个音都带口型特写+对比纠音，连/j/和/w/这种易混音都帮你拎清楚了～边看边跟读，10分钟就能找回开口的信心！",
+		"hidden": false,
+		"dir": "英语",
+		"filename": "48个音标",
+		"words": 452
+	},
+	{
+		"url": "/posts/英语/manggo生词本.html",
+		"title": "manggo生词本",
+		"date": "2026-12-09",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "英语",
+		"filename": "manggo生词本",
+		"words": 779
+	},
+	{
+		"url": "/posts/英语/英语学习方法.html",
+		"title": "英语学习方法",
+		"date": "2026-11-18",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "英语",
+		"filename": "英语学习方法",
+		"words": 19
+	},
+	{
+		"url": "/posts/英语/软件英语记录.html",
+		"title": "软件英语记录",
+		"date": "2026-12-04",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "英语",
+		"filename": "软件英语记录",
+		"words": 680
+	},
+	{
 		"url": "/posts/要学习的内容.html",
 		"title": "要学习的内容",
 		"date": "2026-11-24",
@@ -1393,17 +1287,6 @@
 		"dir": "",
 		"filename": "要学习的内容",
 		"words": 9
-	},
-	{
-		"url": "/posts/诗词收藏/夜雨寄北.html",
-		"title": "夜雨寄北",
-		"date": "2026-12-06",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "诗词收藏",
-		"filename": "夜雨寄北",
-		"words": 207
 	},
 	{
 		"url": "/posts/项目学习/AstrBot/AstrBot.html",
@@ -1535,18 +1418,40 @@
 		"hidden": false,
 		"dir": "项目学习/安心保/30-笔记",
 		"filename": "03-LangChain",
-		"words": 1001
+		"words": 1026
 	},
 	{
-		"url": "/posts/项目学习/安心保/每日中午分享课题/每日中午分享课题.html",
-		"title": "每日中午分享课题",
-		"date": "2026-12-06",
+		"url": "/posts/项目学习/安心保/30-笔记/04-保险顾问Agent.html",
+		"title": "04-保险顾问Agent",
+		"date": "2026-12-08",
 		"tags": [],
 		"description": "",
 		"hidden": false,
-		"dir": "项目学习/安心保/每日中午分享课题",
-		"filename": "每日中午分享课题",
-		"words": 4841
+		"dir": "项目学习/安心保/30-笔记",
+		"filename": "04-保险顾问Agent",
+		"words": 2090
+	},
+	{
+		"url": "/posts/项目学习/安心保/30-笔记/05-RAG.html",
+		"title": "05-RAG",
+		"date": "2026-12-09",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "项目学习/安心保/30-笔记",
+		"filename": "05-RAG",
+		"words": 1441
+	},
+	{
+		"url": "/posts/项目学习/安心保/项目架构思维图.html",
+		"title": "项目架构思维图",
+		"date": "2026-12-09",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "项目学习/安心保",
+		"filename": "项目架构思维图",
+		"words": 46
 	},
 	{
 		"url": "/posts/编程学习/python/30-笔记/知识导图/01-基础知识-手绘图.html",

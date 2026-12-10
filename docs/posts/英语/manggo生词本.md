@@ -1,0 +1,29 @@
+---
+title: "manggo生词本"
+date: 2026-12-09
+cover: false
+---
+
+| 单词  | 音标  | 释义       | 笔记  | 日期         |
+| --- | --- | -------- | --- | ---------- |
+| Response | /rɪˈspɑːns/ | 响应 |  | 2026-12-04 |
+| Request | /rɪˈkwest/ | 请求 |  | 2026-12-04 |
+| models | /ˈmɑːdlz/ | 模型 |  | 2026-12-06 |
+| schemas | /ˈskiːməz/ | 模式 |  | 2026-12-06 |
+| router | /ˈruːtər/ | 路由器 |  | 2026-12-06 |
+| service | /ˈsɜːrvɪs/ | 服务 |  | 2026-12-06 |
+| repository | /rɪˈpɑːzətɔːri/ | 仓库 |  | 2026-12-06 |
+| exceptions | /ɪkˈsepʃnz/ | 异常 |  | 2026-12-06 |
+| Test | /test/ | 测试 |  | 2026-12-07 |
+| version | /ˈvɜːrʒn; ˈvɜːrʒən/ | 版本 |  | 2026-12-09 |
+| source | /sɔːrs/ | 来源 |  | 2026-12-09 |
+| embed | /ɪmˈbed/ | 嵌入 |  | 2026-12-09 |
+| dimensions | /daɪˈmenʃ(ə)nz/ | 尺寸 |  | 2026-12-09 |
+| page | /peɪdʒ/ | 页面 |  | 2026-12-09 |
+| content | /ˈkɑːntent; kənˈtent/ | 内容 |  | 2026-12-09 |
+| document | /ˈdɑːkjumənt; ˈdɑːkjument/ | 文档 |  | 2026-12-09 |
+| score | /skɔːr/ | 分数 |  | 2026-12-09 |
+| similarity | /ˌsɪməˈlærəti/ | 相似性 |  | 2026-12-09 |
+| vector | /ˈvektər/ | 向量 |  | 2026-12-09 |
+| vector_store |  | 向量存储 |  | 2026-12-09 |
+

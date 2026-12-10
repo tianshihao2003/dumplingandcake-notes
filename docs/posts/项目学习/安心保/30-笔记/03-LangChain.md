@@ -5,7 +5,7 @@ cover: false
 ---
 # 思维导图
 [飞书链接](https://ocn0tgqr5oz2.feishu.cn/wiki/BOR8wmMSxiq6hkkry2AcvtRrncd#doxcnVWgZDEcR5PnWwqr5iVKiyc)
-
+![](https://img.tsh520.cn/file/notes/learning/FALyiOMt.webp)
 # 笔记
 
 ## 相关代码
@@ -95,7 +95,7 @@ response = await agent.ainvoke(
 ```
 
 
-### 判断逻辑
+### 在**Notebook**运行，可能出现事件循环错误加的判断逻辑
 
 ```Python
 import sys
@@ -143,23 +143,6 @@ Agent是一种使用大语言模型（LLM）来决定应用程序控制流的系
 - 在LLM返回结果中找到tool_calls，找到要调用的函数的 函数名 和 参数，然后调用 该函数
 - 把调用函数的结果发给LLM，让LLM生成自然语言回答
 
-
-
-判断逻辑
-
-# 带记录
-
-模型对话和智能题对话的区别
-
-invoke里面
-列表
-
-字典
-
-智能体对象
-模型对象
-
-massgae里面的结构
 
 
 

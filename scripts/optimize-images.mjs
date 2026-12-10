@@ -11,11 +11,13 @@ import sharp from "sharp";
 
 const root = path.resolve(import.meta.dirname, "..");
 const postsDir = path.join(root, "docs/posts");
+const publicDir = path.join(root, "docs/public");
 const cacheFile = path.join(root, "scripts/.imagebed-cache.json");
 const dryRun = process.argv.includes("--dry-run");
 const MAX_WIDTH = 1600;
 const IMAGE_EXT = new Set([".png", ".jpg", ".jpeg", ".gif", ".webp", ".avif"]);
-const MD_IMG = /!\[([^\]]*)\]\(([^)\s]+)\)/g;
+// 允许路径里有空格和成对括号，例如 ![](./assets/错题 本/a.png)、![](pic (1).png)
+const MD_IMG = /!\[([^\]]*)\]\(\s*([^()]*(?:\([^()]*\)[^()]*)*?)\s*\)/g;
 
 function loadEnv() {
 	const file = path.join(root, ".env.local");
@@ -37,7 +39,7 @@ const canUpload = !!(bedUrl && bedUser && bedPass);
 
 const cache = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, "utf8")) : {};
 let cookie = null;
-let stats = { images: 0, uploaded: 0, local: 0, cached: 0, failed: 0, saved: 0, deleted: 0 };
+let stats = { images: 0, uploaded: 0, local: 0, cached: 0, failed: 0, saved: 0, deleted: 0, skipped: 0 };
 const removableOriginals = new Set();
 
 async function walk(dir, out = []) {
@@ -62,7 +64,7 @@ async function login() {
 	cookie = `admin_session=${match[1]}`;
 }
 
-async function upload(buffer, fileName) {
+async function upload(buffer, fileName, mime = "image/webp") {
 	if (!cookie) await login();
 	const params = new URLSearchParams({
 		uploadFolder: bedFolder,
@@ -70,7 +72,7 @@ async function upload(buffer, fileName) {
 		returnFormat: "default",
 	});
 	const form = new FormData();
-	form.append("file", new Blob([buffer], { type: "image/webp" }), fileName);
+	form.append("file", new Blob([buffer], { type: mime }), fileName);
 	let res = await fetch(`${bedUrl}/upload?${params}`, {
 		method: "POST",
 		headers: { Cookie: cookie },
@@ -79,7 +81,7 @@ async function upload(buffer, fileName) {
 	if (res.status === 401) {
 		await login();
 		const retry = new FormData();
-		retry.append("file", new Blob([buffer], { type: "image/webp" }), fileName);
+		retry.append("file", new Blob([buffer], { type: mime }), fileName);
 		res = await fetch(`${bedUrl}/upload?${params}`, {
 			method: "POST",
 			headers: { Cookie: cookie },
@@ -97,11 +99,18 @@ function encodeUrl(url) {
 	return url.replace(/%/g, "%25").replace(/ /g, "%20").replace(/\(/g, "%28").replace(/\)/g, "%29");
 }
 
+// 把 ![alt](<url> "title") 里的 url 和 title 拆开
+function splitUrl(raw) {
+	let url = raw.trim();
+	if (url.startsWith("<") && url.endsWith(">")) url = url.slice(1, -1).trim();
+	const title = url.match(/\s+(?:"[^"]*"|'[^']*')$/);
+	if (title) url = url.slice(0, -title[0].length).trim();
+	return { url, title: title ? title[0] : "" };
+}
+
 async function optimize(absFile, url) {
 	const ext = path.extname(absFile).toLowerCase();
 	if (!IMAGE_EXT.has(ext)) return { url, local: false };
-	// 已经是 WebP 的副本不再重复编码；CI 上没有源库时这一步会自然跳过
-	if (ext === ".webp" || ext === ".avif") return { url, local: false };
 	const buffer = await readFile(absFile);
 	const hash = createHash("sha256").update(buffer).digest("hex");
 	stats.images++;
@@ -110,6 +119,26 @@ async function optimize(absFile, url) {
 		stats.cached++;
 		removableOriginals.add(absFile);
 		return { url: cache[hash], local: false };
+	}
+
+	// 已经是 WebP/AVIF 的不再二次编码，原样上传；传不上去就保持本地
+	if (ext === ".webp" || ext === ".avif") {
+		stats.skipped++;
+		if (canUpload && !dryRun) {
+			try {
+				const mime = ext === ".avif" ? "image/avif" : "image/webp";
+				const remote = await upload(buffer, path.basename(absFile), mime);
+				cache[hash] = remote;
+				writeFileSync(cacheFile, `${JSON.stringify(cache, null, "\t")}\n`);
+				stats.uploaded++;
+				removableOriginals.add(absFile);
+				return { url: remote, local: false };
+			} catch (error) {
+				console.log(`  [图床失败] ${path.basename(absFile)}: ${error.message}`);
+				stats.failed++;
+			}
+		}
+		return { url, local: false };
 	}
 
 	let webp;
@@ -127,7 +156,7 @@ async function optimize(absFile, url) {
 
 	stats.saved += buffer.length - webp.length;
 
-	if (canUpload) {
+	if (canUpload && !dryRun) {
 		try {
 			const remote = await upload(webp, `${path.basename(absFile, ext)}.webp`);
 			cache[hash] = remote;
@@ -151,28 +180,55 @@ async function optimize(absFile, url) {
 }
 
 async function resolveImage(mdFile, url) {
-	if (/^(?:https?:)?\/\//i.test(url) || /^(?:data|mailto):/i.test(url) || url.startsWith("/")) {
+	if (/^(?:https?:)?\/\//i.test(url) || /^(?:data|mailto):/i.test(url)) {
 		return { url, local: false };
 	}
 	let clean = url.split(/[?#]/)[0];
 	try {
 		clean = decodeURIComponent(clean);
 	} catch {}
+
+	// 根路径：docs/public 里真实存在的静态资源不动；posts 里有同名图才换成图床
+	if (url.startsWith("/")) {
+		if (existsSync(path.join(publicDir, clean))) return { url, local: false };
+		const hits = byName.get(path.basename(clean));
+		if (hits?.length) return optimize(hits[0], url);
+		return { url, local: false };
+	}
+
 	const absFile = path.resolve(path.dirname(mdFile), clean);
-	if (!existsSync(absFile)) return { url, local: false };
-	return optimize(absFile, url);
+	if (existsSync(absFile)) return optimize(absFile, url);
+
+	// 裸文件名：在副本里按文件名找
+	const hits = byName.get(path.basename(clean));
+	if (hits?.length) return optimize(hits[0], url);
+
+	return { url, local: false };
 }
 
-const mdFiles = (await walk(postsDir)).filter((file) => file.endsWith(".md"));
+const allFiles = await walk(postsDir);
+// 按文件名建立索引，处理 ![](file-x.png) 这种不在同目录的引用
+const byName = new Map();
+for (const file of allFiles) {
+	const ext = path.extname(file).toLowerCase();
+	if (!IMAGE_EXT.has(ext)) continue;
+	const name = path.basename(file);
+	if (!byName.has(name)) byName.set(name, []);
+	byName.get(name).push(file);
+}
+
+const mdFiles = allFiles.filter((file) => file.endsWith(".md"));
 for (const mdFile of mdFiles) {
 	let text = await readFile(mdFile, "utf8");
 	let changed = false;
 	const parts = [...text.matchAll(MD_IMG)];
 	for (const match of parts) {
-		const [whole, alt, url] = match;
+		const [whole, alt, raw] = match;
+		const { url, title } = splitUrl(raw);
+		if (!url) continue;
 		const result = await resolveImage(mdFile, url);
 		if (result.url !== url) {
-			text = text.replace(whole, `![${alt}](${result.url})`);
+			text = text.replace(whole, `![${alt}](${result.url}${title})`);
 			changed = true;
 		}
 	}
@@ -191,7 +247,7 @@ if (!dryRun && removableOriginals.size > 0) {
 }
 
 console.log(
-	`[images] 处理 ${stats.images} 张：上传 ${stats.uploaded}，缓存命中 ${stats.cached}，本地 WebP ${stats.local}，失败 ${stats.failed}`,
+	`[images] 处理 ${stats.images} 张：上传 ${stats.uploaded}，缓存命中 ${stats.cached}，本地 WebP ${stats.local}，跳过 ${stats.skipped}，失败 ${stats.failed}`,
 );
 console.log(
 	`[images] 预计节省 ${(stats.saved / 1048576).toFixed(1)} MB，删除本地原图 ${stats.deleted} 个` +
