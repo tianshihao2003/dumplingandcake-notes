@@ -1225,13 +1225,13 @@
 	{
 		"url": "/posts/英语/manggo生词本.html",
 		"title": "manggo生词本",
-		"date": "2026-12-10",
+		"date": "2026-12-11",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "英语",
 		"filename": "manggo生词本",
-		"words": 809
+		"words": 842
 	},
 	{
 		"url": "/posts/英语/英语学习方法.html",
@@ -1419,6 +1419,17 @@
 		"dir": "项目学习/安心保/30-笔记",
 		"filename": "05-RAG",
 		"words": 1433
+	},
+	{
+		"url": "/posts/项目学习/安心保/30-笔记/06-Milvus.html",
+		"title": "06-Milvus",
+		"date": "2026-12-11",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "项目学习/安心保/30-笔记",
+		"filename": "06-Milvus",
+		"words": 3255
 	},
 	{
 		"url": "/posts/项目学习/安心保/30-笔记/思维导图/RAG.html",
