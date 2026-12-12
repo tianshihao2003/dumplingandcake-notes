@@ -43,7 +43,7 @@ const items = notes
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>团子和蛋糕的笔记</title>
+    <title>DangoCake's Notes</title>
     <link>${site}/</link>
     <description>把每一次点亮都记下来</description>
     <language>zh-cn</language>

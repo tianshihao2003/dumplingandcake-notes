@@ -9,7 +9,7 @@ const postsDir = fileURLToPath(new URL("../posts", import.meta.url));
 // 注意：mermaid 插件必须自己注册，主题层不再负责。
 const config = defineConfig({
 	lang: "zh-cn",
-	title: "团子和蛋糕的笔记",
+	title: "DangoCake's Notes",
 	description: "团子和蛋糕的学习笔记存档",
 	// 副本里的文件取不到有意义的 git 修改时间，日期一律用 frontmatter 的 date
 	lastUpdated: false,
@@ -32,7 +32,7 @@ const config = defineConfig({
 	},
 	head: [
 		["link", { rel: "icon", href: "/logo.webp", type: "image/webp" }],
-		["link", { rel: "alternate", type: "application/rss+xml", title: "团子和蛋糕的笔记", href: "/rss.xml" }],
+		["link", { rel: "alternate", type: "application/rss+xml", title: "DangoCake's Notes", href: "/rss.xml" }],
 	],
 	vite: {
 		server: {
@@ -53,11 +53,12 @@ const config = defineConfig({
 	},
 	themeConfig: {
 		logo: "/logo.webp",
-		siteTitle: "团子和蛋糕的笔记",
+		siteTitle: "DangoCake's Notes",
 		tagline: "把每一次点亮都记下来",
 		author: "团子和蛋糕",
 		github: "https://github.com/tianshihao2003",
-		welcomeTitle: "👋 欢迎来到知识库",
+		homeTitle: "学习知识库",
+		welcomeTitle: "👋 欢迎来到我的知识库",
 		welcomeText: "知识库就像书一样，让多篇文档结构化，方便知识的创作与沉淀",
 		outline: [2, 3],
 		comment: {

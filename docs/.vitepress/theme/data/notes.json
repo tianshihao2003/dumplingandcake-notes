@@ -1440,7 +1440,18 @@
 		"hidden": false,
 		"dir": "项目学习/安心保/30-笔记",
 		"filename": "07-混合检索-LangChain-Milvus",
-		"words": 0
+		"words": 3750
+	},
+	{
+		"url": "/posts/项目学习/安心保/30-笔记/08-保险顾问加入RGA的思路分析.html",
+		"title": "08-保险顾问加入RGA的思路分析",
+		"date": "2026-12-12",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "项目学习/安心保/30-笔记",
+		"filename": "08-保险顾问加入RGA的思路分析",
+		"words": 1055
 	},
 	{
 		"url": "/posts/项目学习/安心保/30-笔记/思维导图/RAG.html",
@@ -1451,6 +1462,17 @@
 		"hidden": false,
 		"dir": "项目学习/安心保/30-笔记/思维导图",
 		"filename": "RAG",
+		"words": 0
+	},
+	{
+		"url": "/posts/项目学习/安心保/30-笔记/总结-最后写.html",
+		"title": "总结-最后写",
+		"date": "2026-12-12",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "项目学习/安心保/30-笔记",
+		"filename": "总结-最后写",
 		"words": 0
 	},
 	{

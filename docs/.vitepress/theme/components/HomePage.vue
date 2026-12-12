@@ -47,7 +47,7 @@ function sortTree(node: TreeNode) {
 		<header class="kb-home-head">
 			<div class="kb-home-title-row">
 				<span class="kb-home-icon">📘</span>
-				<h1>{{ theme.siteTitle || site.title }}</h1>
+				<h1>{{ theme.homeTitle || theme.siteTitle || site.title }}</h1>
 			</div>
 
 			<div class="kb-home-stats">
