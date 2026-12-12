@@ -15,9 +15,12 @@
     "images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
+    "@shikijs/langs": "2.1.0",
+    "@shikijs/themes": "2.1.0",
     "@waline/client": "^3.16.2",
     "lz-string": "^1.5.0",
-    "markdown-it": "^14.3.3"
+    "markdown-it": "^14.3.3",
+    "shiki": "2.1.0"
   },
   "devDependencies": {
     "markdown-it-task-lists": "^2.1.1",

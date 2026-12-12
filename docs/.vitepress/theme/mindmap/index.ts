@@ -20,6 +20,7 @@ import {
 	type Structure,
 } from "./core/layout";
 import {
+	findById,
 	numberLabel,
 	walkMap,
 	type MindDoc,
@@ -154,22 +155,32 @@ function readMetrics(el: HTMLElement): Metrics {
 const COLOR_NAMES = new Set(["red", "orange", "yellow", "green", "teal", "blue", "purple", "pink", "gray"]);
 
 const CALL_OUT_TITLES: Record<string, string> = {
-	note: "注意",
-	tip: "提示",
-	important: "重要",
-	warning: "警告",
-	caution: "危险",
+	note: "Note",
+	tip: "Tip",
+	important: "Important",
+	warning: "Warning",
+	caution: "Caution",
 };
 
 function prepareMarkdownSource(source: string): string {
 	return source
 		.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "")
-		.replace(/%%[\s\S]*?%%/g, "")
+		// 注释可能跨行：只删字符、保留换行，源行号和笔记里的行号才对得上
+		.replace(/%%[\s\S]*?%%/g, (m) => m.replace(/[^\n]/g, ""))
 		.replace(/^(\s*)>\s*\[!(\w+)\][-+]?[ \t]*(.*)$/gm, (_, indent: string, type: string, title: string) => {
 			const text = title.trim() || CALL_OUT_TITLES[type.toLowerCase()] || type;
 			return `${indent}> **${text}**`;
 		})
-		.trim();
+		.replace(/\s+$/, "");
+}
+
+function frontmatterLineCount(source: string): number {
+	const lines = source.replace(/\r\n?/g, "\n").split("\n");
+	if (lines[0] !== "---") return 0;
+	for (let i = 1; i < lines.length; i++) {
+		if (/^---[ \t]*$/.test(lines[i])) return i + 1;
+	}
+	return 0;
 }
 
 const mdRenderer = new MarkdownIt({ html: false, linkify: true, breaks: false });
@@ -188,6 +199,130 @@ mdRenderer.inline.ruler.before("link", "wikilink", (state, silent) => {
 	state.pos = end + 2;
 	return true;
 });
+
+// 给标题、列表项标上源文件行号：分屏时点节点就能找到左边对应的块
+for (const rule of ["heading_open", "list_item_open"]) {
+	const original =
+		mdRenderer.renderer.rules[rule] ??
+		((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options));
+	mdRenderer.renderer.rules[rule] = (tokens, idx, options, env, self) => {
+		const map = tokens[idx].map;
+		if (map) tokens[idx].attrSet("data-line", String(map[0]));
+		return original(tokens, idx, options, env, self);
+	};
+}
+
+// `> [!note]` 被预处理成 `> **注意**`：给这种 blockquote 加类，避免套用 Things 的绿色斜体引言样式
+const originalBlockquote =
+	mdRenderer.renderer.rules.blockquote_open ??
+	((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options));
+mdRenderer.renderer.rules.blockquote_open = (tokens, idx, options, env, self) => {
+	let depth = 1;
+	let firstInline = null;
+	for (let i = idx + 1; i < tokens.length; i++) {
+		const token = tokens[i];
+		if (token.type === "blockquote_open") depth++;
+		else if (token.type === "blockquote_close" && --depth === 0) break;
+		else if (token.type === "inline" && !firstInline && depth === 1) firstInline = token;
+	}
+	if (firstInline && /^\*\*[^*\n]+\*\*/.test(firstInline.content.trim())) {
+		const title = /^\*\*([^*\n]+)\*\*/.exec(firstInline.content.trim())?.[1] ?? "";
+		const kind = Object.keys(CALL_OUT_TITLES).find((key) => CALL_OUT_TITLES[key] === title) ?? "note";
+		tokens[idx].attrSet("class", `things-callout things-callout-${kind}`);
+	}
+	return originalBlockquote(tokens, idx, options, env, self);
+};
+
+// 分屏里的代码高亮：和站内其余代码块一样用 Shiki，按需加载对应语言
+const LANG_ALIASES: Record<string, string> = {
+	python: "python",
+	py: "python",
+	bash: "bash",
+	sh: "bash",
+	shell: "bash",
+	json: "json",
+	javascript: "javascript",
+	js: "javascript",
+	typescript: "typescript",
+	ts: "typescript",
+	sql: "sql",
+	html: "html",
+	css: "css",
+	yaml: "yaml",
+	yml: "yaml",
+	markdown: "markdown",
+	md: "markdown",
+	dockerfile: "dockerfile",
+	docker: "dockerfile",
+	java: "java",
+};
+
+const LANG_LOADERS: Record<string, () => Promise<{ default?: unknown }>> = {
+	python: () => import("@shikijs/langs/python"),
+	bash: () => import("@shikijs/langs/bash"),
+	json: () => import("@shikijs/langs/json"),
+	javascript: () => import("@shikijs/langs/javascript"),
+	typescript: () => import("@shikijs/langs/typescript"),
+	sql: () => import("@shikijs/langs/sql"),
+	html: () => import("@shikijs/langs/html"),
+	css: () => import("@shikijs/langs/css"),
+	yaml: () => import("@shikijs/langs/yaml"),
+	markdown: () => import("@shikijs/langs/markdown"),
+	dockerfile: () => import("@shikijs/langs/dockerfile"),
+	java: () => import("@shikijs/langs/java"),
+};
+
+interface CodeHighlighter {
+	loadLanguage: (lang: unknown) => Promise<void>;
+	codeToHtml: (code: string, options: Record<string, unknown>) => string;
+}
+
+let highlighterPromise: Promise<CodeHighlighter> | null = null;
+
+function getHighlighter(): Promise<CodeHighlighter> {
+	if (!highlighterPromise) {
+		highlighterPromise = (async () => {
+			const [core, engine, light, dark] = await Promise.all([
+				import("shiki/core"),
+				import("shiki/engine/javascript"),
+				import("@shikijs/themes/github-light"),
+				import("@shikijs/themes/github-dark"),
+			]);
+			return core.createHighlighterCore({
+				themes: [light.default, dark.default],
+				langs: [],
+				engine: engine.createJavaScriptRegexEngine(),
+			}) as unknown as CodeHighlighter;
+		})();
+	}
+	return highlighterPromise;
+}
+
+async function highlightCode(root: HTMLElement): Promise<void> {
+	for (const code of root.querySelectorAll<HTMLElement>("pre > code")) {
+		const cls = [...code.classList].find((c) => c.startsWith("language-"));
+		if (!cls) continue;
+		const lang = LANG_ALIASES[cls.slice("language-".length).toLowerCase()];
+		const loader = lang && LANG_LOADERS[lang];
+		if (!lang || !loader) continue;
+		try {
+			const highlighter = await getHighlighter();
+			const mod = await loader();
+			await highlighter.loadLanguage(mod.default ?? mod);
+			const html = highlighter.codeToHtml(code.textContent ?? "", {
+				lang,
+				themes: { light: "github-light", dark: "github-dark" },
+				defaultColor: false,
+			});
+			const template = document.createElement("template");
+			template.innerHTML = html;
+			const pre = template.content.firstElementChild;
+			if (pre) code.parentElement?.replaceWith(pre);
+		} catch {
+			// 高亮失败就保留原代码块
+		}
+	}
+}
 
 function mk(tag: string, cls?: string): HTMLElement {
 	const el = document.createElement(tag);
@@ -213,9 +348,11 @@ export function renderMindMaps(root: HTMLElement, isMapPage: boolean): () => voi
 }
 
 function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => void {
+	const nodeLines = new Map<MindNode, number>();
 	const doc: MindDoc = parseMarkdown(source, {
 		fallbackTitle: "",
 		style: { maxHeadingLevel: 6, indent: "\t" },
+		lines: nodeLines,
 	});
 	const fm = (key: string) => frontmatterValue(doc.frontmatter, key);
 	const title = fm("mindmap-title") ?? "";
@@ -258,14 +395,19 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 
 	// 分屏对照：左边只读 Markdown 正文，右边脑图。源码里的 %% 标记是插件元数据，去掉，和 Obsidian 阅读模式一致
 	const mdSource = prepareMarkdownSource(source);
+	const lineOffset = frontmatterLineCount(source);
 	const splitWrap = mk("div", "gmm-split");
 	const mdPane = mk("div", "gmm-md");
+	const splitter = mk("div", "gmm-splitter");
 	const mdHead = mk("div", "gmm-md-head");
 	mdHead.textContent = "Markdown";
 	const mdBody = mk("div", "gmm-md-body");
 	mdBody.innerHTML = mdRenderer.render(mdSource);
 	mdPane.append(mdHead, mdBody);
 	let splitOn = false;
+	let highlighted = false;
+	let splitRatio = 0.5;
+	let nodeTargets: Map<string, HTMLElement> | null = null;
 	let splitBtn: HTMLButtonElement | null = null;
 
 	holder.replaceWith(container);
@@ -321,6 +463,8 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 	let userAdjusted = false;
 	let lastWidth = 0;
 	let drag: { x: number; y: number; tx: number; ty: number } | null = null;
+	let dragged = false;
+	let pressedNodeId: string | null = null;
 	const pointers = new Map<number, { x: number; y: number }>();
 	let pinch: { dist: number; cx: number; cy: number } | null = null;
 
@@ -359,13 +503,55 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 		apply();
 	};
 
+	const buildNodeTargets = () => {
+		const byLine = new Map<number, HTMLElement>();
+		mdBody.querySelectorAll<HTMLElement>("[data-line]").forEach((el) => {
+			const line = Number(el.dataset.line);
+			if (Number.isFinite(line) && !byLine.has(line)) byLine.set(line, el);
+		});
+		const targets = new Map<string, HTMLElement>();
+		walkMap(doc.root, (node) => {
+			const line = nodeLines.get(node);
+			if (line === undefined) return;
+			const hit = byLine.get(line - lineOffset);
+			if (hit) targets.set(node.id, hit);
+		});
+		return targets;
+	};
+
+	const scrollToNode = (node: MindNode) => {
+		mdBody.querySelectorAll(".is-sync-target").forEach((el) => el.classList.remove("is-sync-target"));
+		const target = nodeTargets?.get(node.id);
+		if (!target) {
+			// 合成根节点没有源行：滚到最上面
+			if (node === doc.root) mdBody.scrollTo({ top: 0, behavior: "smooth" });
+			return;
+		}
+		const pane = mdBody.getBoundingClientRect();
+		const rect = target.getBoundingClientRect();
+		mdBody.scrollTo({
+			top: mdBody.scrollTop + rect.top - pane.top - 10,
+			behavior: "smooth",
+		});
+		target.classList.remove("is-sync-target");
+		void target.offsetWidth;
+		target.classList.add("is-sync-target");
+		window.setTimeout(() => target.classList.remove("is-sync-target"), 1200);
+	};
+
 	const setSplit = (on: boolean) => {
 		if (on === splitOn) return;
 		splitOn = on;
 		container.classList.toggle("is-split", on);
 		if (on) {
 			body.before(splitWrap);
-			splitWrap.append(mdPane, body);
+			splitWrap.append(mdPane, splitter, body);
+			mdPane.style.flex = `0 0 ${splitRatio * 100}%`;
+			if (!highlighted) {
+				highlighted = true;
+				void highlightCode(mdBody);
+			}
+			if (!nodeTargets) nodeTargets = buildNodeTargets();
 		} else {
 			splitWrap.before(body);
 			splitWrap.remove();
@@ -379,6 +565,48 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 			fit();
 		});
 	};
+
+	// 拖动中间分隔线调整两边大小（手机上上下拖）
+	let splitterFrame = 0;
+	splitter.addEventListener("pointerdown", (ev) => {
+		if (!splitOn) return;
+		ev.preventDefault();
+		ev.stopPropagation();
+		splitter.setPointerCapture(ev.pointerId);
+		splitter.classList.add("is-dragging");
+		const vertical = getComputedStyle(splitWrap).flexDirection === "column";
+		const rect = splitWrap.getBoundingClientRect();
+		const total = (vertical ? rect.height : rect.width) - (vertical ? splitter.offsetHeight : splitter.offsetWidth);
+		const startSize = vertical ? mdPane.getBoundingClientRect().height : mdPane.getBoundingClientRect().width;
+		const startPos = vertical ? ev.clientY : ev.clientX;
+		const move = (e: PointerEvent) => {
+			const delta = (vertical ? e.clientY : e.clientX) - startPos;
+			const next = startSize + (vertical ? -delta : delta);
+			splitRatio = Math.max(0.2, Math.min(0.8, next / Math.max(1, total)));
+			mdPane.style.flex = `0 0 ${splitRatio * 100}%`;
+			if (!splitterFrame) {
+				splitterFrame = requestAnimationFrame(() => {
+					splitterFrame = 0;
+					userAdjusted = false;
+					fit();
+				});
+			}
+		};
+		const end = () => {
+			splitter.classList.remove("is-dragging");
+			splitter.removeEventListener("pointermove", move);
+			splitter.removeEventListener("pointerup", end);
+			splitter.removeEventListener("pointercancel", end);
+			try {
+				splitter.releasePointerCapture(ev.pointerId);
+			} catch {
+				// 指针已经释放
+			}
+		};
+		splitter.addEventListener("pointermove", move);
+		splitter.addEventListener("pointerup", end);
+		splitter.addEventListener("pointercancel", end);
+	});
 
 	const draw = () => {
 		result = layoutMap(doc.root, measure, layoutOpts);
@@ -499,6 +727,7 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 			const rel = node.depth - base;
 			const tier = rel === 0 ? metrics.root : rel === 1 ? metrics.main : metrics.node;
 			const el = mk("div", "gmm-node");
+			el.dataset.id = node.id;
 			el.dataset.depth = String(Math.min(rel, 3));
 			const branch = branchOf(node);
 			if (branch !== undefined) el.dataset.branch = String(branch);
@@ -551,6 +780,7 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 				});
 				el.append(toggle);
 			}
+			label.querySelectorAll("a").forEach((a) => a.addEventListener("pointerdown", (ev) => ev.stopPropagation()));
 			world.append(el);
 		}
 	};
@@ -569,11 +799,15 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 		if (ev.pointerType === "mouse" && ev.button !== 0) return;
 		body.setPointerCapture(ev.pointerId);
 		pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+		const hit = (ev.target as HTMLElement | null)?.closest?.(".gmm-node") as HTMLElement | null;
 		if (pointers.size === 1) {
+			pressedNodeId = hit?.dataset.id ?? null;
 			drag = { x: ev.clientX, y: ev.clientY, tx: view.tx, ty: view.ty };
+			dragged = false;
 			body.classList.add("is-dragging");
 			pinch = null;
 		} else if (pointers.size === 2) {
+			pressedNodeId = null;
 			drag = null;
 			body.classList.remove("is-dragging");
 			const [a, b] = [...pointers.values()];
@@ -610,6 +844,7 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 
 		if (!drag) return;
 		userAdjusted = true;
+		if (Math.abs(ev.clientX - drag.x) > 3 || Math.abs(ev.clientY - drag.y) > 3) dragged = true;
 		view.tx = drag.tx + ev.clientX - drag.x;
 		view.ty = drag.ty + ev.clientY - drag.y;
 		apply();
@@ -626,8 +861,21 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 			body.classList.add("is-dragging");
 		}
 	};
-	body.addEventListener("pointerup", stopDrag);
-	body.addEventListener("pointercancel", stopDrag);
+	body.addEventListener("pointerup", (ev) => {
+		const clickNodeId = !dragged && pointers.size === 1 ? pressedNodeId : null;
+		stopDrag(ev);
+		pressedNodeId = null;
+		dragged = false;
+		if (clickNodeId && splitOn) {
+			const node = findById(doc.root, clickNodeId);
+			if (node) scrollToNode(node);
+		}
+	});
+	body.addEventListener("pointercancel", (ev) => {
+		stopDrag(ev);
+		pressedNodeId = null;
+		dragged = false;
+	});
 	body.addEventListener(
 		"wheel",
 		(ev) => {

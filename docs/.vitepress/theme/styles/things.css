@@ -1,0 +1,259 @@
+/* Things（Obsidian 主题）风格的阅读视图：文章页和脑图分屏左侧共用。 */
+:is(.kb-doc-body, .gmm .gmm-md-body) {
+	--things-blue: #2e80f2;
+	--things-pink: #ff82b2;
+	--things-green: #3eb4bf;
+	--things-yellow: #e5b567;
+	--things-red: #e83e3e;
+	--things-border: #ebedf0;
+	--things-code-inline: #eceef1;
+	--things-code-block: #f0f2f5;
+	color: var(--kb-text);
+	font-family: var(--kb-font);
+	font-size: 15px;
+	line-height: 1.65;
+}
+
+html.dark :is(.kb-doc-body, .gmm .gmm-md-body) {
+	--things-blue: #6ba6f2;
+	--things-border: #35393e;
+	--things-code-inline: #303540;
+	--things-code-block: #282c34;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) :is(h1, h2, h3, h4, h5, h6) {
+	margin: 1.55em 0 0.55em;
+	color: var(--kb-text);
+	font-weight: 600;
+	line-height: 1.35;
+	letter-spacing: 0;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) h1 {
+	font-size: 1.7rem;
+	font-weight: 700;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) h2 {
+	margin-bottom: 8px;
+	padding-bottom: 0.12em;
+	border-bottom: 2px solid var(--things-border);
+	font-size: 1.5rem;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) h3 {
+	color: var(--things-blue);
+	font-size: 1.2rem;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) h4 {
+	color: var(--things-yellow);
+	font-size: 1.1rem;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) h5 {
+	color: var(--things-red);
+	font-size: 1rem;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) h6 {
+	color: var(--kb-text-3);
+	font-size: 0.9rem;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) :is(h1, h2, h3, h4, h5, h6) :is(strong, b, em, i) {
+	color: inherit;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) p {
+	margin: 0.65em 0;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) :is(ul, ol) {
+	margin: 0.55em 0;
+	padding-left: 1.5em;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) li {
+	margin: 0.25em 0;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) li > p {
+	margin: 0.2em 0;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) :is(strong, b) {
+	color: var(--things-pink);
+	font-weight: 600;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) :is(em, i) {
+	color: var(--things-pink);
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) blockquote {
+	margin: 0.8em 0;
+	padding: 0.2em 0 0.2em 1em;
+	border-left: 3px solid color-mix(in srgb, var(--things-green) 45%, transparent);
+	border-radius: 0;
+	background: transparent;
+	color: var(--things-green);
+	font-style: italic;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) blockquote :is(strong, b, em, i) {
+	color: inherit;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) blockquote.things-callout {
+	--callout-color: var(--things-blue);
+	--callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z'/%3E%3Cpath d='m15 5 4 4'/%3E%3C/svg%3E");
+	margin: 0.8em 0;
+	padding: 16px 20px;
+	border: 0;
+	border-radius: 10px;
+	background: color-mix(in srgb, var(--callout-color) 8%, transparent);
+	color: var(--kb-text);
+	font-style: normal;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) blockquote.things-callout-tip { --callout-color: var(--things-green); }
+:is(.kb-doc-body, .gmm .gmm-md-body) blockquote.things-callout-important { --callout-color: #9e86c8; }
+:is(.kb-doc-body, .gmm .gmm-md-body) blockquote.things-callout-warning { --callout-color: var(--things-yellow); }
+:is(.kb-doc-body, .gmm .gmm-md-body) blockquote.things-callout-caution { --callout-color: var(--things-red); }
+
+:is(.kb-doc-body, .gmm .gmm-md-body) blockquote.things-callout > p:first-child {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	margin: 0 0 10px;
+	color: var(--callout-color);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) blockquote.things-callout > p:first-child::before {
+	content: "";
+	flex: none;
+	width: 16px;
+	height: 16px;
+	background: currentColor;
+	-webkit-mask: var(--callout-icon) center / contain no-repeat;
+	mask: var(--callout-icon) center / contain no-repeat;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) blockquote.things-callout-tip > p:first-child::before { content: "💡"; width: auto; height: auto; background: none; -webkit-mask: none; mask: none; }
+:is(.kb-doc-body, .gmm .gmm-md-body) blockquote.things-callout-important > p:first-child::before { content: "❗"; width: auto; height: auto; background: none; -webkit-mask: none; mask: none; }
+:is(.kb-doc-body, .gmm .gmm-md-body) blockquote.things-callout-warning > p:first-child::before { content: "⚠"; width: auto; height: auto; background: none; -webkit-mask: none; mask: none; }
+:is(.kb-doc-body, .gmm .gmm-md-body) blockquote.things-callout-caution > p:first-child::before { content: "⛔"; width: auto; height: auto; background: none; -webkit-mask: none; mask: none; }
+
+:is(.kb-doc-body, .gmm .gmm-md-body) blockquote.things-callout > p:first-child :is(strong, b, em, i) {
+	color: inherit;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) blockquote.things-callout :is(strong, b, em, i) {
+	color: inherit;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) a:not(.header-anchor) {
+	color: var(--things-blue);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) a:not(.header-anchor):hover {
+	color: color-mix(in srgb, var(--things-blue) 78%, var(--kb-text));
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) code:not(pre code) {
+	padding: 0.12em 0.35em;
+	border: 0;
+	border-radius: 4px;
+	background: var(--things-code-inline);
+	color: var(--kb-text);
+	font-family: var(--kb-mono);
+	font-size: 0.88em;
+}
+
+.kb-doc-body div[class*="language-"] {
+	border: 0;
+	border-radius: 8px;
+	background: var(--things-code-block);
+}
+
+.kb-doc-body div[class*="language-"] code {
+	color: var(--kb-text);
+}
+
+.gmm .gmm-md-body .shiki,
+.gmm .gmm-md-body pre {
+	border: 0;
+	border-radius: 8px;
+	background: var(--things-code-block) !important;
+}
+
+/* Shiki 的代码块带 tabindex，点过之后浏览器会画聚焦框，看起来像一条灰边 */
+:is(.kb-doc-body, .gmm .gmm-md-body) pre:focus,
+:is(.kb-doc-body, .gmm .gmm-md-body) pre:focus-visible,
+:is(.kb-doc-body, .gmm .gmm-md-body) .shiki:focus,
+:is(.kb-doc-body, .gmm .gmm-md-body) .shiki:focus-visible {
+	outline: none !important;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) table {
+	margin: 0.9em 0;
+	border-collapse: collapse;
+	font-size: 0.92em;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) :is(th, td) {
+	padding: 6px 10px;
+	border: 1px solid var(--things-border);
+	text-align: left;
+	vertical-align: top;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) th {
+	background: color-mix(in srgb, var(--kb-panel-soft) 72%, transparent);
+	font-weight: 600;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) tr:nth-child(2n) td {
+	background: color-mix(in srgb, var(--kb-panel-soft) 46%, transparent);
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) img {
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	box-shadow:
+		0 1px 3px rgba(0, 0, 0, 0.12),
+		0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) hr {
+	margin: 1.6em 0;
+	border: 0;
+	border-top: 1px solid var(--things-border);
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) .task-list-item {
+	list-style: none;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) .task-list-item-checkbox {
+	width: 1em;
+	height: 1em;
+	margin: 0 0.45em 0 -1.3em;
+	vertical-align: -0.1em;
+	accent-color: var(--things-blue);
+	border-radius: 30%;
+}
+
+:is(.kb-doc-body, .gmm .gmm-md-body) .task-list-item.is-checked {
+	color: var(--kb-text-3);
+}
+
+.kb-doc-body .custom-block {
+	border-radius: 8px;
+}
