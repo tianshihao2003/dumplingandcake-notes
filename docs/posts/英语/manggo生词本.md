@@ -29,4 +29,6 @@ cover: false
 | dense | /dens/ | 密集的 |  | 2026-12-10 |
 | Entity | /ˈentəti/ | 实体 |  | 2026-12-11 |
 | deploy | /dɪˈplɔɪ/ | 部署 |  | 2026-12-12 |
+| embeddings | /ɪmˈbedɪŋ/ | 嵌入 |  | 2026-12-12 |
+| prompt | /prɑːmpt/ | 提示 |  | 2026-12-12 |
 
