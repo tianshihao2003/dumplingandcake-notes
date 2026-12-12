@@ -32,7 +32,7 @@ pnpm images      # 只跑图片压缩/上传
 - `docs/posts` 里不再生成分类落地页 `index.md`，目录树负责分组；首页是知识库文档列表，默认只展开第一个顶层目录。
 - 主题配置在 `config.mts` 的 `themeConfig`：`siteTitle`、`tagline`、`author`、`github`、`comment.serverURL`。
 - mermaid 依赖 `config.mts` 里的 `withMermaid()`，版本钉在 `^10`，别升 12。
-- 脑图在 `docs/.vitepress/theme/mindmap`：`index.ts` 把 ` ```mindmap ` 代码块画成可拖拽、双指/滚轮缩放、全屏的图，`core/` 是 gogoga-mindmap v1.23.0 的解析/排版源码（MIT，`LICENSE` 已带），只在重新 vendoring 时动，别手改。暂不支持编辑写回、`.xmind`、`![[脑图#标题]]` 子路径、备注/概要/标注框。
+- 脑图在 `docs/.vitepress/theme/mindmap`：`index.ts` 把 ` ```mindmap ` 代码块画成可拖拽、双指/滚轮缩放、全屏、Markdown 正文分屏对照的图，`core/` 是 gogoga-mindmap v1.23.0 的解析/排版源码（MIT，`LICENSE` 已带），只在重新 vendoring 时动，别手改。暂不支持编辑写回、`.xmind`、`![[脑图#标题]]` 子路径、备注/概要/标注框。
 - 首页只显示 `hidden !== true` 且有 `date` 的笔记；回收站/已弃用目录不会出现在首页，但目录树里仍可访问。
 - 搜索用 Pagefind：`pnpm build` 会生成 `dist/pagefind`，`pnpm dev` 下搜索退化为标题/标签过滤。
 

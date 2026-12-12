@@ -6,5 +6,5 @@
 - 新增 `core/i18n.ts` 空实现，替代插件的界面文案表。
 - 没有引入 Obsidian / CodeMirror 相关代码，只保留纯计算部分。
 
-`index.ts` 负责把 Markdown 代码块（```` ```mindmap ```` / ```` ```gogoga-mindmap ````）换成可拖拽、双指/滚轮缩放、可全屏、可折叠的脑图；
+`index.ts` 负责把 Markdown 代码块（```` ```mindmap ```` / ```` ```gogoga-mindmap ````）换成可拖拽、双指/滚轮缩放、可全屏、可折叠、可和 Markdown 正文分屏对照的脑图；
 同步脚本 `scripts/sync-notes.mjs` 会把 `mindmap: true` 的笔记和 `![[脑图笔记]]` 嵌入转成这种代码块。

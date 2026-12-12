@@ -1,6 +1,6 @@
 ---
 title: "manggo生词本"
-date: 2026-12-11
+date: 2026-12-12
 cover: false
 ---
 
@@ -28,4 +28,5 @@ cover: false
 | vector_store |  | 向量存储 |  | 2026-12-09 |
 | dense | /dens/ | 密集的 |  | 2026-12-10 |
 | Entity | /ˈentəti/ | 实体 |  | 2026-12-11 |
+| deploy | /dɪˈplɔɪ/ | 部署 |  | 2026-12-12 |
 

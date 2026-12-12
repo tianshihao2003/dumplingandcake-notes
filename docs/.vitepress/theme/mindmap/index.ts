@@ -5,6 +5,8 @@
  * 站点是静态页，不需要编辑与写回。
  */
 import "./mindmap.css";
+import MarkdownIt from "markdown-it";
+import taskLists from "markdown-it-task-lists";
 import {
 	DEFAULT_LAYOUT,
 	allSpines,
@@ -151,6 +153,42 @@ function readMetrics(el: HTMLElement): Metrics {
 
 const COLOR_NAMES = new Set(["red", "orange", "yellow", "green", "teal", "blue", "purple", "pink", "gray"]);
 
+const CALL_OUT_TITLES: Record<string, string> = {
+	note: "注意",
+	tip: "提示",
+	important: "重要",
+	warning: "警告",
+	caution: "危险",
+};
+
+function prepareMarkdownSource(source: string): string {
+	return source
+		.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "")
+		.replace(/%%[\s\S]*?%%/g, "")
+		.replace(/^(\s*)>\s*\[!(\w+)\][-+]?[ \t]*(.*)$/gm, (_, indent: string, type: string, title: string) => {
+			const text = title.trim() || CALL_OUT_TITLES[type.toLowerCase()] || type;
+			return `${indent}> **${text}**`;
+		})
+		.trim();
+}
+
+const mdRenderer = new MarkdownIt({ html: false, linkify: true, breaks: false });
+mdRenderer.use(taskLists, { enabled: false });
+mdRenderer.inline.ruler.before("link", "wikilink", (state, silent) => {
+	const start = state.pos;
+	if (state.src.charCodeAt(start) !== 0x5b || state.src.charCodeAt(start + 1) !== 0x5b) return false;
+	const end = state.src.indexOf("]]", start + 2);
+	if (end < 0) return false;
+	if (!silent) {
+		const inner = state.src.slice(start + 2, end);
+		const pipe = inner.indexOf("|");
+		const text = pipe === -1 ? inner : inner.slice(pipe + 1);
+		state.push("text", "", 0).content = text;
+	}
+	state.pos = end + 2;
+	return true;
+});
+
 function mk(tag: string, cls?: string): HTMLElement {
 	const el = document.createElement(tag);
 	if (cls) el.className = cls;
@@ -217,6 +255,19 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 	world.append(svg);
 	body.append(world);
 	container.append(body);
+
+	// 分屏对照：左边只读 Markdown 正文，右边脑图。源码里的 %% 标记是插件元数据，去掉，和 Obsidian 阅读模式一致
+	const mdSource = prepareMarkdownSource(source);
+	const splitWrap = mk("div", "gmm-split");
+	const mdPane = mk("div", "gmm-md");
+	const mdHead = mk("div", "gmm-md-head");
+	mdHead.textContent = "Markdown";
+	const mdBody = mk("div", "gmm-md-body");
+	mdBody.innerHTML = mdRenderer.render(mdSource);
+	mdPane.append(mdHead, mdBody);
+	let splitOn = false;
+	let splitBtn: HTMLButtonElement | null = null;
+
 	holder.replaceWith(container);
 
 	const metrics = readMetrics(container);
@@ -306,6 +357,27 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 		view.tx = body.clientWidth / 2 - (root ? root.x + root.w / 2 : 0);
 		view.ty = body.clientHeight / 2 - (root ? root.y + root.h / 2 : 0);
 		apply();
+	};
+
+	const setSplit = (on: boolean) => {
+		if (on === splitOn) return;
+		splitOn = on;
+		container.classList.toggle("is-split", on);
+		if (on) {
+			body.before(splitWrap);
+			splitWrap.append(mdPane, body);
+		} else {
+			splitWrap.before(body);
+			splitWrap.remove();
+		}
+		if (splitBtn) {
+			splitBtn.textContent = on ? "退出对照" : "对照";
+			splitBtn.title = on ? "收起 Markdown 源码" : "Markdown 和思维导图分屏";
+		}
+		requestAnimationFrame(() => {
+			userAdjusted = false;
+			fit();
+		});
 	};
 
 	const draw = () => {
@@ -651,6 +723,7 @@ function renderOne(holder: HTMLElement, source: string, isPage: boolean): () => 
 		userAdjusted = false;
 		fit();
 	});
+	splitBtn = addTool("对照", "Markdown 和思维导图分屏", "gmm-fit", () => setSplit(!splitOn));
 	fsBtn = addTool("全屏", "全屏显示", "gmm-fit", () => void toggleFullscreen());
 	tools.addEventListener("pointerdown", (ev) => ev.stopPropagation());
 	body.append(tools);
