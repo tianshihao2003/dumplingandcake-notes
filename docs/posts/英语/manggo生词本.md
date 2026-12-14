@@ -1,6 +1,6 @@
 ---
 title: "manggo生词本"
-date: 2026-12-12
+date: 2026-12-14
 cover: false
 ---
 
@@ -31,4 +31,6 @@ cover: false
 | deploy | /dɪˈplɔɪ/ | 部署 |  | 2026-12-12 |
 | embeddings | /ɪmˈbedɪŋ/ | 嵌入 |  | 2026-12-12 |
 | prompt | /prɑːmpt/ | 提示 |  | 2026-12-12 |
+| Search | /sɜːrtʃ/ | 搜索 |  | 2026-12-13 |
+| result | /rɪˈzʌlt/ | 结果 |  | 2026-12-14 |
 

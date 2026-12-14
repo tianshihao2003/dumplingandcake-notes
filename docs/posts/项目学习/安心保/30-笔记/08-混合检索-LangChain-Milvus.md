@@ -4,13 +4,13 @@ icon: lucide:mindmap-tree
 mindmap-theme: forest
 cover: false
 date: 2026-12-12
-title: "07-混合检索-LangChain-Milvus"
+title: "08-混合检索-LangChain-Milvus"
 ---
 
 ````mindmap
 ---
 mindmap-theme: "forest"
-mindmap-title: "07-混合检索-LangChain-Milvus"
+mindmap-title: "08-混合检索-LangChain-Milvus"
 ---
 ## Milvus混合检索
 

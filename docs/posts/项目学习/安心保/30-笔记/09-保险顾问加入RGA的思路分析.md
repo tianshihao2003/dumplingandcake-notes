@@ -1,6 +1,6 @@
 ---
-title: "08-保险顾问加入RGA的思路分析"
-date: 2026-12-12
+title: "09-保险顾问加入RGA的思路分析"
+date: 2026-12-13
 cover: false
 ---
 ![](https://img.tsh520.cn/file/notes/learning/p7vnDxX3.webp)

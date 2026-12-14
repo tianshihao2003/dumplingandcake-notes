@@ -3,14 +3,14 @@ mindmap: true
 icon: lucide:mindmap-tree
 mindmap-theme: forest
 cover: false
-date: 2026-12-11
-title: "06-Milvus"
+date: 2026-12-13
+title: "07-Milvus"
 ---
 
 ````mindmap
 ---
 mindmap-theme: "forest"
-mindmap-title: "06-Milvus"
+mindmap-title: "07-Milvus"
 ---
 > [!note]
 > ### 介绍
@@ -296,8 +296,90 @@ Index，也就是索引，用来提高数据检索速度。根据字段的数据
 ### Entity操作
 
 > [!note]
+> 准备好了Collection，就可以开始写入文档数据了，也就是Entity.
 > Entity有三种常见操作：
 > - `insert`：新增Entity，Entity格式为`dict`，可以是单个，也可以是`list`
 > - `upsert`：新增或更新，原理是先根据id删除旧的，再填入新的，如果id不存在则等同于新增
 > - `delete`：删除，可以根据filter条件（非向量字段）删除、根据id删除
+
+- insert
+- upsert
+- delete
+### Search
+- 参数速查
+	其常用参数及核心作用总结如下：
+
+	|参数名|类型/结构|作用与说明|是否必填|
+	|---|---|---|---|
+	|`collection_name`|`string`|指定要执行搜索的目标集合名称。|**是**|
+	|`data`|`list`|查询向量。可以是**单个向量**或包含**多个向量**的批量请求。|**是【条件值】**|
+	|`anns_field`|`string`|指定集合中用于存储向量的字段名称。|**通常必填【条件字段】**|
+	|`limit`|`int`|返回与查询向量最相似的结果数量（即 **top-K**）。|**是**|
+	|`search_params`|`dict`|配置搜索的详细参数。常用键值对示例：<br><br>`"metric_type"`: 度量类型，如 `"IP"`(内 积)、`"COSINE"`(反余弦)。<br><br>`"offset"`: 与 `limit` 配合实现分页，表示跳过的记录数。<br><br>`"radius"`, `"range_filter"`: 用于范围搜索。|否|
+	|`filter`|`string`|在向量搜索前执行的**标量过滤**表达式（如 `"color == 'red'"`），用于缩小搜索范围。|否|
+	|output_fields|list[string]|指定搜索结果中需要返回的实体字段（如 ["id", "color", "price"]）。|否|
+	|`order_by_fields`|`list[dict]`|允许按标量字段排序（如 `[{"field": "price", "order": "asc"}]`），覆盖默认的相似度排序。|否|
+	|`ids`|`list[int]`|通过已存在的主键 ID 替代 `data` 来指定查询向量。**不可与** **`data`** **同时使用**。|否|
+	|`timezone`|`string`|为本次搜索临时设置 IANA 时区（如 `"America/Havana"`），用于处理 `TIMESTAMPTZ` 字段。|否|
+- 稠密向量检索
+	> [!note]
+	> - 将用户问题向量化
+	> - 使用Milvus的search方法检索
+	>     - 参数：
+	> 			collection_name :如：collection_name=collection_name
+	> 			anns_field：如："dense"
+	> 			data：如：data=[问题向量]
+	> 			limit：如：limit=3
+	> 		search_params：如：search_params={"metric_type":"COSINE"} output_fields：output_fields=["content", "h2"]
+	> - 遍历结果
+	>     
+	>
+	> ```Python
+	> def search_by_dense(query:str):
+	>     # 1、将用户问题向量化
+	>     vector = embeddings.embed_query(query)
+	>     #2、使用milvus提供的search方法检索
+	>     result = client.search(
+	>         collection_name="hm_collection",       # 指定从哪个collection检索数据
+	>         anns_field="dense",                    # 指定检索的字段（以稠密向量字段为条件字段）
+	>         data=[vector],                         # 指定检索的条件值（问题向量）
+	>         limit=3,                               # 指定返回的最多个数
+	>         search_params={"metric_type": "COSINE"},    # 如果以稠密向量为条件检索，需要指定检索的                                                        度量类型为COSINE
+	>         output_fields=["h2", "content"]        # 检索出的对应字段（标题和内容）
+	>     )
+	>     
+	>     #3、解析结果： result: [[A,B,C]]
+	>     for item in result:
+	>         for doc in item:
+	>             print(doc)
+	>             print("===========================================")
+	>             print("===========================================")
+	> ```
+	
+- 稀疏向量检索
+	> [!note]
+	> - 使用Milvus的search方法检索
+	>     - 参数：
+	> 			collection_name :如：collection_name=collection_name
+	> 			anns_field：如："sparse"
+	> 			data：如：data=[问题]
+	> 			limit：如：limit=3 output_fields：output_fields=["content", "h2"]
+	> - 遍历结果
+	>     
+	> ```Python
+	> # 定义稀疏检索函数
+	> def sparse_search(query: str):
+	>     # 1.直接检索，内置的hm25函数会自动把query转向量
+	>     res = client.search(
+	>         collection_name=collection_name,  # Collection名称
+	>         data=[query],
+	>         anns_field="sparse",  # 检索字段名（稀疏）
+	>         limit=3,  # 查询文档最大数量
+	>         output_fields=["content", "h2"]  # 要返回的字段名
+	>     )
+	>     # 2.打印结果
+	>     for hits in res:
+	>         for hit in hits:
+	>             print(hit)
+	> ```
 ````

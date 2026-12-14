@@ -1225,13 +1225,13 @@
 	{
 		"url": "/posts/英语/manggo生词本.html",
 		"title": "manggo生词本",
-		"date": "2026-12-12",
+		"date": "2026-12-14",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "英语",
 		"filename": "manggo生词本",
-		"words": 946
+		"words": 1011
 	},
 	{
 		"url": "/posts/英语/英语学习方法.html",
@@ -1410,58 +1410,69 @@
 		"words": 2090
 	},
 	{
-		"url": "/posts/项目学习/安心保/30-笔记/05-RAG.html",
-		"title": "05-RAG",
-		"date": "2026-12-10",
+		"url": "/posts/项目学习/安心保/30-笔记/05-创建Agent.html",
+		"title": "05-创建Agent",
+		"date": "2026-12-13",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "项目学习/安心保/30-笔记",
-		"filename": "05-RAG",
-		"words": 1433
+		"filename": "05-创建Agent",
+		"words": 0
 	},
 	{
-		"url": "/posts/项目学习/安心保/30-笔记/06-Milvus.html",
-		"title": "06-Milvus",
-		"date": "2026-12-11",
+		"url": "/posts/项目学习/安心保/30-笔记/06-RAG.html",
+		"title": "06-RAG",
+		"date": "2026-12-13",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "项目学习/安心保/30-笔记",
-		"filename": "06-Milvus",
-		"words": 3255
+		"filename": "06-RAG",
+		"words": 3719
 	},
 	{
-		"url": "/posts/项目学习/安心保/30-笔记/07-混合检索-LangChain-Milvus.html",
-		"title": "07-混合检索-LangChain-Milvus",
+		"url": "/posts/项目学习/安心保/30-笔记/07-Milvus.html",
+		"title": "07-Milvus",
+		"date": "2026-12-13",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "项目学习/安心保/30-笔记",
+		"filename": "07-Milvus",
+		"words": 4120
+	},
+	{
+		"url": "/posts/项目学习/安心保/30-笔记/08-混合检索-LangChain-Milvus.html",
+		"title": "08-混合检索-LangChain-Milvus",
 		"date": "2026-12-12",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "项目学习/安心保/30-笔记",
-		"filename": "07-混合检索-LangChain-Milvus",
+		"filename": "08-混合检索-LangChain-Milvus",
 		"words": 3750
 	},
 	{
-		"url": "/posts/项目学习/安心保/30-笔记/08-保险顾问加入RGA的思路分析.html",
-		"title": "08-保险顾问加入RGA的思路分析",
-		"date": "2026-12-12",
+		"url": "/posts/项目学习/安心保/30-笔记/09-保险顾问加入RGA的思路分析.html",
+		"title": "09-保险顾问加入RGA的思路分析",
+		"date": "2026-12-13",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "项目学习/安心保/30-笔记",
-		"filename": "08-保险顾问加入RGA的思路分析",
-		"words": 1055
+		"filename": "09-保险顾问加入RGA的思路分析",
+		"words": 1059
 	},
 	{
-		"url": "/posts/项目学习/安心保/30-笔记/思维导图/RAG.html",
-		"title": "RAG",
-		"date": "2026-12-09",
+		"url": "/posts/项目学习/安心保/30-笔记/安心保项目的认识.html",
+		"title": "安心保项目的认识",
+		"date": "2026-12-13",
 		"tags": [],
 		"description": "",
 		"hidden": false,
-		"dir": "项目学习/安心保/30-笔记/思维导图",
-		"filename": "RAG",
+		"dir": "项目学习/安心保/30-笔记",
+		"filename": "安心保项目的认识",
 		"words": 0
 	},
 	{
@@ -1474,6 +1485,17 @@
 		"dir": "项目学习/安心保/30-笔记",
 		"filename": "总结-最后写",
 		"words": 0
+	},
+	{
+		"url": "/posts/项目学习/安心保/30-笔记/随手课堂手记.html",
+		"title": "随手课堂手记",
+		"date": "2026-12-14",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "项目学习/安心保/30-笔记",
+		"filename": "随手课堂手记",
+		"words": 25
 	},
 	{
 		"url": "/posts/项目学习/安心保/项目架构思维图.html",
