@@ -1,6 +1,6 @@
 ---
 title: "manggo生词本"
-date: 2026-12-14
+date: 2026-12-19
 cover: false
 ---
 
@@ -33,4 +33,9 @@ cover: false
 | prompt | /prɑːmpt/ | 提示 |  | 2026-12-12 |
 | Search | /sɜːrtʃ/ | 搜索 |  | 2026-12-13 |
 | result | /rɪˈzʌlt/ | 结果 |  | 2026-12-14 |
+| Study | /ˈstʌdi/ | 学习 |  | 2026-12-18 |
+| tutor | /ˈtuːtər/ | 导师 |  | 2026-12-18 |
+| provider | /prəˈvaɪdər/ | 提供商 |  | 2026-12-18 |
+| history | /ˈhɪstri/ | 历史 |  | 2026-12-18 |
+| chunk | /tʃʌŋk/ | 块 |  | 2026-12-19 |
 
