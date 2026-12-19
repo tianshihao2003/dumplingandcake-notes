@@ -1,5 +1,5 @@
 ---
-title: "18-FastAPI生命周期"
+title: "06-FastAPI生命周期"
 date: 2026-11-30
 cover: false
 ---

@@ -1,6 +1,6 @@
 ---
-title: "19-MySQL中的数据类型"
-date: 2026-12-18
+title: "06-MySQL中的数据类型"
+date: 2026-12-19
 cover: false
 ---
 
@@ -16,13 +16,22 @@ cover: false
 
 - **有符号:** 字段可以为 正数 也可以为负数
 - **无符号:** 字段只能为正数
+- 常用
+	- int
+	- bigint
+	- decimal(精度,标度)
 
 ## 字符串类型
 
 ![](https://img.tsh520.cn/file/notes/learning/BGTPxQfr.webp)
 
-- varchar: 变长字符串，定义的长度表示限制最大长度，存储的数据长度是多大，就分配多大的内存
-- char：定长字符串，定义的长度表示限制的最大长度，存储的数据不管是多大，分配的内存就是定义的长 度大小
+- varchar
+	- 定义的是最大限制长度
+	- 定多少存多少
+- char
+	- 定多少分配多少空间
+- text
+	- 长文本数据
 
 ## 日期时间类型
 
@@ -30,3 +39,6 @@ cover: false
 
 - 只需要年月日：date
 - 需要精确到时分秒：datatime
+- 常用
+	- data
+	- datatime

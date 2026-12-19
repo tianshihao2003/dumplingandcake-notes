@@ -58,9 +58,13 @@ mindmap-title: "01-FastAPI基础"
 
 ### 步骤
 - 安装FastAPI库
+	- `uv add fastapi uvicorn`
 - 导入FastAPI
-- 运行FastAPI服务
+	- `app = FastAPI()`
 - 装饰器装饰函数
+	- `@app.get("/路径")`
+- 运行FastAPI服务
+	- `uvicorn 模块:实例 --reload`
 
 ## Pydantic 模型
 
@@ -116,6 +120,11 @@ if __name__ == "__main__":
 
 **提示：** 用 Pydantic 模型封装数据后，FastAPI 会自动对数据做**校验、转换**，检查属性值是否符合定义时指定的类型；属性若可有可无，就给它设默认值（见上方 `UserOptional`）。
 
+- 构造必须关键字传参
+- 可选属性给默认值
+
+### 自动校验、转换、序列化
+
 ## Swagger 接口文档
 
 
@@ -164,7 +173,20 @@ if __name__ == "__main__":
 
 ![461](https://img.tsh520.cn/file/notes/learning/sDC9rDlW.webp)
 
+### 路径 `/docs`
+
+### 自动生成
+
+### `title` / `description` / `version`
+
+### `summary` / `tags` / `response_model`
+
 ## 异步编程
+
+### 背景
+- 进程：独立资源
+- 线程：干活的最小单位
+- 协程：用户态，遇 I/O 让出
 
 ### 同步与异步
 
@@ -261,4 +283,5 @@ if __name__ == "__main__":
 
 - `async def` 定义路径操作函数
 - 配合 `await` 调用异步操作
+- 协程函数不 await 不执行
 ````

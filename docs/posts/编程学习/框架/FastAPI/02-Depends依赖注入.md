@@ -1,6 +1,7 @@
 ---
 mindmap: true
 icon: lucide:mindmap-tree
+mindmap-theme: business
 cover: false
 date: 2026-12-19
 title: "02-Depends依赖注入"
@@ -8,6 +9,7 @@ title: "02-Depends依赖注入"
 
 ````mindmap
 ---
+mindmap-theme: "business"
 mindmap-title: "02-Depends依赖注入"
 ---
 ## 一句话介绍
@@ -42,4 +44,18 @@ Depends 是 FastAPI 的依赖注入机制，用于在<mark style="background:#d3
 		- 作用2：暂停当前函数，接口的逻辑执行结束之后，往后继续执行该函数 %%w=471%%
 	- raise
 		- 抛出异常让异常处理器去处理该异常
+	- finally
+		- 定义会话关闭的操作，保证session一定关闭
+
+### 注入方法
+- session: AsyncSession = Depends(manage_session) %%w=371%%
+	```Python
+	@app.get("/api/presets",summary="伴侣预设信息预览")
+	async def load_presets(session: AsyncSession = Depends(manage_session)):
+	    return []
+	```
+- 拆解
+	- **`session` —— 参数名**
+	- **`: AsyncSession` —— 类型注解**
+	- **`= Depends(manage_session)` —— 依赖注入（核心）** %%w=339%%
 ````

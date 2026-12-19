@@ -11,6 +11,17 @@
 		"words": 161
 	},
 	{
+		"url": "/posts/学习文档/hm相关文档.html",
+		"title": "hm相关文档",
+		"date": "2026-11-12",
+		"tags": [],
+		"description": "",
+		"hidden": true,
+		"dir": "学习文档",
+		"filename": "hm相关文档",
+		"words": 110
+	},
+	{
 		"url": "/posts/学习文档/Python相关.html",
 		"title": "Python相关",
 		"date": "2026-11-24",
@@ -162,7 +173,7 @@
 		"words": 1814
 	},
 	{
-		"url": "/posts/编程学习/Docker/70-练习题/01-Docker基础综合-练习题.html",
+		"url": "/posts/编程学习/Docker/练习题/01-Docker基础综合-练习题.html",
 		"title": "01-Docker基础综合-练习题",
 		"date": "2026-12-02",
 		"tags": [
@@ -172,12 +183,12 @@
 		],
 		"description": "",
 		"hidden": false,
-		"dir": "编程学习/Docker/70-练习题",
+		"dir": "编程学习/Docker/练习题",
 		"filename": "01-Docker基础综合-练习题",
 		"words": 11507
 	},
 	{
-		"url": "/posts/编程学习/Docker/70-练习题/参考答案/01-Docker基础综合-参考答案.html",
+		"url": "/posts/编程学习/Docker/练习题/参考答案/01-Docker基础综合-参考答案.html",
 		"title": "01-Docker基础综合-参考答案",
 		"date": "2026-12-02",
 		"tags": [
@@ -187,12 +198,12 @@
 		],
 		"description": "",
 		"hidden": false,
-		"dir": "编程学习/Docker/70-练习题/参考答案",
+		"dir": "编程学习/Docker/练习题/参考答案",
 		"filename": "01-Docker基础综合-参考答案",
 		"words": 5017
 	},
 	{
-		"url": "/posts/编程学习/Docker/70-练习题/待整理卡点.html",
+		"url": "/posts/编程学习/Docker/练习题/待整理卡点.html",
 		"title": "待整理卡点",
 		"date": "2026-12-02",
 		"tags": [
@@ -201,12 +212,12 @@
 		],
 		"description": "",
 		"hidden": false,
-		"dir": "编程学习/Docker/70-练习题",
+		"dir": "编程学习/Docker/练习题",
 		"filename": "待整理卡点",
 		"words": 3619
 	},
 	{
-		"url": "/posts/编程学习/Docker/70-练习题/错题本/错题总览.html",
+		"url": "/posts/编程学习/Docker/练习题/错题本/错题总览.html",
 		"title": "错题总览",
 		"date": "2026-12-02",
 		"tags": [
@@ -215,7 +226,7 @@
 		],
 		"description": "",
 		"hidden": false,
-		"dir": "编程学习/Docker/70-练习题/错题本",
+		"dir": "编程学习/Docker/练习题/错题本",
 		"filename": "错题总览",
 		"words": 1444
 	},
@@ -275,7 +286,7 @@
 		"words": 35
 	},
 	{
-		"url": "/posts/编程学习/linux/70-练习题/01-Linux常用命令-练习题.html",
+		"url": "/posts/编程学习/linux/练习题/01-Linux常用命令-练习题.html",
 		"title": "01-Linux常用命令-练习题",
 		"date": "2026-12-02",
 		"tags": [
@@ -284,12 +295,12 @@
 		],
 		"description": "",
 		"hidden": false,
-		"dir": "编程学习/linux/70-练习题",
+		"dir": "编程学习/linux/练习题",
 		"filename": "01-Linux常用命令-练习题",
 		"words": 4598
 	},
 	{
-		"url": "/posts/编程学习/linux/70-练习题/参考答案/01-Linux常用命令-参考答案.html",
+		"url": "/posts/编程学习/linux/练习题/参考答案/01-Linux常用命令-参考答案.html",
 		"title": "01-Linux常用命令-参考答案",
 		"date": "2026-12-02",
 		"tags": [
@@ -298,7 +309,7 @@
 		],
 		"description": "",
 		"hidden": false,
-		"dir": "编程学习/linux/70-练习题/参考答案",
+		"dir": "编程学习/linux/练习题/参考答案",
 		"filename": "01-Linux常用命令-参考答案",
 		"words": 4943
 	},
@@ -336,6 +347,30 @@
 		"dir": "编程学习/Web基础",
 		"filename": "02-使用Nginx的前后端交互流程",
 		"words": 0
+	},
+	{
+		"url": "/posts/编程学习/Web基础/08-使用nginx进行前后端交互.html",
+		"title": "08-使用nginx进行前后端交互",
+		"date": "2026-12-01",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/Web基础",
+		"filename": "08-使用nginx进行前后端交互",
+		"words": 1316
+	},
+	{
+		"url": "/posts/编程学习/复习记录.html",
+		"title": "复习记录",
+		"date": "2026-11-19",
+		"tags": [
+			"日志"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习",
+		"filename": "复习记录",
+		"words": 174
 	},
 	{
 		"url": "/posts/编程学习/开发工具/Git/Git的命令学习记录.html",
@@ -442,76 +477,51 @@
 		"hidden": false,
 		"dir": "编程学习/框架/FastAPI",
 		"filename": "02-Depends依赖注入",
-		"words": 406
+		"words": 530
 	},
 	{
-		"url": "/posts/编程学习/框架/FastAPI/10-创建接口函数和模型的定义.html",
-		"title": "10-创建接口函数和模型的定义",
-		"date": "2026-11-30",
-		"tags": [
-			"Python",
-			"FastAPI"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/框架/FastAPI",
-		"filename": "10-创建接口函数和模型的定义",
-		"words": 1742
-	},
-	{
-		"url": "/posts/编程学习/框架/FastAPI/16-Depends依赖注入.html",
-		"title": "16-Depends依赖注入",
-		"date": "2026-12-06",
+		"url": "/posts/编程学习/框架/FastAPI/03-项目重构优化的方法.html",
+		"title": "03-项目重构优化的方法",
+		"date": "2026-12-19",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "编程学习/框架/FastAPI",
-		"filename": "16-Depends依赖注入",
-		"words": 1085
+		"filename": "03-项目重构优化的方法",
+		"words": 493
 	},
 	{
-		"url": "/posts/编程学习/框架/FastAPI/17-FastAPI路由.html",
-		"title": "17-FastAPI路由",
-		"date": "2026-11-30",
+		"url": "/posts/编程学习/框架/FastAPI/04-接口函数与模型的定义.html",
+		"title": "04-接口函数与模型的定义",
+		"date": "2026-12-19",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "编程学习/框架/FastAPI",
-		"filename": "17-FastAPI路由",
+		"filename": "04-接口函数与模型的定义",
+		"words": 65
+	},
+	{
+		"url": "/posts/编程学习/框架/FastAPI/05-FastAPI路由.html",
+		"title": "05-FastAPI路由",
+		"date": "2026-12-19",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/框架/FastAPI",
+		"filename": "05-FastAPI路由",
 		"words": 479
 	},
 	{
-		"url": "/posts/编程学习/框架/FastAPI/18-FastAPI生命周期.html",
-		"title": "18-FastAPI生命周期",
+		"url": "/posts/编程学习/框架/FastAPI/06-FastAPI生命周期.html",
+		"title": "06-FastAPI生命周期",
 		"date": "2026-11-30",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "编程学习/框架/FastAPI",
-		"filename": "18-FastAPI生命周期",
+		"filename": "06-FastAPI生命周期",
 		"words": 452
-	},
-	{
-		"url": "/posts/编程学习/框架/langchain4j/50-归档/学习文档.html",
-		"title": "学习文档",
-		"date": "2026-11-13",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/框架/langchain4j/50-归档",
-		"filename": "学习文档",
-		"words": 42
-	},
-	{
-		"url": "/posts/编程学习/框架/langchain4j/50-归档/快速开始.html",
-		"title": "快速开始",
-		"date": "2026-11-13",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/框架/langchain4j/50-归档",
-		"filename": "快速开始",
-		"words": 1067
 	},
 	{
 		"url": "/posts/编程学习/框架/SQLAlchemy/16-SQLAlchemy.html",
@@ -525,37 +535,96 @@
 		"words": 1987
 	},
 	{
-		"url": "/posts/编程学习/语言/MySQL/14-MySQL数据库命令.html",
-		"title": "14-MySQL数据库命令",
-		"date": "2026-12-02",
+		"url": "/posts/编程学习/每日学习安排.html",
+		"title": "每日学习安排",
+		"date": "2026-11-19",
+		"tags": [
+			"日志"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习",
+		"filename": "每日学习安排",
+		"words": 60
+	},
+	{
+		"url": "/posts/编程学习/编码的总结心得.html",
+		"title": "编码的总结心得",
+		"date": "2026-11-22",
+		"tags": [
+			"心得"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习",
+		"filename": "编码的总结心得",
+		"words": 44
+	},
+	{
+		"url": "/posts/编程学习/语言/MySQL/01-MySQL基础知识.html",
+		"title": "01-MySQL基础知识",
+		"date": "2026-12-19",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "编程学习/语言/MySQL",
-		"filename": "14-MySQL数据库命令",
-		"words": 2838
+		"filename": "01-MySQL基础知识",
+		"words": 0
 	},
 	{
-		"url": "/posts/编程学习/语言/MySQL/15-事务.html",
-		"title": "15-事务",
+		"url": "/posts/编程学习/语言/MySQL/02-DDL.html",
+		"title": "02-DDL",
+		"date": "2026-12-19",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/MySQL",
+		"filename": "02-DDL",
+		"words": 577
+	},
+	{
+		"url": "/posts/编程学习/语言/MySQL/03-DML.html",
+		"title": "03-DML",
+		"date": "2026-12-19",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/MySQL",
+		"filename": "03-DML",
+		"words": 236
+	},
+	{
+		"url": "/posts/编程学习/语言/MySQL/04-DQL.html",
+		"title": "04-DQL",
+		"date": "2026-12-19",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/MySQL",
+		"filename": "04-DQL",
+		"words": 871
+	},
+	{
+		"url": "/posts/编程学习/语言/MySQL/05-事务.html",
+		"title": "05-事务",
 		"date": "2026-12-18",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "编程学习/语言/MySQL",
-		"filename": "15-事务",
+		"filename": "05-事务",
 		"words": 452
 	},
 	{
-		"url": "/posts/编程学习/语言/MySQL/19-MySQL中的数据类型.html",
-		"title": "19-MySQL中的数据类型",
-		"date": "2026-12-18",
+		"url": "/posts/编程学习/语言/MySQL/06-MySQL中的数据类型.html",
+		"title": "06-MySQL中的数据类型",
+		"date": "2026-12-19",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "编程学习/语言/MySQL",
-		"filename": "19-MySQL中的数据类型",
-		"words": 379
+		"filename": "06-MySQL中的数据类型",
+		"words": 377
 	},
 	{
 		"url": "/posts/编程学习/语言/python/01-常用基本语法及知识.html",
@@ -657,436 +726,6 @@
 		"words": 217
 	},
 	{
-		"url": "/posts/编程学习/语言/python/10-卡点本/2026-11-29 第一阶段考试·通讯录接口卡点本.html",
-		"title": "2026-11-29 第一阶段考试·通讯录接口卡点本",
-		"date": "2026-11-29",
-		"tags": [
-			"卡点"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/10-卡点本",
-		"filename": "2026-11-29 第一阶段考试·通讯录接口卡点本",
-		"words": 8364
-	},
-	{
-		"url": "/posts/编程学习/语言/python/10-卡点本/对0.0.0.0的认识不足.html",
-		"title": "对0.0.0.0的认识不足",
-		"date": "2026-11-23",
-		"tags": [
-			"卡点"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/10-卡点本",
-		"filename": "对0.0.0.0的认识不足",
-		"words": 432
-	},
-	{
-		"url": "/posts/编程学习/语言/python/10-卡点本/直接将对象append进列表的值中了.html",
-		"title": "直接将对象append进列表的值中了",
-		"date": "2026-11-23",
-		"tags": [
-			"卡点"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/10-卡点本",
-		"filename": "直接将对象append进列表的值中了",
-		"words": 116
-	},
-	{
-		"url": "/posts/编程学习/语言/python/20-代码片段/00-场景名.html",
-		"title": "00-场景名",
-		"date": "2026-11-22",
-		"tags": [
-			"代码片段"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/20-代码片段",
-		"filename": "00-场景名",
-		"words": 0
-	},
-	{
-		"url": "/posts/编程学习/语言/python/20-代码片段/01-收集数据和寻找对应值.html",
-		"title": "01-收集数据和寻找对应值",
-		"date": "2026-11-19",
-		"tags": [
-			"代码片段"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/20-代码片段",
-		"filename": "01-收集数据和寻找对应值",
-		"words": 40
-	},
-	{
-		"url": "/posts/编程学习/语言/python/20-代码片段/02-对文件的操作.html",
-		"title": "02-对文件的操作",
-		"date": "2026-11-22",
-		"tags": [
-			"代码片段"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/20-代码片段",
-		"filename": "02-对文件的操作",
-		"words": 0
-	},
-	{
-		"url": "/posts/编程学习/语言/python/20-代码片段/app.mount()静态文件挂载.html",
-		"title": "app.mount()静态文件挂载",
-		"date": "2026-11-23",
-		"tags": [
-			"代码片段"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/20-代码片段",
-		"filename": "app.mount()静态文件挂载",
-		"words": 206
-	},
-	{
-		"url": "/posts/编程学习/语言/python/20-代码片段/FileResponse()返回磁盘文件.html",
-		"title": "FileResponse()返回磁盘文件",
-		"date": "2026-11-23",
-		"tags": [
-			"代码片段"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/20-代码片段",
-		"filename": "FileResponse()返回磁盘文件",
-		"words": 180
-	},
-	{
-		"url": "/posts/编程学习/语言/python/20-代码片段/切片.html",
-		"title": "切片",
-		"date": "2026-11-17",
-		"tags": [
-			"常用语法"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/20-代码片段",
-		"filename": "切片",
-		"words": 123
-	},
-	{
-		"url": "/posts/编程学习/语言/python/20-代码片段/列表推导式.html",
-		"title": "列表推导式",
-		"date": "2026-11-17",
-		"tags": [
-			"常用语法"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/20-代码片段",
-		"filename": "列表推导式",
-		"words": 52
-	},
-	{
-		"url": "/posts/编程学习/语言/python/20-代码片段/组包与解包.html",
-		"title": "组包与解包",
-		"date": "2026-11-17",
-		"tags": [
-			"常用语法"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/20-代码片段",
-		"filename": "组包与解包",
-		"words": 101
-	},
-	{
-		"url": "/posts/编程学习/语言/python/30-笔记/知识导图/07-网络协议与FastAPI.html",
-		"title": "07-网络协议与FastAPI",
-		"date": "2026-11-21",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/30-笔记/知识导图",
-		"filename": "07-网络协议与FastAPI",
-		"words": 1398
-	},
-	{
-		"url": "/posts/编程学习/语言/python/30-笔记/知识导图/08-使用nginx进行前后端交互.html",
-		"title": "08-使用nginx进行前后端交互",
-		"date": "2026-12-01",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/30-笔记/知识导图",
-		"filename": "08-使用nginx进行前后端交互",
-		"words": 1316
-	},
-	{
-		"url": "/posts/编程学习/语言/python/30-笔记/知识导图/09-工程化和RESTful规范及日志和mysql.html",
-		"title": "09-工程化和RESTful规范及日志和mysql",
-		"date": "2026-11-24",
-		"tags": [
-			"大纲笔记"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/30-笔记/知识导图",
-		"filename": "09-工程化和RESTful规范及日志和mysql",
-		"words": 1129
-	},
-	{
-		"url": "/posts/编程学习/语言/python/30-笔记/知识导图/MySQL数据库的操作.html",
-		"title": "MySQL数据库的操作",
-		"date": "2026-12-18",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/30-笔记/知识导图",
-		"filename": "MySQL数据库的操作",
-		"words": 533
-	},
-	{
-		"url": "/posts/编程学习/语言/python/40-日志/代码片段和概念卡.html",
-		"title": "代码片段和概念卡",
-		"date": "2026-11-19",
-		"tags": [
-			"日志"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/40-日志",
-		"filename": "代码片段和概念卡",
-		"words": 35
-	},
-	{
-		"url": "/posts/编程学习/语言/python/40-日志/卡点本.html",
-		"title": "卡点本",
-		"date": "2026-11-19",
-		"tags": [
-			"日志"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/40-日志",
-		"filename": "卡点本",
-		"words": 5
-	},
-	{
-		"url": "/posts/编程学习/语言/python/40-日志/复习记录.html",
-		"title": "复习记录",
-		"date": "2026-11-19",
-		"tags": [
-			"日志"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/40-日志",
-		"filename": "复习记录",
-		"words": 165
-	},
-	{
-		"url": "/posts/编程学习/语言/python/40-日志/对于长代码思路的总结.html",
-		"title": "对于长代码思路的总结",
-		"date": "2026-11-22",
-		"tags": [
-			"心得"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/40-日志",
-		"filename": "对于长代码思路的总结",
-		"words": 42
-	},
-	{
-		"url": "/posts/编程学习/语言/python/40-日志/每日学习安排.html",
-		"title": "每日学习安排",
-		"date": "2026-11-19",
-		"tags": [
-			"日志"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/40-日志",
-		"filename": "每日学习安排",
-		"words": 33
-	},
-	{
-		"url": "/posts/编程学习/语言/python/50-归档/hm相关文档.html",
-		"title": "hm相关文档",
-		"date": "2026-11-12",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/50-归档",
-		"filename": "hm相关文档",
-		"words": 110
-	},
-	{
-		"url": "/posts/编程学习/语言/python/70-练习题/05-面向对象.html",
-		"title": "05-面向对象",
-		"date": "2026-11-19",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/70-练习题",
-		"filename": "05-面向对象",
-		"words": 1242
-	},
-	{
-		"url": "/posts/编程学习/语言/python/70-练习题/AI作业补充题/08-AI应用实战.html",
-		"title": "08-AI应用实战",
-		"date": "2026-11-23",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/70-练习题/AI作业补充题",
-		"filename": "08-AI应用实战",
-		"words": 1185
-	},
-	{
-		"url": "/posts/编程学习/语言/python/70-练习题/AI作业补充题/12-AI应用实战.html",
-		"title": "12-AI应用实战",
-		"date": "2026-11-28",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/70-练习题/AI作业补充题",
-		"filename": "12-AI应用实战",
-		"words": 1522
-	},
-	{
-		"url": "/posts/编程学习/语言/python/70-练习题/作业题/01-数据存储与运算.html",
-		"title": "01-数据存储与运算",
-		"date": "2026-12-18",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/70-练习题/作业题",
-		"filename": "01-数据存储与运算",
-		"words": 3491
-	},
-	{
-		"url": "/posts/编程学习/语言/python/70-练习题/作业题/02-流程控制语句.html",
-		"title": "02-流程控制语句",
-		"date": "2026-12-18",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/70-练习题/作业题",
-		"filename": "02-流程控制语句",
-		"words": 4139
-	},
-	{
-		"url": "/posts/编程学习/语言/python/70-练习题/作业题/03-数据容器.html",
-		"title": "03-数据容器",
-		"date": "2026-11-25",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/70-练习题/作业题",
-		"filename": "03-数据容器",
-		"words": 1840
-	},
-	{
-		"url": "/posts/编程学习/语言/python/70-练习题/作业题/04-数据容器.html",
-		"title": "04-数据容器",
-		"date": "2026-12-18",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/70-练习题/作业题",
-		"filename": "04-数据容器",
-		"words": 1053
-	},
-	{
-		"url": "/posts/编程学习/语言/python/70-练习题/作业题/05-函数.html",
-		"title": "05-函数",
-		"date": "2026-11-25",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/70-练习题/作业题",
-		"filename": "05-函数",
-		"words": 2448
-	},
-	{
-		"url": "/posts/编程学习/语言/python/70-练习题/作业题/06-面向对象.html",
-		"title": "06-面向对象",
-		"date": "2026-12-01",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/70-练习题/作业题",
-		"filename": "06-面向对象",
-		"words": 1338
-	},
-	{
-		"url": "/posts/编程学习/语言/python/70-练习题/作业题/07-面向对象.html",
-		"title": "07-面向对象",
-		"date": "2026-12-18",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/70-练习题/作业题",
-		"filename": "07-面向对象",
-		"words": 363
-	},
-	{
-		"url": "/posts/编程学习/语言/python/70-练习题/作业题/08-AI应用实战.html",
-		"title": "08-AI应用实战",
-		"date": "2026-12-01",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/70-练习题/作业题",
-		"filename": "08-AI应用实战",
-		"words": 300
-	},
-	{
-		"url": "/posts/编程学习/语言/python/70-练习题/作业题/09-AI智能伴侣功能实现.html",
-		"title": "09-AI智能伴侣功能实现",
-		"date": "2026-11-25",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/70-练习题/作业题",
-		"filename": "09-AI智能伴侣功能实现",
-		"words": 3165
-	},
-	{
-		"url": "/posts/编程学习/语言/python/70-练习题/作业题/10-AI应用实战.html",
-		"title": "10-AI应用实战",
-		"date": "2026-11-24",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/70-练习题/作业题",
-		"filename": "10-AI应用实战",
-		"words": 2695
-	},
-	{
-		"url": "/posts/编程学习/语言/python/70-练习题/作业题/11-AI应用实战.html",
-		"title": "11-AI应用实战",
-		"date": "2026-12-01",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/70-练习题/作业题",
-		"filename": "11-AI应用实战",
-		"words": 2447
-	},
-	{
-		"url": "/posts/编程学习/语言/python/70-练习题/作业题/12-AI应用实战.html",
-		"title": "12-AI应用实战",
-		"date": "2026-11-28",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/python/70-练习题/作业题",
-		"filename": "12-AI应用实战",
-		"words": 1617
-	},
-	{
 		"url": "/posts/编程学习/语言/python/case匹配多个值.html",
 		"title": "case匹配多个值",
 		"date": "2026-11-24",
@@ -1098,6 +737,149 @@
 		"dir": "编程学习/语言/python",
 		"filename": "case匹配多个值",
 		"words": 63
+	},
+	{
+		"url": "/posts/编程学习/语言/python/代码片段/00-场景名.html",
+		"title": "00-场景名",
+		"date": "2026-11-22",
+		"tags": [
+			"代码片段"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/代码片段",
+		"filename": "00-场景名",
+		"words": 0
+	},
+	{
+		"url": "/posts/编程学习/语言/python/代码片段/01-收集数据和寻找对应值.html",
+		"title": "01-收集数据和寻找对应值",
+		"date": "2026-11-19",
+		"tags": [
+			"代码片段"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/代码片段",
+		"filename": "01-收集数据和寻找对应值",
+		"words": 40
+	},
+	{
+		"url": "/posts/编程学习/语言/python/代码片段/02-对文件的操作.html",
+		"title": "02-对文件的操作",
+		"date": "2026-11-22",
+		"tags": [
+			"代码片段"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/代码片段",
+		"filename": "02-对文件的操作",
+		"words": 0
+	},
+	{
+		"url": "/posts/编程学习/语言/python/代码片段/app.mount()静态文件挂载.html",
+		"title": "app.mount()静态文件挂载",
+		"date": "2026-11-23",
+		"tags": [
+			"代码片段"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/代码片段",
+		"filename": "app.mount()静态文件挂载",
+		"words": 206
+	},
+	{
+		"url": "/posts/编程学习/语言/python/代码片段/FileResponse()返回磁盘文件.html",
+		"title": "FileResponse()返回磁盘文件",
+		"date": "2026-11-23",
+		"tags": [
+			"代码片段"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/代码片段",
+		"filename": "FileResponse()返回磁盘文件",
+		"words": 180
+	},
+	{
+		"url": "/posts/编程学习/语言/python/代码片段/切片.html",
+		"title": "切片",
+		"date": "2026-11-17",
+		"tags": [
+			"常用语法"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/代码片段",
+		"filename": "切片",
+		"words": 123
+	},
+	{
+		"url": "/posts/编程学习/语言/python/代码片段/列表推导式.html",
+		"title": "列表推导式",
+		"date": "2026-11-17",
+		"tags": [
+			"常用语法"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/代码片段",
+		"filename": "列表推导式",
+		"words": 52
+	},
+	{
+		"url": "/posts/编程学习/语言/python/代码片段/组包与解包.html",
+		"title": "组包与解包",
+		"date": "2026-11-17",
+		"tags": [
+			"常用语法"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/代码片段",
+		"filename": "组包与解包",
+		"words": 101
+	},
+	{
+		"url": "/posts/编程学习/语言/python/卡点本/2026-11-29 第一阶段考试·通讯录接口卡点本.html",
+		"title": "2026-11-29 第一阶段考试·通讯录接口卡点本",
+		"date": "2026-11-29",
+		"tags": [
+			"卡点"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/卡点本",
+		"filename": "2026-11-29 第一阶段考试·通讯录接口卡点本",
+		"words": 8364
+	},
+	{
+		"url": "/posts/编程学习/语言/python/卡点本/对0.0.0.0的认识不足.html",
+		"title": "对0.0.0.0的认识不足",
+		"date": "2026-11-23",
+		"tags": [
+			"卡点"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/卡点本",
+		"filename": "对0.0.0.0的认识不足",
+		"words": 432
+	},
+	{
+		"url": "/posts/编程学习/语言/python/卡点本/直接将对象append进列表的值中了.html",
+		"title": "直接将对象append进列表的值中了",
+		"date": "2026-11-23",
+		"tags": [
+			"卡点"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/卡点本",
+		"filename": "直接将对象append进列表的值中了",
+		"words": 116
 	},
 	{
 		"url": "/posts/编程学习/语言/python/对浮点数的操作方式.html",
@@ -1163,6 +945,182 @@
 		"dir": "编程学习/语言/python",
 		"filename": "常用的关键字",
 		"words": 599
+	},
+	{
+		"url": "/posts/编程学习/语言/python/生成器yield.html",
+		"title": "生成器yield",
+		"date": "2026-12-19",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python",
+		"filename": "生成器yield",
+		"words": 220
+	},
+	{
+		"url": "/posts/编程学习/语言/python/练习题/05-面向对象.html",
+		"title": "05-面向对象",
+		"date": "2026-11-19",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/练习题",
+		"filename": "05-面向对象",
+		"words": 1242
+	},
+	{
+		"url": "/posts/编程学习/语言/python/练习题/AI作业补充题/08-AI应用实战.html",
+		"title": "08-AI应用实战",
+		"date": "2026-11-23",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/练习题/AI作业补充题",
+		"filename": "08-AI应用实战",
+		"words": 1185
+	},
+	{
+		"url": "/posts/编程学习/语言/python/练习题/AI作业补充题/12-AI应用实战.html",
+		"title": "12-AI应用实战",
+		"date": "2026-11-28",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/练习题/AI作业补充题",
+		"filename": "12-AI应用实战",
+		"words": 1522
+	},
+	{
+		"url": "/posts/编程学习/语言/python/练习题/作业题/01-数据存储与运算.html",
+		"title": "01-数据存储与运算",
+		"date": "2026-12-18",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/练习题/作业题",
+		"filename": "01-数据存储与运算",
+		"words": 3491
+	},
+	{
+		"url": "/posts/编程学习/语言/python/练习题/作业题/02-流程控制语句.html",
+		"title": "02-流程控制语句",
+		"date": "2026-12-18",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/练习题/作业题",
+		"filename": "02-流程控制语句",
+		"words": 4139
+	},
+	{
+		"url": "/posts/编程学习/语言/python/练习题/作业题/03-数据容器.html",
+		"title": "03-数据容器",
+		"date": "2026-11-25",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/练习题/作业题",
+		"filename": "03-数据容器",
+		"words": 1840
+	},
+	{
+		"url": "/posts/编程学习/语言/python/练习题/作业题/04-数据容器.html",
+		"title": "04-数据容器",
+		"date": "2026-12-18",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/练习题/作业题",
+		"filename": "04-数据容器",
+		"words": 1053
+	},
+	{
+		"url": "/posts/编程学习/语言/python/练习题/作业题/05-函数.html",
+		"title": "05-函数",
+		"date": "2026-11-25",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/练习题/作业题",
+		"filename": "05-函数",
+		"words": 2448
+	},
+	{
+		"url": "/posts/编程学习/语言/python/练习题/作业题/06-面向对象.html",
+		"title": "06-面向对象",
+		"date": "2026-12-01",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/练习题/作业题",
+		"filename": "06-面向对象",
+		"words": 1338
+	},
+	{
+		"url": "/posts/编程学习/语言/python/练习题/作业题/07-面向对象.html",
+		"title": "07-面向对象",
+		"date": "2026-12-18",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/练习题/作业题",
+		"filename": "07-面向对象",
+		"words": 363
+	},
+	{
+		"url": "/posts/编程学习/语言/python/练习题/作业题/08-AI应用实战.html",
+		"title": "08-AI应用实战",
+		"date": "2026-12-01",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/练习题/作业题",
+		"filename": "08-AI应用实战",
+		"words": 300
+	},
+	{
+		"url": "/posts/编程学习/语言/python/练习题/作业题/09-AI智能伴侣功能实现.html",
+		"title": "09-AI智能伴侣功能实现",
+		"date": "2026-11-25",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/练习题/作业题",
+		"filename": "09-AI智能伴侣功能实现",
+		"words": 3165
+	},
+	{
+		"url": "/posts/编程学习/语言/python/练习题/作业题/10-AI应用实战.html",
+		"title": "10-AI应用实战",
+		"date": "2026-11-24",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/练习题/作业题",
+		"filename": "10-AI应用实战",
+		"words": 2695
+	},
+	{
+		"url": "/posts/编程学习/语言/python/练习题/作业题/11-AI应用实战.html",
+		"title": "11-AI应用实战",
+		"date": "2026-12-01",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/练习题/作业题",
+		"filename": "11-AI应用实战",
+		"words": 2447
+	},
+	{
+		"url": "/posts/编程学习/语言/python/练习题/作业题/12-AI应用实战.html",
+		"title": "12-AI应用实战",
+		"date": "2026-11-28",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/python/练习题/作业题",
+		"filename": "12-AI应用实战",
+		"words": 1617
 	},
 	{
 		"url": "/posts/英语/48个音标.html",
