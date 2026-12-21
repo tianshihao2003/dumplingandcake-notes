@@ -545,7 +545,7 @@
 		"hidden": false,
 		"dir": "编程学习",
 		"filename": "每日学习安排",
-		"words": 60
+		"words": 220
 	},
 	{
 		"url": "/posts/编程学习/编码的总结心得.html",
@@ -559,6 +559,61 @@
 		"dir": "编程学习",
 		"filename": "编码的总结心得",
 		"words": 44
+	},
+	{
+		"url": "/posts/编程学习/语言/Java/01-JAVA入门.html",
+		"title": "01-JAVA入门",
+		"date": "2026-12-21",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java",
+		"filename": "01-JAVA入门",
+		"words": 0
+	},
+	{
+		"url": "/posts/编程学习/语言/Java/02-基础语法.html",
+		"title": "02-基础语法",
+		"date": "2026-12-21",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java",
+		"filename": "02-基础语法",
+		"words": 0
+	},
+	{
+		"url": "/posts/编程学习/语言/Java/03-流程控制.html",
+		"title": "03-流程控制",
+		"date": "2026-12-21",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java",
+		"filename": "03-流程控制",
+		"words": 0
+	},
+	{
+		"url": "/posts/编程学习/语言/Java/04-方法.html",
+		"title": "04-方法",
+		"date": "2026-12-21",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java",
+		"filename": "04-方法",
+		"words": 0
+	},
+	{
+		"url": "/posts/编程学习/语言/Java/05-键盘录入.html",
+		"title": "05-键盘录入",
+		"date": "2026-12-21",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java",
+		"filename": "05-键盘录入",
+		"words": 0
 	},
 	{
 		"url": "/posts/编程学习/语言/MySQL/01-MySQL基础知识.html",
