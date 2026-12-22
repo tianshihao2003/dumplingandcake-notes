@@ -1,5 +1,18 @@
 [
 	{
+		"url": "/posts/复习记录.html",
+		"title": "复习记录",
+		"date": "2026-11-19",
+		"tags": [
+			"日志"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "",
+		"filename": "复习记录",
+		"words": 174
+	},
+	{
 		"url": "/posts/如何整理笔记.html",
 		"title": "如何整理笔记",
 		"date": "2026-11-25",
@@ -101,6 +114,19 @@
 		"dir": "",
 		"filename": "已掌握的内容",
 		"words": 33
+	},
+	{
+		"url": "/posts/每日学习安排.html",
+		"title": "每日学习安排",
+		"date": "2026-11-19",
+		"tags": [
+			"日志"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "",
+		"filename": "每日学习安排",
+		"words": 255
 	},
 	{
 		"url": "/posts/编程学习/Boss直聘技术总结.html",
@@ -360,19 +386,6 @@
 		"words": 1316
 	},
 	{
-		"url": "/posts/编程学习/复习记录.html",
-		"title": "复习记录",
-		"date": "2026-11-19",
-		"tags": [
-			"日志"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习",
-		"filename": "复习记录",
-		"words": 174
-	},
-	{
 		"url": "/posts/编程学习/开发工具/Git/Git的命令学习记录.html",
 		"title": "Git的命令学习记录",
 		"date": "2026-08-15",
@@ -535,19 +548,6 @@
 		"words": 1987
 	},
 	{
-		"url": "/posts/编程学习/每日学习安排.html",
-		"title": "每日学习安排",
-		"date": "2026-11-19",
-		"tags": [
-			"日志"
-		],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习",
-		"filename": "每日学习安排",
-		"words": 220
-	},
-	{
 		"url": "/posts/编程学习/编码的总结心得.html",
 		"title": "编码的总结心得",
 		"date": "2026-11-22",
@@ -591,7 +591,7 @@
 		"hidden": false,
 		"dir": "编程学习/语言/Java",
 		"filename": "03-流程控制",
-		"words": 0
+		"words": 228
 	},
 	{
 		"url": "/posts/编程学习/语言/Java/04-方法.html",
@@ -602,7 +602,7 @@
 		"hidden": false,
 		"dir": "编程学习/语言/Java",
 		"filename": "04-方法",
-		"words": 0
+		"words": 45
 	},
 	{
 		"url": "/posts/编程学习/语言/Java/05-键盘录入.html",
@@ -613,7 +613,66 @@
 		"hidden": false,
 		"dir": "编程学习/语言/Java",
 		"filename": "05-键盘录入",
-		"words": 0
+		"words": 241
+	},
+	{
+		"url": "/posts/编程学习/语言/Java/06-面向对象-封装、继承、静态.html",
+		"title": "06-面向对象-封装、继承、静态",
+		"date": "2026-12-22",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java",
+		"filename": "06-面向对象-封装、继承、静态",
+		"words": 65
+	},
+	{
+		"url": "/posts/编程学习/语言/Java/IDEA快捷键.html",
+		"title": "IDEA快捷键",
+		"date": "2026-12-22",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java",
+		"filename": "IDEA快捷键",
+		"words": 64
+	},
+	{
+		"url": "/posts/编程学习/语言/Java/练习题/Day01作业.html",
+		"title": "Day01作业",
+		"date": "2026-12-21",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java/练习题",
+		"filename": "Day01作业",
+		"words": 9534
+	},
+	{
+		"url": "/posts/编程学习/语言/Java/练习题/做题本/Day01作业-错题.html",
+		"title": "Day01作业-错题",
+		"date": "2026-12-21",
+		"tags": [
+			"错题",
+			"做题本",
+			"Java"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java/练习题/做题本",
+		"filename": "Day01作业-错题",
+		"words": 4055
+	},
+	{
+		"url": "/posts/编程学习/语言/Java/练习题/答案/Day01作业-参考答案.html",
+		"title": "Day01作业-参考答案",
+		"date": "2026-12-21",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java/练习题/答案",
+		"filename": "Day01作业-参考答案",
+		"words": 2344
 	},
 	{
 		"url": "/posts/编程学习/语言/MySQL/01-MySQL基础知识.html",
@@ -1193,13 +1252,13 @@
 	{
 		"url": "/posts/英语/manggo生词本.html",
 		"title": "manggo生词本",
-		"date": "2026-12-19",
+		"date": "2026-12-22",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "英语",
 		"filename": "manggo生词本",
-		"words": 1176
+		"words": 1240
 	},
 	{
 		"url": "/posts/英语/英语学习方法.html",
