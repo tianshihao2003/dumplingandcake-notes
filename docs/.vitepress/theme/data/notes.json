@@ -10,7 +10,7 @@
 		"hidden": false,
 		"dir": "",
 		"filename": "复习记录",
-		"words": 174
+		"words": 218
 	},
 	{
 		"url": "/posts/如何整理笔记.html",
@@ -563,7 +563,7 @@
 	{
 		"url": "/posts/编程学习/语言/Java/01-JAVA入门.html",
 		"title": "01-JAVA入门",
-		"date": "2026-12-21",
+		"date": "2026-12-24",
 		"tags": [],
 		"description": "",
 		"hidden": false,
@@ -574,7 +574,7 @@
 	{
 		"url": "/posts/编程学习/语言/Java/02-基础语法.html",
 		"title": "02-基础语法",
-		"date": "2026-12-21",
+		"date": "2026-12-24",
 		"tags": [],
 		"description": "",
 		"hidden": false,
@@ -627,6 +627,17 @@
 		"words": 65
 	},
 	{
+		"url": "/posts/编程学习/语言/Java/07-多态、抽象类、接口、权限修饰符.html",
+		"title": "07-多态、抽象类、接口、权限修饰符",
+		"date": "2026-12-24",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java",
+		"filename": "07-多态、抽象类、接口、权限修饰符",
+		"words": 0
+	},
+	{
 		"url": "/posts/编程学习/语言/Java/IDEA快捷键.html",
 		"title": "IDEA快捷键",
 		"date": "2026-12-22",
@@ -635,7 +646,7 @@
 		"hidden": false,
 		"dir": "编程学习/语言/Java",
 		"filename": "IDEA快捷键",
-		"words": 64
+		"words": 104
 	},
 	{
 		"url": "/posts/编程学习/语言/Java/练习题/Day01作业.html",
@@ -647,6 +658,17 @@
 		"dir": "编程学习/语言/Java/练习题",
 		"filename": "Day01作业",
 		"words": 9534
+	},
+	{
+		"url": "/posts/编程学习/语言/Java/练习题/Day02作业.html",
+		"title": "Day02作业",
+		"date": "2026-12-22",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java/练习题",
+		"filename": "Day02作业",
+		"words": 8934
 	},
 	{
 		"url": "/posts/编程学习/语言/Java/练习题/做题本/Day01作业-错题.html",
@@ -664,6 +686,21 @@
 		"words": 4055
 	},
 	{
+		"url": "/posts/编程学习/语言/Java/练习题/做题本/Day02作业-错题.html",
+		"title": "Day02作业-错题",
+		"date": "2026-12-22",
+		"tags": [
+			"错题",
+			"做题本",
+			"Java"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java/练习题/做题本",
+		"filename": "Day02作业-错题",
+		"words": 746
+	},
+	{
 		"url": "/posts/编程学习/语言/Java/练习题/答案/Day01作业-参考答案.html",
 		"title": "Day01作业-参考答案",
 		"date": "2026-12-21",
@@ -673,6 +710,17 @@
 		"dir": "编程学习/语言/Java/练习题/答案",
 		"filename": "Day01作业-参考答案",
 		"words": 2344
+	},
+	{
+		"url": "/posts/编程学习/语言/Java/练习题/答案/Day02作业-参考答案.html",
+		"title": "Day02作业-参考答案",
+		"date": "2026-12-22",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java/练习题/答案",
+		"filename": "Day02作业-参考答案",
+		"words": 2948
 	},
 	{
 		"url": "/posts/编程学习/语言/MySQL/01-MySQL基础知识.html",
@@ -1252,13 +1300,13 @@
 	{
 		"url": "/posts/英语/manggo生词本.html",
 		"title": "manggo生词本",
-		"date": "2026-12-22",
+		"date": "2026-12-24",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "英语",
 		"filename": "manggo生词本",
-		"words": 1240
+		"words": 1305
 	},
 	{
 		"url": "/posts/英语/英语学习方法.html",

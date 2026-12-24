@@ -1,6 +1,6 @@
 ---
 title: "manggo生词本"
-date: 2026-12-22
+date: 2026-12-24
 cover: false
 ---
 
@@ -39,4 +39,6 @@ cover: false
 | history      | /ˈhɪstri/                  | 历史   |     | 2026-12-18 |
 | chunk        | /tʃʌŋk/                    | 块    |     | 2026-12-19 |
 | private | /ˈpraɪvət/ | 私人的 |  | 2026-12-22 |
+| Animal | /ˈænɪm(ə)l/ | 动物 |  | 2026-12-22 |
+| Fruit | /fruːt/ | 水果 |  | 2026-12-24 |
 

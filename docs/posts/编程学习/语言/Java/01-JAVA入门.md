@@ -2,7 +2,7 @@
 mindmap: true
 icon: lucide:mindmap-tree
 cover: false
-date: 2026-12-21
+date: 2026-12-24
 title: "01-JAVA入门"
 ---
 
@@ -13,7 +13,7 @@ mindmap-title: "01-JAVA入门"
 ## 介绍
 - 优势
 	- 应用广泛
-	- 性能文档
+	- 性能稳定
 	- 生态完善
 
 ## 项目结构
