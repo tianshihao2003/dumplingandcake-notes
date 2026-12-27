@@ -1,6 +1,6 @@
 ---
 title: "manggo生词本"
-date: 2026-12-24
+date: 2026-12-27
 cover: false
 ---
 
@@ -41,4 +41,8 @@ cover: false
 | private | /ˈpraɪvət/ | 私人的 |  | 2026-12-22 |
 | Animal | /ˈænɪm(ə)l/ | 动物 |  | 2026-12-22 |
 | Fruit | /fruːt/ | 水果 |  | 2026-12-24 |
+| text | /tekst/ | 文本 |  | 2026-12-25 |
+| setter | /ˈsetər/ | 设置器 |  | 2026-12-26 |
+| Plugin | /ˈplʌɡɪn/ | 插件 |  | 2026-12-26 |
+| Exception | /ɪkˈsepʃn; ɪkˈsepʃən/ | 异常 |  | 2026-12-27 |
 
