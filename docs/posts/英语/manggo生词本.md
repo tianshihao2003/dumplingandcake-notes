@@ -1,6 +1,6 @@
 ---
 title: "manggo生词本"
-date: 2026-12-27
+date: 2026-12-28
 cover: false
 ---
 
@@ -45,4 +45,8 @@ cover: false
 | setter | /ˈsetər/ | 设置器 |  | 2026-12-26 |
 | Plugin | /ˈplʌɡɪn/ | 插件 |  | 2026-12-26 |
 | Exception | /ɪkˈsepʃn; ɪkˈsepʃən/ | 异常 |  | 2026-12-27 |
+| Compiler | /kəmˈpaɪlər/ | 编译器 |  | 2026-12-27 |
+| protected | /prəˈtektɪd/ | 受保护的 |  | 2026-12-27 |
+| collect | /kəˈlekt; ˈkɑːlekt/ | 收集 |  | 2026-12-28 |
+| parent | /ˈperənt/ | 父母 |  | 2026-12-28 |
 

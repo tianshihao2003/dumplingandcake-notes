@@ -1,0 +1,197 @@
+---
+tags: [错题, 做题本, Java]
+type: 做题本
+主题: Java
+来源: Day05作业
+date: 2026-12-27
+更新: 2026-12-27
+cover: false
+title: "Day05作业-错题"
+---
+
+# Day05作业 · 错题本
+
+> 这里只放批改判定为错题的题；先看「原题」重做，做完再展开「答案与解析」核对。
+> 每道错题末尾有 1 道**验证题**（验证 1~6）：看完解析当场做，答案折叠在里面，先做再展开。
+> 编程题 4 道（Q15–Q18）还没写，没批改、不在本册。
+
+## 错题一览
+
+| 题号 | 知识点 | 错因分类 | 状态 |
+|---|---|---|---|
+| Q05 | 编译时异常 / 运行时异常分类 | 概念混淆 | 待重做 |
+| Q09 | Lombok `@Data` 注解 | 概念混淆 | 待重做 |
+| Q11 | 异常的两大类与编译阶段区别 | 概念混淆 | 待重做 |
+| Q12 | try-catch 与 throws 的区别 | 表达不清 | 待重做 |
+| Q13 | Maven 依赖下载流程 | 表达不清 | 待重做 |
+| Q14 | Lombok 常用注解 | 概念混淆（未作答） | 待重做 |
+
+## Q05 · 编译时异常 / 运行时异常分类
+
+- [x] 重做 1 ✅ 2026-12-27
+- **原题**：下列属于编译时异常（受检异常）的是（　）A. `NullPointerException` B. `ArrayIndexOutOfBoundsException` C. `ParseException` D. `ArithmeticException`
+- **我的答案**：AB
+- **批改结论**：未通过 0/1 ｜ 错因：概念混淆
+- **错在哪**：把 `NullPointerException`、`ArrayIndexOutOfBoundsException` 当成了编译时异常；A、B、D 三个都是 `RuntimeException` 的子类，属于运行时异常。
+- **最小修正**：判断受检看族谱——继承 `RuntimeException` 的是运行时异常；`ParseException`（以及 `IOException`、`SQLException`）是编译时异常。
+- **来源**：[[Day05作业]] · Q05
+- **知识点**：异常体系 · 编译时异常判断
+
+> [!success]- 答案与解析
+> **正确答案**：C
+> **解析**：A、B、D 都继承 `RuntimeException`，编译器不强制处理；C `ParseException` 继承 `Exception` 但不在 `RuntimeException` 分支，属受检异常，必须 try-catch 或 throws。详见 [[Day05作业-参考答案]] Q05。
+
+---
+
+> [!question] 验证 1（换场景）
+> 下面四个异常里，哪一个和另外三个「不是一家」——编译器会强制你处理它？
+>
+> - A. `FileNotFoundException`
+> - B. `ClassCastException`
+> - C. `ConcurrentModificationException`
+> - D. `IllegalStateException`
+
+> [!success]- 验证 1 答案与解析
+> **答案**：A
+> **解析**：`FileNotFoundException` 继承 `IOException`，是受检异常（编译时异常），必须 try-catch 或 throws；B、C、D 都继承 `RuntimeException`，编译器不强制处理。判断还是那一招：看它是不是 `RuntimeException` 的子类。
+
+## Q09 · Lombok @Data 注解
+
+- [ ] 重做 1
+- **原题**：Lombok 中 `@Data` 注解不会自动生成以下哪个方法 A. `getter/setter` B. `toString` C. 无参构造 D. `equals`、`hashCode`
+- **我的答案**：（不会，未作答）
+- **批改结论**：未作答 0/1 ｜ 错因：概念混淆
+- **错在哪**：Lombok 是预习内容、还没学到，空着可以理解；考点先记下。
+- **最小修正**：`@Data` = getter/setter + toString + equals/hashCode；构造方法用 `@NoArgsConstructor`（无参）/ `@AllArgsConstructor`（全参）单独加。
+- **来源**：[[Day05作业]] · Q09
+- **知识点**：Lombok 注解
+- **卡点本**：[[Lombok与常用注解]]
+
+> [!success]- 答案与解析
+> **正确答案**：C
+> **解析**：按讲义口径，构造注解与 `@Data` 分开加。补充：官方文档里 `@Data` 内含 `@RequiredArgsConstructor`，类里没有 final / `@NonNull` 字段时会顺带得到一个无参构造；本题按讲义口径选 C。详见 [[Day05作业-参考答案]] Q09。
+
+---
+
+> [!question] 验证 2（换场景）
+> 给只有 `private String name; private int age;` 两个字段的类贴了 `@Data`，下面哪个方法**不会**由它生成？
+>
+> - A. `getName()`
+> - B. `setAge(int age)`
+> - C. `toString()`
+> - D. `public User(String name, int age)`（全参构造）
+
+> [!success]- 验证 2 答案与解析
+> **答案**：D
+> **解析**：`@Data` 生成 getter/setter、`toString`、`equals`、`hashCode`；全参构造要另加 `@AllArgsConstructor`（无参构造交给 `@NoArgsConstructor`）。
+
+## Q11 · 异常的两大类与编译阶段区别
+
+- [x] 重做 1 ✅ 2026-12-27
+- **原题**：Java 异常分为哪两大类？二者编译阶段有什么区别
+- **我的答案**：
+```
+RuntimeException：运行时异常
+Exception：编译时异常
+```
+- **批改结论**：D 重学 2/8 ｜ 错因：概念混淆
+- **错在哪**：把 `Exception` 当成了编译时异常（`RuntimeException` 本身就是 `Exception` 的子类，不是并列的两类）；也没答「编译阶段的区别」。
+- **最小修正**：编译时异常 = `Exception` 除 `RuntimeException` 及其子类之外的子类；运行时异常 = `RuntimeException` 及其子类；前者编译器强制处理，后者不强制。
+- **来源**：[[Day05作业]] · Q11
+- **知识点**：异常体系 · 受检 / 非受检
+
+> [!success]- 答案与解析
+> **参考答案**：编译时异常（受检）和运行时异常（非受检）两类。`Exception` 中 `RuntimeException` 及其子类是运行时异常；除它以外的 `Exception` 子类是编译时异常。编译阶段区别：编译时异常不 try-catch / throws 就编译不过；运行时异常编译期不强制处理。
+> **解析**：见 [[Day05作业-参考答案]] Q11；原笔记 [[14-异常]]「Java中异常体系」。
+
+---
+
+> [!question] 验证 3（换场景）
+> 小明写 `new FileInputStream("a.txt");`，没 try-catch、也没写 throws，编译报错；写 `int x = 1 / 0;` 却编译通过。
+>
+> 这两处各属于哪类异常？为什么一个编译不过、一个能过？
+
+> [!success]- 验证 3 答案与解析
+> **答案**：前者 `FileNotFoundException` 是编译时异常（受检），编译器强制处理，不处理就编译报错；后者 `ArithmeticException` 是运行时异常（非受检），编译器不强制处理，运行到才抛。
+> **解析**：分法还是那条：`RuntimeException` 及其子类 = 运行时异常；其余 `Exception` 子类 = 编译时异常。编译器只管前者。
+
+## Q12 · try-catch 与 throws 的区别
+
+- [ ] 重做 1
+- **原题**：`try-catch` 和 `throws` 两种异常处理方式有什么不同
+- **我的答案**：
+```
+throws处理异常知识抛给调用者，不会真正处理。try-catch会真正处理异常。
+```
+- **批改结论**：C 待补 4/8 ｜ 错因：表达不清
+- **错在哪**：核心对，但只写了一句：没写 throws 声明在方法签名后、try-catch 就地捕获后程序继续、受检异常必须二选一。
+- **最小修正**：补三句：try-catch 就地捕获、catch 里处理完程序继续；throws 写在方法签名后只做声明，把异常交给调用者，自己不处理；受检异常二者必须选一个。
+- **来源**：[[Day05作业]] · Q12
+- **知识点**：异常处理 · try-catch / throws
+
+> [!success]- 答案与解析
+> **参考答案**：见 [[Day05作业-参考答案]] Q12——try-catch 就地处理、程序继续；throws 只声明、把异常交给调用者，调用者还要处理。
+
+---
+
+> [!question] 验证 4（换场景）
+> 方法 A 里调用了 `readFile()`，而 `readFile()` 的声明是 `void readFile() throws IOException`。
+>
+> 1. A 里必须怎么写才编译得过？
+> 2. 如果 A 不想处理这个异常，应该怎么写？
+> 3. 这和用 try-catch 就地处理有什么不同？
+
+> [!success]- 验证 4 答案与解析
+> **答案**：A 要么 `try-catch` 掉，要么在自己的方法签名上也写 `throws IOException`。不想处理就写 `throws IOException`——只是声明、把异常交给调用者；try-catch 是就地捕获并处理，处理完程序继续往下走。
+> **解析**：受检异常必须二选一；`throws` 自己不处理，调用者最终还得处理。
+
+## Q13 · Maven 依赖下载流程
+
+- [ ] 重做 1
+- **原题**：Maven 自动下载 jar 包（依赖）的流程是什么
+- **我的答案**：本地仓库->私有仓库->官方仓库
+- **批改结论**：C 待补 4/8 ｜ 错因：表达不清
+- **错在哪**：只给了箭头链路，没写每步在做什么（本地有就直接用、没有才去远程、下完存回本地、以后读本地）。
+- **最小修正**：按「先查本地仓库（`~/.m2/repository`）→ 没有再查私服 / 镜像（如阿里云）→ 私服也没有由它去中央仓库拉 → 下到就存回本地仓库」补全。
+- **来源**：[[Day05作业]] · Q13
+- **知识点**：Maven 仓库 · 依赖下载
+
+> [!success]- 答案与解析
+> **参考答案**：见 [[Day05作业-参考答案]] Q13；原笔记 [[15-Maven]]「仓库的分类」「仓库查找顺序」。
+
+---
+
+> [!question] 验证 5（换场景）
+> 新项目在 `pom.xml` 里第一次加了 `hutool-all` 依赖并点运行。
+>
+> 1. Maven 依次去哪几个地方找这个 jar？
+> 2. 远程下到之后它存到哪？
+> 3. 第二次运行还会联网找它吗？
+
+> [!success]- 验证 5 答案与解析
+> **答案**：先查本地仓库（`~/.m2/repository`）→ 没有再查私服/镜像（如阿里云）→ 私服也没有就由它去中央仓库拉；下到后存进本地仓库；第二次直接读本地，不再联网（SNAPSHOT 快照版除外）。
+> **解析**：关键是每一步「先本地、后远程、下回本地」的因果，不是只背三个名字。
+
+## Q14 · Lombok 常用注解
+
+- [ ] 重做 1
+- **原题**：简述 Lombok 中 `@Data`、`@NoArgsConstructor`、`@AllArgsConstructor` 三个注解的作用
+- **我的答案**：Lombok是什么？不会
+- **批改结论**：D 重学 0/8 ｜ 错因：概念混淆（未作答）
+- **错在哪**：未作答；这题是预习内容，还没讲到。
+- **最小修正**：`@Data` = getter/setter + toString + equals + hashCode；`@NoArgsConstructor` = 无参构造；`@AllArgsConstructor` = 全参构造。
+- **来源**：[[Day05作业]] · Q14
+- **知识点**：Lombok 注解
+- **卡点本**：[[Lombok与常用注解]]
+
+> [!success]- 答案与解析
+> **参考答案**：见 [[Day05作业-参考答案]] Q14；官方文档 https://projectlombok.org/features/Data。
+
+---
+
+> [!question] 验证 6（换场景）
+> `User` 类有 `name`、`age`、`salary` 三个字段。想用 Lombok 拿到 getter/setter，同时还要有无参构造和全参构造——三个注解怎么配？
+
+> [!success]- 验证 6 答案与解析
+> **答案**：`@Data`（getter/setter、toString、equals、hashCode）+ `@NoArgsConstructor`（无参构造）+ `@AllArgsConstructor`（全参构造），三个一起贴到类上。
+> **解析**：`@Data` 只管 getter/setter 那一套，构造方法要 `@NoArgsConstructor` / `@AllArgsConstructor` 单独补。
