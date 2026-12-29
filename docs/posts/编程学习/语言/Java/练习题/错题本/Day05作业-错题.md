@@ -1,6 +1,6 @@
 ---
-tags: [错题, 做题本, Java]
-type: 做题本
+tags: [错题, 错题本, Java]
+type: 错题本
 主题: Java
 来源: Day05作业
 date: 2026-12-27
@@ -39,7 +39,7 @@ title: "Day05作业-错题"
 
 > [!success]- 答案与解析
 > **正确答案**：C
-> **解析**：A、B、D 都继承 `RuntimeException`，编译器不强制处理；C `ParseException` 继承 `Exception` 但不在 `RuntimeException` 分支，属受检异常，必须 try-catch 或 throws。详见 [[Day05作业-参考答案]] Q05。
+> **解析**：A、B、D 都继承 `RuntimeException`，编译器不强制处理；C `ParseException` 继承 `Exception` 但不在 `RuntimeException` 分支，属受检异常，必须 try-catch 或 throws。判断受检只看它是不是 `RuntimeException` 的子类。
 
 ---
 
@@ -57,7 +57,7 @@ title: "Day05作业-错题"
 
 ## Q09 · Lombok @Data 注解
 
-- [ ] 重做 1
+- [x] 重做 1 ✅ 2026-12-29
 - **原题**：Lombok 中 `@Data` 注解不会自动生成以下哪个方法 A. `getter/setter` B. `toString` C. 无参构造 D. `equals`、`hashCode`
 - **我的答案**：（不会，未作答）
 - **批改结论**：未作答 0/1 ｜ 错因：概念混淆
@@ -69,12 +69,12 @@ title: "Day05作业-错题"
 
 > [!success]- 答案与解析
 > **正确答案**：C
-> **解析**：按讲义口径，构造注解与 `@Data` 分开加。补充：官方文档里 `@Data` 内含 `@RequiredArgsConstructor`，类里没有 final / `@NonNull` 字段时会顺带得到一个无参构造；本题按讲义口径选 C。详见 [[Day05作业-参考答案]] Q09。
+> **解析**：按讲义口径，构造注解与 `@Data` 分开加。补充：官方文档里 `@Data` 内含 `@RequiredArgsConstructor`，类里没有 final / `@NonNull` 字段时会顺带得到一个无参构造；本题按讲义口径选 C。
 
 ---
 
 > [!question] 验证 2（换场景）
-> 给只有 `private String name; private int age;` 两个字段的类贴了 `@Data`，下面哪个方法**不会**由它生成？
+> 给只有 `private String name; private int age;` 两个字段的类贴了 `@Data`，下面哪个方法**不会**由它生成？D
 >
 > - A. `getName()`
 > - B. `setAge(int age)`
@@ -102,14 +102,20 @@ Exception：编译时异常
 
 > [!success]- 答案与解析
 > **参考答案**：编译时异常（受检）和运行时异常（非受检）两类。`Exception` 中 `RuntimeException` 及其子类是运行时异常；除它以外的 `Exception` 子类是编译时异常。编译阶段区别：编译时异常不 try-catch / throws 就编译不过；运行时异常编译期不强制处理。
-> **解析**：见 [[Day05作业-参考答案]] Q11；原笔记 [[14-异常]]「Java中异常体系」。
+> **解析**：例子——编译时 `IOException`、`ParseException`、`SQLException`；运行时 `NullPointerException`、`ArithmeticException`、`ArrayIndexOutOfBoundsException`。原笔记 [[14-异常]]「Java中异常体系」。
 
 ---
 
 > [!question] 验证 3（换场景）
 > 小明写 `new FileInputStream("a.txt");`，没 try-catch、也没写 throws，编译报错；写 `int x = 1 / 0;` 却编译通过。
->
+>z
 > 这两处各属于哪类异常？为什么一个编译不过、一个能过？
+
+答：
+前者是编译时异常，文件可能是文件找不到。
+后者是运行时异常，分母不能为0
+编译时异常，在编译阶段不加try-catch或throws、throw抛出的话会编译报错。
+运行时异常，在编译阶段不受检
 
 > [!success]- 验证 3 答案与解析
 > **答案**：前者 `FileNotFoundException` 是编译时异常（受检），编译器强制处理，不处理就编译报错；后者 `ArithmeticException` 是运行时异常（非受检），编译器不强制处理，运行到才抛。
@@ -117,7 +123,7 @@ Exception：编译时异常
 
 ## Q12 · try-catch 与 throws 的区别
 
-- [ ] 重做 1
+- [x] 重做 1 ✅ 2026-12-29
 - **原题**：`try-catch` 和 `throws` 两种异常处理方式有什么不同
 - **我的答案**：
 ```
@@ -128,9 +134,10 @@ throws处理异常知识抛给调用者，不会真正处理。try-catch会真�
 - **最小修正**：补三句：try-catch 就地捕获、catch 里处理完程序继续；throws 写在方法签名后只做声明，把异常交给调用者，自己不处理；受检异常二者必须选一个。
 - **来源**：[[Day05作业]] · Q12
 - **知识点**：异常处理 · try-catch / throws
+- **卡点本**：[[受检异常与运行时异常的处理要求]]
 
 > [!success]- 答案与解析
-> **参考答案**：见 [[Day05作业-参考答案]] Q12——try-catch 就地处理、程序继续；throws 只声明、把异常交给调用者，调用者还要处理。
+> **参考答案**：try-catch 就地捕获，在 catch 里真正处理，处理完程序继续往下走；throws 写在方法签名后，只声明「这个方法可能抛这些异常」，自己不处理，把异常交给调用者——调用者还得 try-catch 或继续 throws；受检异常必须二选一，运行时异常可以不声明 throws。原笔记 [[14-异常]]「异常处理」。
 
 ---
 
@@ -141,13 +148,17 @@ throws处理异常知识抛给调用者，不会真正处理。try-catch会真�
 > 2. 如果 A 不想处理这个异常，应该怎么写？
 > 3. 这和用 try-catch 就地处理有什么不同？
 
+try-catch和throws 异常，二选一。
+不想处理就使用throws向上抛出给调用者。
+try-catch是就地补货异常并处理，处理完程序继续往下走。
+
 > [!success]- 验证 4 答案与解析
 > **答案**：A 要么 `try-catch` 掉，要么在自己的方法签名上也写 `throws IOException`。不想处理就写 `throws IOException`——只是声明、把异常交给调用者；try-catch 是就地捕获并处理，处理完程序继续往下走。
 > **解析**：受检异常必须二选一；`throws` 自己不处理，调用者最终还得处理。
 
 ## Q13 · Maven 依赖下载流程
 
-- [ ] 重做 1
+- [x] 重做 1 ✅ 2026-12-29
 - **原题**：Maven 自动下载 jar 包（依赖）的流程是什么
 - **我的答案**：本地仓库->私有仓库->官方仓库
 - **批改结论**：C 待补 4/8 ｜ 错因：表达不清
@@ -157,7 +168,7 @@ throws处理异常知识抛给调用者，不会真正处理。try-catch会真�
 - **知识点**：Maven 仓库 · 依赖下载
 
 > [!success]- 答案与解析
-> **参考答案**：见 [[Day05作业-参考答案]] Q13；原笔记 [[15-Maven]]「仓库的分类」「仓库查找顺序」。
+> **参考答案**：先查本地仓库（`~/.m2/repository`）：有就直接用，不再联网；没有就去配置的私服 / 镜像（如阿里云私服）下载，下到的 jar 存进本地仓库；私服没有，由私服去中央仓库（Maven Central）拉取，缓存到私服再给本地。都没有 → 构建失败；同一个 jar 只下一次，之后都读本地（SNAPSHOT 除外）。原笔记 [[15-Maven]]「仓库的分类」。
 
 ---
 
@@ -174,7 +185,7 @@ throws处理异常知识抛给调用者，不会真正处理。try-catch会真�
 
 ## Q14 · Lombok 常用注解
 
-- [ ] 重做 1
+- [x] 重做 1 ✅ 2026-12-29
 - **原题**：简述 Lombok 中 `@Data`、`@NoArgsConstructor`、`@AllArgsConstructor` 三个注解的作用
 - **我的答案**：Lombok是什么？不会
 - **批改结论**：D 重学 0/8 ｜ 错因：概念混淆（未作答）
@@ -185,7 +196,7 @@ throws处理异常知识抛给调用者，不会真正处理。try-catch会真�
 - **卡点本**：[[Lombok与常用注解]]
 
 > [!success]- 答案与解析
-> **参考答案**：见 [[Day05作业-参考答案]] Q14；官方文档 https://projectlombok.org/features/Data。
+> **参考答案**：`@Data`：综合注解，生成 getter/setter、`toString`、`equals`、`hashCode` 等；`@NoArgsConstructor`：生成无参构造方法；`@AllArgsConstructor`：生成全参构造方法。使用前需在 `pom.xml` 引入 lombok 依赖、IDEA 装 Lombok 插件。官方文档 https://projectlombok.org/features/Data。
 
 ---
 

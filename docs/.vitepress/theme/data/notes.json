@@ -778,13 +778,24 @@
 	{
 		"url": "/posts/编程学习/语言/Java/15-Maven.html",
 		"title": "15-Maven",
-		"date": "2026-12-27",
+		"date": "2026-12-28",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "编程学习/语言/Java",
 		"filename": "15-Maven",
-		"words": 146
+		"words": 762
+	},
+	{
+		"url": "/posts/编程学习/语言/Java/16-SpringBoot.html",
+		"title": "16-SpringBoot",
+		"date": "2026-12-29",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java",
+		"filename": "16-SpringBoot",
+		"words": 313
 	},
 	{
 		"url": "/posts/编程学习/语言/Java/IDEA快捷键.html",
@@ -822,6 +833,22 @@
 		"dir": "编程学习/语言/Java/卡点本",
 		"filename": "Lombok与常用注解",
 		"words": 594
+	},
+	{
+		"url": "/posts/编程学习/语言/Java/卡点本/受检异常与运行时异常的处理要求.html",
+		"title": "受检异常与运行时异常的处理要求",
+		"date": "2026-12-29",
+		"tags": [
+			"卡点本",
+			"Java",
+			"异常处理",
+			"受检异常"
+		],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java/卡点本",
+		"filename": "受检异常与运行时异常的处理要求",
+		"words": 2192
 	},
 	{
 		"url": "/posts/编程学习/语言/Java/常见异常总结.html",
@@ -890,82 +917,75 @@
 		"words": 7266
 	},
 	{
-		"url": "/posts/编程学习/语言/Java/练习题/做题本/Day01作业-错题.html",
+		"url": "/posts/编程学习/语言/Java/练习题/Day06作业.html",
+		"title": "Day06作业",
+		"date": "2026-12-29",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java/练习题",
+		"filename": "Day06作业",
+		"words": 14295
+	},
+	{
+		"url": "/posts/编程学习/语言/Java/练习题/错题本/Day01作业-错题.html",
 		"title": "Day01作业-错题",
 		"date": "2026-12-21",
 		"tags": [
 			"错题",
-			"做题本",
+			"错题本",
 			"Java"
 		],
 		"description": "",
 		"hidden": false,
-		"dir": "编程学习/语言/Java/练习题/做题本",
+		"dir": "编程学习/语言/Java/练习题/错题本",
 		"filename": "Day01作业-错题",
 		"words": 4055
 	},
 	{
-		"url": "/posts/编程学习/语言/Java/练习题/做题本/Day02作业-错题.html",
+		"url": "/posts/编程学习/语言/Java/练习题/错题本/Day02作业-错题.html",
 		"title": "Day02作业-错题",
 		"date": "2026-12-22",
 		"tags": [
 			"错题",
-			"做题本",
+			"错题本",
 			"Java"
 		],
 		"description": "",
 		"hidden": false,
-		"dir": "编程学习/语言/Java/练习题/做题本",
+		"dir": "编程学习/语言/Java/练习题/错题本",
 		"filename": "Day02作业-错题",
-		"words": 746
+		"words": 720
 	},
 	{
-		"url": "/posts/编程学习/语言/Java/练习题/做题本/Day05作业-错题.html",
+		"url": "/posts/编程学习/语言/Java/练习题/错题本/Day05作业-错题.html",
 		"title": "Day05作业-错题",
 		"date": "2026-12-27",
 		"tags": [
 			"错题",
-			"做题本",
+			"错题本",
 			"Java"
 		],
 		"description": "",
 		"hidden": false,
-		"dir": "编程学习/语言/Java/练习题/做题本",
+		"dir": "编程学习/语言/Java/练习题/错题本",
 		"filename": "Day05作业-错题",
-		"words": 5267
+		"words": 5968
 	},
 	{
-		"url": "/posts/编程学习/语言/Java/练习题/答案/Day01作业-参考答案.html",
-		"title": "Day01作业-参考答案",
-		"date": "2026-12-21",
-		"tags": [],
+		"url": "/posts/编程学习/语言/Java/练习题/错题本/Day06作业-错题.html",
+		"title": "Day06作业-错题",
+		"date": "2026-12-29",
+		"tags": [
+			"错题",
+			"错题本",
+			"Java"
+		],
 		"description": "",
 		"hidden": false,
-		"dir": "编程学习/语言/Java/练习题/答案",
-		"filename": "Day01作业-参考答案",
-		"words": 2344
-	},
-	{
-		"url": "/posts/编程学习/语言/Java/练习题/答案/Day02作业-参考答案.html",
-		"title": "Day02作业-参考答案",
-		"date": "2026-12-22",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/Java/练习题/答案",
-		"filename": "Day02作业-参考答案",
-		"words": 2948
-	},
-	{
-		"url": "/posts/编程学习/语言/Java/练习题/答案/Day05作业-参考答案.html",
-		"title": "Day05作业-参考答案",
-		"date": "2026-12-27",
-		"tags": [],
-		"description": "",
-		"hidden": false,
-		"dir": "编程学习/语言/Java/练习题/答案",
-		"filename": "Day05作业-参考答案",
-		"words": 2818
+		"dir": "编程学习/语言/Java/练习题/错题本",
+		"filename": "Day06作业-错题",
+		"words": 7696
 	},
 	{
 		"url": "/posts/编程学习/语言/MySQL/01-MySQL基础知识.html",

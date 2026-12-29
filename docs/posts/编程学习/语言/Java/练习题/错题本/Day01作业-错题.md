@@ -1,6 +1,6 @@
 ---
-tags: [错题, 做题本, Java]
-type: 做题本
+tags: [错题, 错题本, Java]
+type: 错题本
 主题: Java
 来源: Day01作业
 date: 2026-12-21
