@@ -21,7 +21,7 @@ title: "Day02作业-错题"
 
 ## Q21 · setter 校验：年龄闭区间与性别非空
 
-- [ ] 重做 1
+- [x] 重做 1 ✅ 2026-12-29
 - **原题**：定义Person类，私有属性：姓名、年龄、性别，提供getter/setter方法，在setter中校验：年龄0-150、性别不能为空，创建对象赋值并输出所有属性。
 - **我的答案**（`home-work/src/cn/tsh520/day02/Person.java`）：
 ```java

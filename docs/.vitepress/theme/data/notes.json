@@ -798,6 +798,28 @@
 		"words": 313
 	},
 	{
+		"url": "/posts/编程学习/语言/Java/17-MP(Mybatis-Plus)入门.html",
+		"title": "17-MP(Mybatis-Plus)入门",
+		"date": "2026-12-30",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java",
+		"filename": "17-MP(Mybatis-Plus)入门",
+		"words": 0
+	},
+	{
+		"url": "/posts/编程学习/语言/Java/18-MP常见操作.html",
+		"title": "18-MP常见操作",
+		"date": "2026-12-30",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java",
+		"filename": "18-MP常见操作",
+		"words": 0
+	},
+	{
 		"url": "/posts/编程学习/语言/Java/IDEA快捷键.html",
 		"title": "IDEA快捷键",
 		"date": "2026-12-22",
@@ -908,13 +930,13 @@
 	{
 		"url": "/posts/编程学习/语言/Java/练习题/Day05作业.html",
 		"title": "Day05作业",
-		"date": "2026-12-27",
+		"date": "2026-12-29",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "编程学习/语言/Java/练习题",
 		"filename": "Day05作业",
-		"words": 7266
+		"words": 10618
 	},
 	{
 		"url": "/posts/编程学习/语言/Java/练习题/Day06作业.html",
@@ -940,7 +962,7 @@
 		"hidden": false,
 		"dir": "编程学习/语言/Java/练习题/错题本",
 		"filename": "Day01作业-错题",
-		"words": 4055
+		"words": 4152
 	},
 	{
 		"url": "/posts/编程学习/语言/Java/练习题/错题本/Day02作业-错题.html",
@@ -955,7 +977,7 @@
 		"hidden": false,
 		"dir": "编程学习/语言/Java/练习题/错题本",
 		"filename": "Day02作业-错题",
-		"words": 720
+		"words": 732
 	},
 	{
 		"url": "/posts/编程学习/语言/Java/练习题/错题本/Day05作业-错题.html",
@@ -970,7 +992,7 @@
 		"hidden": false,
 		"dir": "编程学习/语言/Java/练习题/错题本",
 		"filename": "Day05作业-错题",
-		"words": 5968
+		"words": 7420
 	},
 	{
 		"url": "/posts/编程学习/语言/Java/练习题/错题本/Day06作业-错题.html",
@@ -1565,13 +1587,13 @@
 	{
 		"url": "/posts/英语/manggo生词本.html",
 		"title": "manggo生词本",
-		"date": "2026-12-28",
+		"date": "2026-12-30",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "英语",
 		"filename": "manggo生词本",
-		"words": 1603
+		"words": 1680
 	},
 	{
 		"url": "/posts/英语/英语学习方法.html",

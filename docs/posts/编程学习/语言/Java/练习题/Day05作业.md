@@ -1,6 +1,6 @@
 ---
 title: "Day05作业"
-date: 2026-12-27
+date: 2026-12-29
 cover: false
 ---
 ## 一、单选题（9 道）
@@ -276,3 +276,60 @@ employees.add(new Employee("林十二", 36, 10500, "人事部"));
 employees.add(new Employee("黄十三", 30, 8800, "财务部"));
 employees.add(new Employee("刘十四", 42, 16000, "财务部"));
 ```
+
+<!-- study-loop:grade q=Q15 attempt=1 date=2026-12-29 grade=通过 score=4/4 -->
+> [!success] 批改：Q15 ｜ 通过 ｜ 4/4
+> | 维度 | 得分 | 依据 |
+> |---|---|---|
+> | 可运行 | 1/1 | `mvn -o compile` 退出码 0；`java com.itheima.demo1.HutoolListDemo` 退出码 0 |
+> | 验收标准 | 2/2 | `pom.xml` 引入 `cn.hutool:hutool-all:5.8.22` 与 `org.projectlombok:lombok:1.18.30`；`HutoolListDemo` 用 `CollUtil.isNotEmpty` / `CollUtil.isEmpty` 各判了有元素的 `list01` 和空 `list02`；`User` 贴了 `@Data` + `@AllArgsConstructor` + `@NoArgsConstructor`，用全参构造 `new User("张三", 18)` 实例化并打印 |
+> | 输出证据 | 1/1 | 代跑输出：`true`、`false`、`false`、`true`、`User(name=张三, age=18)`，与预期一致 |
+> **亮点**：Lombok 三个注解一次配齐，`@Data` 生成的 `toString` 直接打印出字段值；`pom.xml` 的 `lombok` 正确标了 `provided`。
+> **备注（不计分）**：包名 `com.itheima.Demo2` / `com.itheima.demo3` 用大写开头，Java 包名规范是全小写（`demo2`）；`Employee.age` 定义成了 `double`，年龄用 `int` 更合适（不影响本题结果）。
+> **错因分类**：无
+> **依据**：[[13-Stream]]、[[15-Maven]]「依赖管理」、[[Lombok与常用注解]]
+> **下一步**：进入下一题。
+<!-- /study-loop:grade -->
+
+<!-- study-loop:grade q=Q16 attempt=1 date=2026-12-29 grade=部分通过 score=3/4 -->
+> [!warning] 批改：Q16 ｜ 部分通过 ｜ 3/4
+> | 维度 | 得分 | 依据 |
+> |---|---|---|
+> | 可运行 | 1/1 | `HomeWork02` 编译通过，代跑退出码 0 |
+> | 验收标准 | 1/2 | 4 个小问都做了，但全部是手写 for 循环，没用 Stream：①「郭」开头用 `for + startsWith` 塞进 `newList`（不是 Stream，也没按「新数组」用 `toArray`）；②③ 前 2 / 后 2 用 `for` 按索引 `get(i)`；④ 三个字人数用 `for + length() == 3` 计数 |
+> | 输出证据 | 1/1 | 代跑输出：`[郭靖, 郭芙, 郭襄, 郭破虏]`、`[黄药师, 冯蘅]`、`[郭襄, 郭破虏]`、`名字三个字的人数: 2`；结果数字都对（三字名是黄药师、郭破虏，共 2 个） |
+> **亮点**：结果全对——「郭」开头 4 人、前二 / 后二、三字名 2 人都没数错，说明题意理解了。
+> **缺口**：题目要求「使用 Stream 完成」，但 4 个小问全用 for 循环；②③④ 的结果对，但方法不是本题要练的 `filter` / `limit` / `skip` / `count`。
+> **最小修正**：4 问各换一条 Stream 链——① `list.stream().filter(n -> n.startsWith("郭")).toArray(String[]::new)`；② `list.stream().limit(2).forEach(System.out::println)`；③ `list.stream().skip(list.size() - 2).forEach(System.out::println)`；④ `list.stream().filter(n -> n.length() == 3).count()`。
+> **错因分类**：方法误用（用了 for 循环，没用 Stream）
+> **依据**：[[13-Stream]]「中间方法」「终结方法」「转换方法」
+> **下一步**：用 Stream 重写这 4 问再交（验证题见错题本）。
+<!-- /study-loop:grade -->
+
+<!-- study-loop:grade q=Q17 attempt=1 date=2026-12-29 grade=通过 score=4/4 -->
+> [!success] 批改：Q17 ｜ 通过 ｜ 4/4
+> | 维度 | 得分 | 依据 |
+> |---|---|---|
+> | 可运行 | 1/1 | `Homework03` 编译通过，代跑退出码 0 |
+> | 验收标准 | 2/2 | ① `list.stream().distinct()` 去重后 `forEach` 打印；② `filter(name -> name.startsWith("张") && name.length() == 3).collect(Collectors.toSet())` 转成 `Set` 并 `forEach` 输出 |
+> | 输出证据 | 1/1 | 代跑输出：`张三丰 张无忌 张翠山 王二麻子 张良 谢广坤`（7 个元素去重后 6 个）；`张翠山 张三丰 张无忌`（Set 里 3 人）——与预期一致 |
+> **亮点**：用 `List.of(...)` 建集合很简洁；`distinct` + `filter` + `collect(Collectors.toSet())` 串得完整；注释把 `distinct` / `filter` / `collect` / `Collectors.toSet` 的作用写清了。
+> **备注（不计分）**：第一组用 `System.out.print(name + " ")` 打在一行，末尾多了一个空格；第二组 `Set` 用 `forEach` 打印时也没换行收尾（可改用 `System.out.println(filteredSet)` 直接打印集合）。
+> **错因分类**：无
+> **依据**：[[13-Stream]]「中间方法」「转换方法」
+> **下一步**：进入下一题。
+<!-- /study-loop:grade -->
+
+<!-- study-loop:grade q=Q18 attempt=1 date=2026-12-29 grade=通过 score=4/4 -->
+> [!success] 批改：Q18 ｜ 通过 ｜ 4/4
+> | 维度 | 得分 | 依据 |
+> |---|---|---|
+> | 可运行 | 1/1 | `Homework04` 编译通过，代跑退出码 0 |
+> | 验收标准 | 2/2 | ① `filter(e -> e.getSalary() > 10000)` 筛出 7 人；② 用 `Double.compare(e2.getSalary(), e1.getSalary())` 降序排；③ `skip(2).limit(3).map(Employee::getName)` 收集到 `List` 输出 |
+> | 输出证据 | 1/1 | 代跑输出：薪资 > 10000 的 7 人按 18000→16000→15000→13500→12000→11000→10500 降序；`skip(2).limit(3)` 得到 `李四、陈十一、孙七`——与预期一致 |
+> **亮点**：三段式（筛 → 排 → 跳取）都对；`Employee` 用 `@Data` 拿到了 getter；注释里把 `collect` 三参数、`Double.compare`、`map` 方法引用都解释了一遍，理解到位。
+> **备注（不计分）**：第三段 `filteredEmployees.stream()` 单独再起一条流可以，但前面筛 + 排也能串成一条链（`employees.stream().filter(...).sorted(...).skip(2).limit(3)...`）；`collect(ArrayList::new, ArrayList::add, ArrayList::addAll)` 可简化为 `Collectors.toList()` / `.toList()`。
+> **错因分类**：无
+> **依据**：[[13-Stream]]「中间方法」「转换方法」
+> **下一步**：本份作业完成。
+<!-- /study-loop:grade -->

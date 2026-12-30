@@ -4,7 +4,7 @@ type: 错题本
 主题: Java
 来源: Day05作业
 date: 2026-12-27
-更新: 2026-12-27
+更新: 2026-12-29
 cover: false
 title: "Day05作业-错题"
 ---
@@ -12,8 +12,8 @@ title: "Day05作业-错题"
 # Day05作业 · 错题本
 
 > 这里只放批改判定为错题的题；先看「原题」重做，做完再展开「答案与解析」核对。
-> 每道错题末尾有 1 道**验证题**（验证 1~6）：看完解析当场做，答案折叠在里面，先做再展开。
-> 编程题 4 道（Q15–Q18）还没写，没批改、不在本册。
+> 每道错题末尾有 1 道**验证题**（验证 1~7）：看完解析当场做，答案折叠在里面，先做再展开。
+> 编程题 4 道（Q15–Q18）已批改：Q15 / Q17 / Q18 通过，Q16 部分通过入本册（验证 7）。
 
 ## 错题一览
 
@@ -25,6 +25,7 @@ title: "Day05作业-错题"
 | Q12 | try-catch 与 throws 的区别 | 表达不清 | 待重做 |
 | Q13 | Maven 依赖下载流程 | 表达不清 | 待重做 |
 | Q14 | Lombok 常用注解 | 概念混淆（未作答） | 待重做 |
+| Q16 | Stream 中间方法 / 终结方法 | 方法误用（用了 for 循环，没用 Stream） | 待重做 |
 
 ## Q05 · 编译时异常 / 运行时异常分类
 
@@ -206,3 +207,82 @@ try-catch是就地补货异常并处理，处理完程序继续往下走。
 > [!success]- 验证 6 答案与解析
 > **答案**：`@Data`（getter/setter、toString、equals、hashCode）+ `@NoArgsConstructor`（无参构造）+ `@AllArgsConstructor`（全参构造），三个一起贴到类上。
 > **解析**：`@Data` 只管 getter/setter 那一套，构造方法要 `@NoArgsConstructor` / `@AllArgsConstructor` 单独补。
+
+## Q16 · Stream 中间方法 / 终结方法
+
+- [x] 重做 1 ✅ 2026-12-29
+- **原题**：定义一个集合中有如下 7 个元素：黄药师，冯蘅，郭靖，黄蓉，郭芙，郭襄，郭破虏，使用 Stream 完成下面需求：① 将以「郭」字开头的元素存入新数组，并打印；② 取出前 2 个元素并在控制台打印输出；③ 取出后 2 个元素并在控制台打印输出；④ 统计名字三个字的人数。
+- **我的答案**：
+```java
+// HomeWork02.java：4 个小问全用 for 循环
+List<String> newList = new ArrayList<>();
+for (String name : list01) {
+    if (name.startsWith("郭")) {
+        newList.add(name);
+    }
+}
+System.out.println(newList);
+
+List<String> firstTwoElements = new ArrayList<>();
+for (int i = 0; i < 2 && i < list01.size(); i++) {
+    firstTwoElements.add(list01.get(i));
+}
+System.out.println(firstTwoElements);
+
+List<String> lastTwoElements = new ArrayList<>();
+for (int i = list01.size() - 2; i < list01.size(); i++) {
+    lastTwoElements.add(list01.get(i));
+}
+System.out.println(lastTwoElements);
+
+int countThreeCharNames = 0;
+for (String name : list01) {
+    if (name.length() == 3) {
+        countThreeCharNames++;
+    }
+}
+System.out.println("名字三个字的人数: " + countThreeCharNames);
+```
+- **批改结论**：部分通过 3/4 ｜ 错因：方法误用（用了 for 循环，没用 Stream）
+- **错在哪**：结果全对，但 4 个小问全是手写 for 循环，没用 Stream；题目要求「使用 Stream 完成」，考的是 `filter` / `limit` / `skip` / `count` 这些流方法。
+- **最小修正**：4 问各换一条 Stream 链——① `list.stream().filter(n -> n.startsWith("郭")).toArray(String[]::new)`；② `list.stream().limit(2).forEach(System.out::println)`；③ `list.stream().skip(list.size() - 2).forEach(System.out::println)`；④ `list.stream().filter(n -> n.length() == 3).count()`。
+- **来源**：[[Day05作业]] · Q16
+- **知识点**：Stream 中间方法 / 终结方法 / 转换方法
+
+> [!success]- 答案与解析
+> **参考代码**：
+> ```java
+> List<String> list = List.of("黄药师", "冯蘅", "郭靖", "黄蓉", "郭芙", "郭襄", "郭破虏");
+>
+> // ① 郭字开头，存入新数组
+> String[] guo = list.stream().filter(n -> n.startsWith("郭")).toArray(String[]::new);
+> System.out.println(Arrays.toString(guo));
+>
+> // ② 前 2 个
+> list.stream().limit(2).forEach(System.out::println);
+>
+> // ③ 后 2 个
+> list.stream().skip(list.size() - 2).forEach(System.out::println);
+>
+> // ④ 名字三个字的人数
+> long count = list.stream().filter(n -> n.length() == 3).count();
+> System.out.println(count);
+> ```
+> **预期输出**：`[郭靖, 郭芙, 郭襄, 郭破虏]`；`黄药师`、`冯蘅`；`郭襄`、`郭破虏`；`2`。
+> **解析**：① `filter` 过滤 + `toArray(String[]::new)` 转新数组；② `limit(n)` 取前 n 个；③ `skip(n)` 跳过前 n 个（后 2 个 = 跳过 `size()-2`）；④ `filter` + `count()` 统计。注意 `count()` 返回 `long`。
+
+---
+
+> [!question] 验证 7（换场景）
+> 列表 `List<String> fruits = List.of("apple", "banana", "cherry", "date", "elderberry", "fig");`
+>
+> 1. 用 Stream 取出前 3 个并打印。
+> 2. 用 Stream 跳过前 4 个，打印剩下的。
+> 3. 用 Stream 统计名字长度大于 5 的有几个。
+
+> [!success]- 验证 7 答案与解析
+> **答案**：
+> 1. `fruits.stream().limit(3).forEach(System.out::println);` → `apple`、`banana`、`cherry`
+> 2. `fruits.stream().skip(4).forEach(System.out::println);` → `elderberry`、`fig`
+> 3. `fruits.stream().filter(n -> n.length() > 5).count()` → `3`（banana、cherry、elderberry）
+> **解析**：和原题一一对应——前几个用 `limit`，跳过用 `skip`，统计用 `filter` + `count`；都是用 Stream 链完成，不是 for 循环。

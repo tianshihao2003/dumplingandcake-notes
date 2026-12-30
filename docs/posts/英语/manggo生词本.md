@@ -1,6 +1,6 @@
 ---
 title: "manggo生词本"
-date: 2026-12-28
+date: 2026-12-30
 cover: false
 ---
 
@@ -49,4 +49,6 @@ cover: false
 | protected | /prəˈtektɪd/ | 受保护的 |  | 2026-12-27 |
 | collect | /kəˈlekt; ˈkɑːlekt/ | 收集 |  | 2026-12-28 |
 | parent | /ˈperənt/ | 父母 |  | 2026-12-28 |
+| Blank | /blæŋk/ | 空白 |  | 2026-12-30 |
+| Condition | /kənˈdɪʃn; kənˈdɪʃən/ | 条件 |  | 2026-12-30 |
 
