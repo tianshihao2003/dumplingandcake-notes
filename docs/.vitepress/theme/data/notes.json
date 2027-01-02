@@ -806,7 +806,7 @@
 		"hidden": false,
 		"dir": "编程学习/语言/Java",
 		"filename": "17-MP(Mybatis-Plus)入门",
-		"words": 0
+		"words": 2213
 	},
 	{
 		"url": "/posts/编程学习/语言/Java/18-MP常见操作.html",
@@ -817,6 +817,17 @@
 		"hidden": false,
 		"dir": "编程学习/语言/Java",
 		"filename": "18-MP常见操作",
+		"words": 45
+	},
+	{
+		"url": "/posts/编程学习/语言/Java/19-自定义SQL和动态SQL.html",
+		"title": "19-自定义SQL和动态SQL",
+		"date": "2027-01-02",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "编程学习/语言/Java",
+		"filename": "19-自定义SQL和动态SQL",
 		"words": 0
 	},
 	{
@@ -1587,13 +1598,13 @@
 	{
 		"url": "/posts/英语/manggo生词本.html",
 		"title": "manggo生词本",
-		"date": "2026-12-30",
+		"date": "2027-01-02",
 		"tags": [],
 		"description": "",
 		"hidden": false,
 		"dir": "英语",
 		"filename": "manggo生词本",
-		"words": 1680
+		"words": 1721
 	},
 	{
 		"url": "/posts/英语/英语学习方法.html",
@@ -1902,6 +1913,28 @@
 		"dir": "项目学习/安心保",
 		"filename": "随手课堂手记",
 		"words": 25
+	},
+	{
+		"url": "/posts/项目学习/轻客管家/01-部门管理.html",
+		"title": "01-部门管理",
+		"date": "2027-01-02",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "项目学习/轻客管家",
+		"filename": "01-部门管理",
+		"words": 0
+	},
+	{
+		"url": "/posts/项目学习/轻客管家/未命名.html",
+		"title": "未命名",
+		"date": "2027-01-02",
+		"tags": [],
+		"description": "",
+		"hidden": false,
+		"dir": "项目学习/轻客管家",
+		"filename": "未命名",
+		"words": 0
 	},
 	{
 		"url": "/posts/项目学习/Hello算法/复杂度分析-手绘图.html",
